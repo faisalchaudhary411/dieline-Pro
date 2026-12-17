@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Mailer Box Dieline Generator (SVG & PDF) | PackDieline</title>
+  <meta name="description" content="Free mailer box dieline generator for e-commerce shipping. Enter L×W×H and download print-ready 1:1 SVG and PDF templates. No sign-up." />
+  <link rel="canonical" href="https://yourdomain.com/boxes/mailer-box.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Free Mailer Box Dieline Generator" />
+  <meta property="og:description" content="E-commerce mailer box templates. Instant SVG & PDF export." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mailer Box Dieline Generator",
+    "applicationCategory": "DesignApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free browser-based mailer box packaging dieline generator with SVG and PDF export."
+  }
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">PD</span>
+        PackDieline
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Generator</a>
+        <div class="nav-dropdown" data-nav-drop>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Box styles ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="../index.html">Reverse Tuck End (RTE)</a>
+            <a href="straight-tuck-end.html">Straight Tuck End (STE)</a>
+            <a href="mailer-box.html">Mailer</a>
+            <a href="pillow-box.html">Pillow</a>
+            <a href="auto-lock-bottom.html">Auto-Lock Bottom</a>
+            <a href="gable-box.html">Gable</a>
+            <a href="sleeve-belly-band.html">Sleeve / Belly Band</a>
+            <a href="hexagon-box.html">Hexagon</a>
+            <a href="index.html">All styles →</a>
+          </div>
+        </div>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="tool-heading">
+    <h1 id="pageTitle">Mailer Box Dieline Generator</h1>
+    <p class="tool-sub">Free SVG, PDF &amp; DXF · 1:1 scale · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> downloads SVG</p>
+  </div>
+  <main class="app">
+    <aside class="sidebar">
+      <div class="presets-label">Quick Presets</div>
+      <div class="presets" id="presetBar">
+        <button class="preset-chip" type="button" data-name="Small Mailer" data-unit="mm" data-l="150" data-w="100" data-h="50">150×100×50</button>
+        <button class="preset-chip" type="button" data-name="Medium Mailer" data-unit="mm" data-l="200" data-w="150" data-h="80">200×150×80</button>
+        <button class="preset-chip" type="button" data-name="Book Mailer" data-unit="mm" data-l="250" data-w="180" data-h="40">Book Mailer</button>
+        <button class="preset-chip" type="button" data-name="US 6x6x2" data-unit="in" data-l="6" data-w="6" data-h="2">6×6×2 in</button>
+      </div>
+      <div class="presets" id="recentBar" data-style="Mailer" style="display:none;"></div>
+
+      <div class="unit-toggle">
+        <button id="btnMm" class="active" type="button">Millimeters (mm)</button>
+        <button id="btnIn" type="button">Inches (in)</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="length">Length (L)</label>
+          <input id="length" type="number" step="0.5" min="20" value="150" />
+        </div>
+        <div class="field">
+          <label for="width">Width (W)</label>
+          <input id="width" type="number" step="0.5" min="15" value="100" />
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="height">Height (H)</label>
+          <input id="height" type="number" step="0.5" min="15" value="50" />
+        </div>
+        <div class="field">
+          <label for="bleed">Bleed Margin</label>
+          <input id="bleed" type="number" step="0.5" min="0" value="3" />
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="glueFlap">Glue Flap</label>
+          <input id="glueFlap" type="number" step="0.5" min="5" value="20" />
+        </div>
+        <div class="field">
+          <label for="tuckFlap">Lid Tuck</label>
+          <input id="tuckFlap" type="number" step="0.5" min="8" value="25" />
+        </div>
+      </div>
+
+      
+      <div class="field-grid">
+        <div class="field">
+          <label for="boardThick">Board thickness (mm)</label>
+          <input id="boardThick" type="number" step="0.05" min="0.2" max="2" value="0.5" />
+        </div>
+        <div class="field">
+          <label for="gsmHint">Or GSM (approx.)</label>
+          <input id="gsmHint" type="number" step="10" min="200" max="600" value="350" />
+        </div>
+      </div>
+      <button type="button" id="btnApplyThickness" class="btn btn-secondary" style="margin-top:-0.25rem;">Apply thickness → flaps</button>
+      <p id="thicknessNote" class="preview-3d-hint" style="text-align:left;margin:0;"></p>
+      <div class="field" style="margin-top:0.25rem;">
+        <label for="dxfPreset">DXF layer preset</label>
+        <select id="dxfPreset" style="width:100%;padding:0.5rem 0.6rem;border:1px solid var(--border);border-radius:6px;font-size:0.9rem;">
+          <option value="standard">Standard (CUT / CREASE / BLEED)</option>
+          <option value="illustrator">Illustrator (Thru-cut / Fold)</option>
+          <option value="cricut">Cricut / Maker (Cut / Score)</option>
+        </select>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="showBleed" type="checkbox" checked />
+        Show Outer Bleed Box
+      </label>
+
+      <div class="stats">
+        <div><span>Flat Sheet Width:</span> <strong id="statW">—</strong></div>
+        <div><span>Flat Sheet Height:</span> <strong id="statH">—</strong></div>
+        <div><span>Recommended Stock:</span> <strong>E-flute / 350+ GSM</strong></div>
+      </div>
+
+      <div class="actions">
+        <button id="downloadSvg" class="btn btn-primary" type="button">Download SVG (Vector)</button>
+        <button id="downloadPdf" class="btn btn-secondary" type="button">Download PDF (1:1 Scale)</button>
+        <button id="downloadDxf" class="btn btn-secondary" type="button">Download DXF (CNC / Laser)</button>
+        <button id="copyLink" class="btn btn-secondary" type="button">Copy Shareable Preset Link</button>
+      </div>
+    </aside>
+
+    <section class="preview-pane">
+      <div class="canvas-card">
+        <svg id="previewSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="swatch cut"></span> Cut Line (Red)</div>
+        <div class="legend-item"><span class="swatch crease"></span> Crease / Fold (Blue Dashed)</div>
+        <div class="legend-item"><span class="swatch bleed"></span> Bleed Area (Green)</div>
+      </div>
+      <div class="preview-3d-wrap">
+        <div class="preview-3d-header">
+          <strong>3D Preview</strong>
+          <button type="button" id="btn3dToggle" class="btn btn-secondary" style="width:auto;padding:0.35rem 0.75rem;font-size:0.8rem;">Open / Close Lid</button>
+        </div>
+        <div id="preview3d" class="preview-3d"></div>
+        <p class="preview-3d-hint"><strong>Proportion preview only</strong> — not a crease-accurate fold simulation. Production = SVG / PDF / DXF. Drag to rotate.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="seo-container">
+    <section id="specs">
+      <h2>Live Mailer Specifications</h2>
+      <p>Simplified one-piece mailer style for e-commerce shipping and product mailers. Ideal for apparel, books, and general parcels.</p>
+      <table class="spec-table">
+        <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Finished Box Dimensions (L × W × H)</td><td id="specLWH">—</td></tr>
+          <tr><td>Flat Unfolded Sheet Size (incl. Bleed)</td><td id="specFlat">—</td></tr>
+          <tr><td>Glue Flap / Lid Tuck Width</td><td id="specFlaps">—</td></tr>
+          <tr><td>Box Style</td><td>Mailer (e-commerce style)</td></tr>
+          <tr><td>Recommended Stock</td><td>E-flute corrugated or 350+ GSM board</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2>About mailer boxes</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What is a mailer box dieline?</summary>
+          <p>A mailer is a shipping-oriented carton with a hinged lid and bottom structure designed for parcels. This generator produces a simplified one-piece layout with side walls, bottom flaps, front panel, and a tuck lid—suitable for prototyping and many light-to-medium duty shipments.</p>
+        </details>
+        <details>
+          <summary>Should I use corrugated or folding carton?</summary>
+          <p>For most e-commerce shipping, E-flute or B-flute corrugated is preferred. For lightweight gifts or retail-style mailers, 350–400 GSM folding carton can work. Always test with your product weight and carrier requirements.</p>
+        </details>
+        <details>
+          <summary>Is this the same as a crash-lock bottom mailer?</summary>
+          <p>This is a simplified mailer geometry for quick prototypes. Production crash-lock bottoms have interlocking bottom flaps that assemble without tape. For high-volume production, confirm the final structure with your die-maker; you can still use these dimensions as a starting point.</p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Other box styles</h2>
+      <div class="template-grid">
+        <a class="template-card" href="../index.html"><strong>Reverse Tuck End (RTE)</strong><span>Cosmetics &amp; retail cartons</span></a>
+        <a class="template-card" href="straight-tuck-end.html"><strong>Straight Tuck End (STE)</strong><span>Same-side tucks</span></a>
+        <a class="template-card" href="../templates/index.html"><strong>Product Templates</strong><span>Presets library</span></a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Box Styles</h4>
+        <a href="../index.html">Reverse Tuck End (RTE)</a>
+        <a href="straight-tuck-end.html">Straight Tuck End (STE)</a>
+        <a href="mailer-box.html">Mailer</a>
+        <a href="pillow-box.html">Pillow</a>
+        <a href="auto-lock-bottom.html">ALB</a>
+        <a href="gable-box.html">Gable</a>
+        <a href="sleeve-belly-band.html">Sleeve</a>
+        <!-- >Mailer Box</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../guides/dieline-line-types.html">Dieline Guide</a>
+        <a href="../guides/choosing-cardstock-gsm.html">GSM Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 PackDieline · Free client-side packaging tools</div>
+  </footer>
+
+  <script src="../js/dxf-export.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="../js/preview-3d.js"></script>
+  <script src="../js/thickness.js"></script>
+  <script src="../js/ux-helpers.js"></script>
+  <script src="../js/dieline-mailer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PackDieline3D) {
+        window.PackDieline3D.mount();
+        var b = document.getElementById('btn3dToggle');
+        if (b) b.addEventListener('click', function () { window.PackDieline3D.toggleFold(); });
+      }
+    });
+  </script>
+<script>
+  (function () {
+    var boardThick = document.getElementById('boardThick');
+    var gsmHint = document.getElementById('gsmHint');
+    var btnThick = document.getElementById('btnApplyThickness');
+    var thicknessNote = document.getElementById('thicknessNote');
+    if (gsmHint && boardThick && window.PackDielineThickness) {
+      gsmHint.addEventListener('change', function () {
+        boardThick.value = window.PackDielineThickness.gsmToMm(gsmHint.value);
+      });
+    }
+    if (btnThick && window.PackDielineThickness) {
+      btnThick.addEventListener('click', function () {
+        var factor = (typeof unit !== 'undefined' && unit === 'in') ? 1/25.4 : 1;
+        var W = parseFloat(document.getElementById('width').value) || 40;
+        var L = parseFloat(document.getElementById('length').value) || 60;
+        if (typeof unit !== 'undefined' && unit === 'in') { W *= 25.4; L *= 25.4; }
+        var tmm = parseFloat(boardThick && boardThick.value) || 0.5;
+        var s = window.PackDielineThickness.suggestFlaps(tmm, W, L);
+        var g = document.getElementById('glueFlap');
+        var tk = document.getElementById('tuckFlap');
+        if (g) g.value = (typeof unit !== 'undefined' && unit === 'in') ? (s.glue/25.4).toFixed(2) : s.glue.toFixed(1);
+        if (tk) tk.value = (typeof unit !== 'undefined' && unit === 'in') ? (s.tuck/25.4).toFixed(2) : s.tuck.toFixed(1);
+        if (thicknessNote) thicknessNote.textContent = s.note + ' Glue≈' + s.glue + 'mm, tuck≈' + s.tuck + 'mm.';
+        if (typeof render === 'function') render();
+        else {
+          g && g.dispatchEvent(new Event('input'));
+        }
+      });
+    }
+  })();
+</script>
+
+  <script>
+  (function () {
+    document.querySelectorAll('[data-nav-drop]').forEach(function (drop) {
+      var btn = drop.querySelector('button');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+          if (d !== drop) { d.classList.remove('open'); var b=d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); }
+        });
+      });
+    });
+    document.addEventListener('click', function () {
+      document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+        d.classList.remove('open');
+        var b = d.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

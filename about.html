@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About PackDieline – Free Packaging Dieline Generator</title>
+  <meta name="description" content="PackDieline is a free, client-side packaging dieline generator. Create print-ready Reverse Tuck End box templates in SVG and PDF with no sign-up and no watermarks." />
+  <link rel="canonical" href="https://yourdomain.com/about.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="About PackDieline" />
+  <meta property="og:description" content="Free browser-based dieline generator for small brands, makers, and designers." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">PD</span>
+        PackDieline
+      </a>
+      <nav class="nav">
+        <a href="index.html">Generator</a>
+        <div class="nav-dropdown" data-nav-drop>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Box styles ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="index.html">Reverse Tuck End (RTE)</a>
+            <a href="boxes/straight-tuck-end.html">Straight Tuck End (STE)</a>
+            <a href="boxes/mailer-box.html">Mailer</a>
+            <a href="boxes/pillow-box.html">Pillow</a>
+            <a href="boxes/auto-lock-bottom.html">Auto-Lock Bottom</a>
+            <a href="boxes/gable-box.html">Gable</a>
+            <a href="boxes/sleeve-belly-band.html">Sleeve / Belly Band</a>
+            <a href="boxes/hexagon-box.html">Hexagon</a>
+            <a href="boxes/index.html">All styles →</a>
+          </div>
+        </div>
+        <a href="templates/index.html">Templates</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <span class="badge">About</span>
+    <h1>About PackDieline</h1>
+    <p>A free, privacy-friendly packaging dieline generator built for makers, small brands, and designers who need accurate cut and crease files without subscriptions.</p>
+  </div>
+
+  <div class="content-wrap">
+    <h2>Why this tool exists</h2>
+    <p>Every cosmetics brand, candle maker, soap seller, and e-commerce shop eventually needs a proper dieline—exact cut lines, crease lines, and bleed—for their boxes. Enterprise platforms lock downloads behind paid plans. Chatbots cannot output reliable, print-ready vector files at 1:1 scale.</p>
+    <p>PackDieline solves that with a pure client-side generator: you enter Length, Width, and Height, see a live vector preview, and download SVG or PDF files that open cleanly in Illustrator, Canva, CorelDRAW, Cricut, or Silhouette. No account, no watermark, no server upload of your dimensions.</p>
+
+    <h2>What we offer</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Reverse Tuck End (RTE)</h3>
+        <p>The most common retail carton style for cosmetics, serums, pharmaceuticals, and fragrance. Live preview and instant export.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Product presets</h3>
+        <p>One-click dimensions for serum bottles, lip gloss, soap bars, perfume, candles, and business card boxes.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Print-ready files</h3>
+        <p>SVG with separated cut / crease / bleed layers and 1:1 scale PDF ready for die-cutting or laser.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Zero friction</h3>
+        <p>Runs entirely in your browser. Works offline after first load. No tracking of your box dimensions.</p>
+      </div>
+    </div>
+
+    <h2>Who it’s for</h2>
+    <ul>
+      <li>Independent cosmetics and skincare brands</li>
+      <li>Artisan soap, candle, and food makers</li>
+      <li>Etsy and Shopify sellers who need custom packaging</li>
+      <li>Graphic designers and packaging students</li>
+      <li>Anyone who needs a quick, accurate dieline without paying for enterprise software</li>
+    </ul>
+
+    <h2>Roadmap</h2>
+    <p>We’re expanding box styles (straight tuck end, mailer, auto-lock bottom, pillow box, sleeve & tray), adding more product presets, and improving export options (DXF for laser/Cricut). The core principle stays the same: free, instant, client-side tools that rank for the long-tail searches makers actually type.</p>
+
+    <div class="cta-row">
+      <a href="index.html" class="btn btn-primary">Open the Generator</a>
+      <a href="templates/index.html" class="btn btn-secondary">Browse Templates</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <a href="index.html">RTE Generator</a>
+        <a href="templates/index.html">All Templates</a>
+        <a href="guides/dieline-line-types.html">Dieline Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="guides/choosing-cardstock-gsm.html">GSM Stock Guide</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 PackDieline · 100% free client-side packaging tool
+    </div>
+  </footer>
+
+
+  <script>
+  (function () {
+    document.querySelectorAll('[data-nav-drop]').forEach(function (drop) {
+      var btn = drop.querySelector('button');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+          if (d !== drop) { d.classList.remove('open'); var b=d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); }
+        });
+      });
+    });
+    document.addEventListener('click', function () {
+      document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+        d.classList.remove('open');
+        var b = d.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

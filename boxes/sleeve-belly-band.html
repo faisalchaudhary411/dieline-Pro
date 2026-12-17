@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Sleeve / Belly Band Dieline Generator (SVG PDF DXF) | PackDieline</title>
+  <meta name="description" content="Free packaging sleeve and belly band dieline generator. Wrap-around band for boxes, bottles, and products. SVG, PDF, DXF download." />
+  <link rel="canonical" href="https://yourdomain.com/boxes/sleeve-belly-band.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Free Sleeve / Belly Band Dieline Generator" />
+  <meta property="og:description" content="Wrap-around sleeves and belly bands for cartons and products. Instant SVG, PDF, DXF." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sleeve / Belly Band Dieline Generator",
+    "applicationCategory": "DesignApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free browser-based STE packaging dieline generator with SVG and PDF export."
+  }
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">PD</span>
+        PackDieline
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Generator</a>
+        <div class="nav-dropdown" data-nav-drop>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Box styles ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="../index.html">Reverse Tuck End (RTE)</a>
+            <a href="straight-tuck-end.html">Straight Tuck End (STE)</a>
+            <a href="mailer-box.html">Mailer</a>
+            <a href="pillow-box.html">Pillow</a>
+            <a href="auto-lock-bottom.html">Auto-Lock Bottom</a>
+            <a href="gable-box.html">Gable</a>
+            <a href="sleeve-belly-band.html">Sleeve / Belly Band</a>
+            <a href="hexagon-box.html">Hexagon</a>
+            <a href="index.html">All styles →</a>
+          </div>
+        </div>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="tool-heading">
+    <h1 id="pageTitle">Sleeve / Belly Band Dieline Generator</h1>
+    <p class="tool-sub">Wrap-around band · 4-panel sleeve · Free SVG, PDF &amp; DXF · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> = SVG</p>
+  </div>
+  <main class="app">
+    <aside class="sidebar">
+      <div class="presets-label">Quick Presets</div>
+      <div class="presets" id="presetBar">
+        <button class="preset-chip" type="button" data-name="Carton Sleeve" data-unit="mm" data-l="80" data-w="40" data-h="40">Carton 80×40</button>
+        <button class="preset-chip" type="button" data-name="Bottle Band" data-unit="mm" data-l="60" data-w="30" data-h="60">Bottle Band</button>
+        <button class="preset-chip" type="button" data-name="Soap Sleeve" data-unit="mm" data-l="90" data-w="35" data-h="50">Soap Sleeve</button>
+        <button class="preset-chip" type="button" data-name="Book Belly" data-unit="in" data-l="6" data-w="2" data-h="9">Book Belly</button>
+      </div>
+      <div class="presets" id="recentBar" data-style="Sleeve" style="display:none;"></div>
+      <div class="unit-toggle">
+        <button id="btnMm" class="active" type="button">Millimeters (mm)</button>
+        <button id="btnIn" type="button">Inches (in)</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="length">Front Width (L)</label>
+          <input id="length" type="number" step="0.5" min="10" value="80" />
+        </div>
+        <div class="field">
+          <label for="width">Band Height (W)</label>
+          <input id="width" type="number" step="0.5" min="10" value="40" />
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="height">Product Depth (H)</label>
+          <input id="height" type="number" step="0.5" min="15" value="40" />
+        </div>
+        <div class="field">
+          <label for="bleed">Bleed Margin</label>
+          <input id="bleed" type="number" step="0.5" min="0" value="3" />
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="glueFlap">Glue Flap</label>
+          <input id="glueFlap" type="number" step="0.5" min="5" value="12" />
+        </div>
+        <div class="field">
+          <label for="tuckFlap">Overlap (opt.)</label>
+          <input id="tuckFlap" type="number" step="0.5" min="5" value="0" />
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="showBleed" type="checkbox" checked />
+        Show Outer Bleed Box
+      </label>
+
+      <div class="stats">
+        <div><span>Flat Sheet Width:</span> <strong id="statW">—</strong></div>
+        <div><span>Flat Sheet Height:</span> <strong id="statH">—</strong></div>
+        <div><span>Recommended Stock:</span> <strong>300–350 GSM</strong></div>
+      </div>
+
+      <div class="actions">
+        <button id="downloadSvg" class="btn btn-primary" type="button">Download SVG (Vector)</button>
+        <button id="downloadPdf" class="btn btn-secondary" type="button">Download PDF (1:1 Scale)</button>
+        <button id="downloadDxf" class="btn btn-secondary" type="button">Download DXF (CNC / Laser)</button>
+        <button id="copyLink" class="btn btn-secondary" type="button">Copy Shareable Preset Link</button>
+      </div>
+    </aside>
+
+    <section class="preview-pane">
+      <div class="canvas-card">
+        <svg id="previewSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="swatch cut"></span> Cut Line (Red)</div>
+        <div class="legend-item"><span class="swatch crease"></span> Crease / Fold (Blue Dashed)</div>
+        <div class="legend-item"><span class="swatch bleed"></span> Bleed Area (Green)</div>
+      </div>
+      <div class="preview-3d-wrap">
+        <div class="preview-3d-header">
+          <strong>3D Preview</strong>
+          <button type="button" id="btn3dToggle" class="btn btn-secondary" style="width:auto;padding:0.35rem 0.75rem;font-size:0.8rem;">Open / Close Lid</button>
+        </div>
+        <div id="preview3d" class="preview-3d"></div>
+        <p class="preview-3d-hint"><strong>Proportion preview only</strong> — not a crease-accurate fold simulation. Production = SVG / PDF / DXF. Drag to rotate.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="seo-container">
+    <section id="specs">
+      <h2>Live Box Specifications</h2>
+      <p>Auto-Lock Bottom (crash-lock) with interlocking bottom flaps and a tuck top — holds heavier products without bottom tape.</p>
+      <table class="spec-table">
+        <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Finished Box Dimensions (L × W × H)</td><td id="specLWH">—</td></tr>
+          <tr><td>Flat Unfolded Sheet Size (incl. Bleed)</td><td id="specFlat">—</td></tr>
+          <tr><td>Glue Flap / Tuck Flap Width</td><td id="specFlaps">—</td></tr>
+          <tr><td>Box Style</td><td>Sleeve / Belly Band</td></tr>
+          <tr><td>Recommended Paper Stock</td><td>250–350 GSM — lighter stock is fine for bands and decorative sleeves</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2>About sleeves &amp; belly bands</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What is a packaging sleeve or belly band?</summary>
+          <p>A sleeve (or belly band) is a wrap-around band of board or paper that slides over a product or carton. Use it for branding, gift presentation, or to hold a lid closed. Enter the product front width (L), depth (H), and desired band height (W).</p>
+        </details>
+        <details>
+          <summary>When should I choose STE?</summary>
+          <p>STE is ideal when you want both openings on the same side of the die, or when your product and shelf presentation favor that orientation. Many tea, food, and general retail cartons use STE.</p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Other box styles</h2>
+      <div class="template-grid">
+        <a class="template-card" href="../index.html"><strong>Reverse Tuck End (RTE)</strong><span>Cosmetics &amp; pharma standard</span></a>
+        <a class="template-card" href="mailer-box.html"><strong>Mailer Box</strong><span>E-commerce shipping style</span></a>
+        <a class="template-card" href="../templates/index.html"><strong>Product Templates</strong><span>Serum, soap, candle presets</span></a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Box Styles</h4>
+        <a href="../index.html">Reverse Tuck End (RTE)</a>
+        <a href="sleeve-belly-band.html" class="active">Sleeve / Belly Band</a>
+        <a href="mailer-box.html">Mailer</a>
+        <a href="pillow-box.html">Pillow</a>
+        <a href="gable-box.html">Gable</a>
+        <a href="sleeve-belly-band.html">Sleeve</a>
+        <a href="sleeve-belly-band.html" class="active">ALB</a>
+        <!-- >Mailer Box</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../guides/dieline-line-types.html">Dieline Guide</a>
+        <a href="../guides/choosing-cardstock-gsm.html">GSM Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 PackDieline · Free client-side packaging tools</div>
+  </footer>
+
+  <script src="../js/dxf-export.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="../js/preview-3d.js"></script>
+  <script src="../js/ux-helpers.js"></script>
+  <script src="../js/dieline-sleeve.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PackDieline3D) {
+        window.PackDieline3D.mount();
+        var b = document.getElementById('btn3dToggle');
+        if (b) b.addEventListener('click', function () { window.PackDieline3D.toggleFold(); });
+      }
+    });
+  </script>
+
+  <script>
+  (function () {
+    document.querySelectorAll('[data-nav-drop]').forEach(function (drop) {
+      var btn = drop.querySelector('button');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+          if (d !== drop) { d.classList.remove('open'); var b=d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); }
+        });
+      });
+    });
+    document.addEventListener('click', function () {
+      document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+        d.classList.remove('open');
+        var b = d.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

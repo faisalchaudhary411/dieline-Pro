@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cut Line vs Crease Line vs Bleed – Packaging Dieline Guide | PackDieline</title>
+  <meta name="description" content="Learn the difference between cut lines, crease/fold lines, and bleed in packaging dielines. Color codes, best practices, and how to use them in Illustrator and print shops." />
+  <link rel="canonical" href="https://yourdomain.com/guides/dieline-line-types.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Cut vs Crease vs Bleed – Dieline Line Types" />
+  <meta property="og:description" content="Clear legend for packaging dieline line types and colors." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">PD</span>
+        PackDieline
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Generator</a>
+        <div class="nav-dropdown" data-nav-drop>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Box styles ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="../index.html">Reverse Tuck End (RTE)</a>
+            <a href="../boxes/straight-tuck-end.html">Straight Tuck End (STE)</a>
+            <a href="../boxes/mailer-box.html">Mailer</a>
+            <a href="../boxes/pillow-box.html">Pillow</a>
+            <a href="../boxes/auto-lock-bottom.html">Auto-Lock Bottom</a>
+            <a href="../boxes/gable-box.html">Gable</a>
+            <a href="../boxes/sleeve-belly-band.html">Sleeve / Belly Band</a>
+            <a href="../boxes/hexagon-box.html">Hexagon</a>
+            <a href="../boxes/index.html">All styles →</a>
+          </div>
+        </div>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <span class="badge">Guide</span>
+    <h1>Cut, Crease & Bleed Line Types</h1>
+    <p>How to read a packaging dieline and what each color means when you export from PackDieline.</p>
+  </div>
+
+  <div class="content-wrap">
+    <h2>The three essential layers</h2>
+    <p>A production-ready dieline separates geometry into layers so printers and die-makers know what to cut, what to crease, and how far artwork must extend.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3 style="color:#dc2626;">Cut lines (red)</h3>
+        <p>Solid red paths mark the outer edge of the die. These are the lines the steel rule or laser will cut through the board. In PackDieline they live in the <code>#cut-layer</code> group.</p>
+      </div>
+      <div class="feature-card">
+        <h3 style="color:#2563eb;">Crease / fold lines (blue dashed)</h3>
+        <p>Blue dashed lines show where the board will be scored or creased so it folds cleanly. They are not cut. In the SVG they are in <code>#crease-layer</code>.</p>
+      </div>
+      <div class="feature-card">
+        <h3 style="color:#16a34a;">Bleed (green)</h3>
+        <p>The green rectangle is the bleed margin—usually 3 mm (≈0.125 in). Extend background colors and images to this edge so no unprinted white shows after cutting.</p>
+      </div>
+    </div>
+
+    <h2>Why the colors matter</h2>
+    <p>Print shops and die manufacturers often expect specific spot colors or layer names. Our exports use industry-familiar red for cut and blue for crease so you can map them quickly in Illustrator or send the PDF with the legend intact. Always confirm your supplier’s preferred file setup (some want magenta/cyan instead of red/blue).</p>
+
+    <h2>Glue flaps and tuck flaps</h2>
+    <p>Glue flaps are the side panel that gets adhesive and is attached to the opposite panel. Tuck flaps are the locking flaps that insert into the box. Both are part of the cut path; creases define where they fold. PackDieline lets you adjust glue and tuck width so you can match your board thickness and product weight.</p>
+
+    <h2>Dust flaps</h2>
+    <p>On Reverse Tuck End boxes, the side panels usually include smaller “dust flaps” that fold in before the main tuck. These prevent dust and light from entering and help the box stay square. The generator includes them automatically based on width and height.</p>
+
+    <h2>Practical checklist before sending to print</h2>
+    <ol>
+      <li>Confirm finished L × W × H match the product (including any insert or cushioning).</li>
+      <li>Check that bleed is at least 3 mm unless your printer specifies otherwise.</li>
+      <li>Open the SVG in Illustrator (or similar) and verify cut/crease layers are separate.</li>
+      <li>Do a physical test fold with the same board stock when possible.</li>
+      <li>Ask the die-maker if they need a specific scale, units, or spot colors.</li>
+    </ol>
+
+    <h2>Related resources</h2>
+    <ul>
+      <li><a href="choosing-cardstock-gsm.html">Choosing cardstock GSM and thickness</a></li>
+      <li><a href="../index.html">Open the RTE dieline generator</a></li>
+      <li><a href="../templates/index.html">Browse product templates</a></li>
+    </ul>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <a href="../index.html">RTE Generator</a>
+        <a href="../templates/index.html">All Templates</a>
+        <a href="dieline-line-types.html">Dieline Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="choosing-cardstock-gsm.html">GSM Stock Guide</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 PackDieline · 100% free client-side packaging tool
+    </div>
+  </footer>
+
+
+  <script>
+  (function () {
+    document.querySelectorAll('[data-nav-drop]').forEach(function (drop) {
+      var btn = drop.querySelector('button');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+          if (d !== drop) { d.classList.remove('open'); var b=d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); }
+        });
+      });
+    });
+    document.addEventListener('click', function () {
+      document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
+        d.classList.remove('open');
+        var b = d.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

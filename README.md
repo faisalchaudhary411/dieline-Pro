@@ -1,2 +1,0 @@
-# dieline-Pro
-dieline generator

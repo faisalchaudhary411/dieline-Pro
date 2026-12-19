@@ -259,6 +259,7 @@ def generator_page(key):
     swatches = ''.join(f'<button class="swatch" type="button" data-swatch="{c}" style="background:{c}" aria-label="Box colour {c}"></button>' for c in
                        ['#3b82f6', '#16a34a', '#f59e0b', '#ef4444', '#a855f7', '#111827', '#f8f5ee', '#c9a27a'])
 
+    preset_chips = ''.join(f'<button class="preset-chip" type="button" data-dpreset="{k2}">{n2}</button>' for k2, n2 in [('minimal', 'Minimal'), ('kraft', 'Kraft eco'), ('luxury', 'Luxury gold'), ('playful', 'Playful'), ('spa', 'Spa green'), ('midnight', 'Midnight tech'), ('bold', 'Bold yellow')])
     out = head(title, desc, s['path'], depth, key, ld, extra=f'<link rel="preload" as="script" href="{r}js/vendor/three.min.js">' if False else '')
     out += nav(depth, 'gen' if home else '')
     out += f'''<div class="app" id="main">
@@ -297,13 +298,49 @@ def generator_page(key):
 <div id="preview3d"><p class="no3d">Loading 3D preview…</p></div>
 <div class="fold-bar"><button class="btn btn-primary btn-sm" type="button" id="btnPlay">↺ Unfold</button><input type="range" id="foldRange" min="0" max="100" value="100" aria-label="Fold progress"><span class="fold-label" id="foldLabel">Folded box</span></div>
 <div class="opts3d">
-<div><span class="group-label">Box colour</span><div class="swatches">{swatches}<input type="color" id="boxColor" value="#3b82f6" aria-label="Custom colour"></div></div>
-<div><label class="group-label" for="brandText">Brand text</label><input type="text" id="brandText" maxlength="24" placeholder="Your brand"></div>
-<div><span class="group-label">Artwork</span><label class="btn btn-secondary btn-sm" for="artFile" style="cursor:pointer">Upload image</label><input type="file" id="artFile" accept="image/*" hidden> <button class="btn btn-secondary btn-sm" type="button" id="clearArt" style="display:none">Remove</button></div>
-<div><label class="check"><input type="checkbox" id="toggleLabels"> Panel labels</label><label class="check" style="margin-top:.3rem"><input type="checkbox" id="toggleSpin"> Auto-rotate</label></div>
+<div><label class="check"><input type="checkbox" id="toggleLabels"> Panel labels</label></div>
+<div><label class="check"><input type="checkbox" id="toggleSpin"> Auto-rotate</label></div>
 <div><button class="btn btn-secondary btn-sm" type="button" id="snap3d">📷 Save 3D image</button></div>
 </div></div>
 </div>
+<div class="card studio" id="designStudio"><div class="card-head"><h2>Design studio</h2><span class="sub">Colours, fonts, patterns, logo. Live on the 3D box.</span></div>
+<div class="studio-body">
+<div class="studio-presets"><span class="group-label">Start from a style</span><div class="preset-row">{preset_chips}</div></div>
+<details class="ds" open><summary>Colour</summary><div class="ds-grid">
+<div class="ds-full"><span class="group-label">Box colour</span><div class="swatches">{swatches}<input type="color" id="boxColor" value="#3b82f6" aria-label="Custom colour"></div></div>
+<div><label class="group-label" for="dColor2">Second colour (gradient)</label><div class="inline"><input type="color" id="dColor2" data-d="color2" value="#1f4fd8"><button class="btn btn-secondary btn-sm" type="button" data-clear="color2">None</button></div></div>
+<div><label class="group-label" for="dGrad">Gradient direction</label><select id="dGrad" data-d="gradDir"><option value="v">Top to bottom</option><option value="h">Left to right</option><option value="d">Diagonal</option></select></div>
+</div></details>
+<details class="ds" open><summary>Text</summary><div class="ds-grid">
+<div class="ds-full"><label class="group-label" for="dHead">Headline (Enter = new line)</label><textarea id="dHead" data-d="headline" rows="2" maxlength="60" placeholder="Your brand or product name"></textarea></div>
+<div><label class="group-label" for="dTag">Tagline</label><input type="text" id="dTag" data-d="tagline" maxlength="50" placeholder="e.g. Small batch, handmade"></div>
+<div><label class="group-label" for="dDet">Detail line (front, bottom)</label><input type="text" id="dDet" data-d="details" maxlength="50" placeholder="e.g. NET WT 100 g"></div>
+<div class="ds-full"><label class="group-label" for="dBack">Back panel text</label><textarea id="dBack" data-d="backText" rows="2" maxlength="220" placeholder="Ingredients, directions, story..."></textarea></div>
+<div><label class="group-label" for="dFont">Font</label><select id="dFont" data-d="font"><option value="sans">Modern sans</option><option value="serif">Classic serif</option><option value="display">Bold display</option><option value="script">Script</option><option value="mono">Typewriter</option><option value="rounded">Friendly rounded</option></select></div>
+<div><label class="group-label" for="dEffect">Text effect</label><select id="dEffect" data-d="effect"><option value="plain">Plain</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="emboss">Emboss</option></select></div>
+<div><label class="group-label" for="dTextCol">Text colour</label><div class="inline"><input type="color" id="dTextCol" data-d="textColor" value="#ffffff"><button class="btn btn-secondary btn-sm" type="button" data-clear="textColor">Auto</button></div></div>
+<div><label class="group-label" for="dSize">Text size <output id="oSize">100%</output></label><input type="range" id="dSize" data-d="size" min="50" max="160" step="5" value="100"></div>
+<div><label class="group-label" for="dSpace">Letter spacing</label><input type="range" id="dSpace" data-d="spacing" min="0" max="0.4" step="0.02" value="0"></div>
+<div class="ds-checks"><label class="check"><input type="checkbox" data-d="caps"> UPPERCASE</label><label class="check"><input type="checkbox" data-d="rotate"> Vertical text (tall boxes)</label></div>
+</div></details>
+<details class="ds"><summary>Layout and decoration</summary><div class="ds-grid">
+<div><label class="group-label" for="dWhere">Print on</label><select id="dWhere" data-d="where"><option value="front">Front only</option><option value="front-back">Front and back</option><option value="all-sides">Front, back and sides</option><option value="lid">Top lid only</option><option value="all">Everything incl. lid</option></select></div>
+<div><label class="group-label" for="dBadge">Badge behind text</label><select id="dBadge" data-d="badge"><option value="none">None</option><option value="circle">Circle seal</option><option value="pill">Pill label</option><option value="ribbon">Ribbon band</option></select></div>
+<div><label class="group-label" for="dBadgeCol">Badge colour</label><div class="inline"><input type="color" id="dBadgeCol" data-d="badgeColor" value="#ffffff"><button class="btn btn-secondary btn-sm" type="button" data-clear="badgeColor">Auto</button></div></div>
+<div><label class="group-label" for="dFrame">Border</label><select id="dFrame" data-d="frame"><option value="none">None</option><option value="single">Single line</option><option value="double">Double line</option></select></div>
+<div class="ds-checks"><label class="check"><input type="checkbox" data-d="barcode"> Sample barcode on back</label></div>
+<div><label class="group-label" for="dPat">Pattern</label><select id="dPat" data-d="pattern"><option value="none">None</option><option value="stripes">Stripes</option><option value="diagonal">Diagonal lines</option><option value="dots">Dots</option><option value="grid">Grid</option><option value="chevron">Chevron</option><option value="waves">Waves</option><option value="kraft">Kraft paper speckle</option></select></div>
+<div><label class="group-label" for="dPatCol">Pattern colour</label><div class="inline"><input type="color" id="dPatCol" data-d="patColor" value="#ffffff"><button class="btn btn-secondary btn-sm" type="button" data-clear="patColor">Auto</button></div></div>
+<div><label class="group-label" for="dPatA">Pattern strength</label><input type="range" id="dPatA" data-d="patAlpha" min="0.04" max="0.5" step="0.02" value="0.14"></div>
+<div><label class="group-label" for="dPatS">Pattern scale</label><input type="range" id="dPatS" data-d="patScale" min="0.5" max="3" step="0.1" value="1"></div>
+</div></details>
+<details class="ds"><summary>Artwork and logo</summary><div class="ds-grid">
+<div><span class="group-label">Full artwork (covers the sheet)</span><label class="btn btn-secondary btn-sm" for="artFile" style="cursor:pointer">Upload image</label><input type="file" id="artFile" accept="image/*" hidden> <button class="btn btn-secondary btn-sm" type="button" id="clearArt" style="display:none">Remove</button></div>
+<div><span class="group-label">Logo (placed above the headline)</span><label class="btn btn-secondary btn-sm" for="logoFile" style="cursor:pointer">Upload logo</label><input type="file" id="logoFile" accept="image/*" hidden> <button class="btn btn-secondary btn-sm" type="button" id="clearLogo" style="display:none">Remove</button></div>
+<p class="hint ds-full">Images stay in your browser. They are never uploaded. Use a PNG with a transparent background for the logo.</p>
+</div></details>
+<div class="studio-foot"><button class="btn btn-secondary btn-sm" type="button" id="dReset">Reset design</button><span class="hint">Fonts depend on your device. The preview is a mock-up, not a print proof.</span></div>
+</div></div>
 <div class="specs" aria-label="Specifications"><div class="spec"><span>Finished size</span><strong id="specLWH">–</strong></div><div class="spec"><span>Flat sheet</span><strong id="specFlat">–</strong></div><div class="spec"><span>Glue / tuck</span><strong id="specFlaps">–</strong></div><div class="spec"><span>Sheet area</span><strong id="specArea">–</strong></div></div>
 </section></div>
 <main class="content-wrap wide" style="padding-top:0">
@@ -324,6 +361,7 @@ def generator_page(key):
 <script defer src="{r}js/thickness.js"></script>
 <script defer src="{r}js/dxf-export.js"></script>
 <script defer src="{r}js/ux-helpers.js"></script>
+<script defer src="{r}js/box-design.js"></script>
 <script defer src="{r}js/preview-3d.js"></script>
 <script defer src="{r}js/app.js"></script>
 <script>
@@ -359,6 +397,15 @@ content_page('boxes/index.html', 'All Box Styles – Free Dieline Generators | P
              '<tr><td>Add branding to a product</td><td><a href="sleeve-belly-band.html">Sleeve / belly band</a></td></tr></tbody></table></div>',
              [('Home', 'index.html'), ('Box styles', None)], '', 1, priority='0.9', wide=True)
 
+
+def pin_desc(t):
+    s = STYLES[t['style']]
+    tags = {'rte': '#boxtemplate #packagingdesign', 'ste': '#boxtemplate #packagingdesign', 'alb': '#boxtemplate #packagingdesign', 'mailer': '#mailerbox #smallbusiness #etsyseller',
+            'gable': '#gableboxtemplate #partyfavors #cricut', 'pillow': '#pillowbox #weddingfavors #cricut', 'hexagon': '#hexagonbox #giftbox #papercraft', 'sleeve': '#packaging #beltyband #smallbusiness'}[t['style']]
+    nm = dict(rte='reverse tuck end box', ste='straight tuck end box', alb='auto-lock bottom box', mailer='mailer box', gable='gable box', pillow='pillow box', hexagon='hexagon box', sleeve='sleeve and belly band')[t['style']]
+    d = 'Free %s dieline for %s. Size %s. Download SVG, PDF or DXF and preview the 3D fold before you cut. %s #dieline #diypackaging #freeprintable' % (nm, t['fits'], tpl_dims(t), tags)
+    return d[:480]
+
 # templates
 def tpl_dims(t):
     return '%s × %s × %s' % (('%g' % t['L']), ('%g' % t['W']), ('%g' % t['H'])) + (' in' if t['unit'] == 'in' else ' mm')
@@ -391,7 +438,8 @@ for t in TEMPLATES:
     if svg_html:
         dl = '<a class="btn btn-secondary" download="%s.svg" href="data:image/svg+xml;charset=utf-8,%s">⬇ Download SVG now</a>' % (t['slug'], urllib.parse.quote(svg_html))
     mm_dims = '%g × %g × %g mm' % (mm(t['L'], t['unit']), mm(t['W'], t['unit']), mm(t['H'], t['unit']))
-    cta = f'<div class="cta-row"><a class="btn btn-primary" href="{gen_href}">Open in generator + 3D preview</a>{dl}<a class="btn btn-secondary" href="index.html">All templates</a></div>'
+    pin_url = 'https://www.pinterest.com/pin/create/button/?' + urllib.parse.urlencode(dict(url=SITE + '/templates/' + t['slug'] + '.html', media=SITE + '/assets/pins/' + t['slug'] + '.jpg', description=pin_desc(t)))
+    cta = f'<div class="cta-row"><a class="btn btn-primary" href="{gen_href}">Open in generator + 3D preview</a>{dl}<a class="btn btn-secondary" href="{E(pin_url)}" target="_blank" rel="noopener">Save to Pinterest</a><a class="btn btn-secondary" href="index.html">All templates</a></div>'
     same = [x for x in TEMPLATES if x['style'] == t['style'] and x['slug'] != t['slug']][:3]
     rel_html = ''.join(f'<a class="template-card" href="{x["slug"]}.html"><span class="dims">{tpl_dims(x)}</span><strong>{E(x["name"])}</strong><span>{E(x["blurb"])}</span></a>' for x in same)
     body = f'''<div class="card" style="margin-bottom:1.5rem"><div class="card-head"><h2>Dieline preview</h2><span class="sub">1:1 vector · red = cut, blue = crease, green = bleed</span></div><div class="svg-wrap">{svg_html}</div></div>
@@ -478,4 +526,31 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 write('site.webmanifest', json.dumps({"name": BRAND, "short_name": BRAND, "description": TAGLINE, "start_url": "./index.html", "display": "standalone", "background_color": "#f6f5f1", "theme_color": "#1f4fd8",
                                        "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+
+# ---------------------------------------------------------------------------
+# Pinterest: pin job list for tools/make_pins.js + bulk-upload CSV
+# ---------------------------------------------------------------------------
+import csv
+BOARDS = dict(rte='Box Templates', ste='Box Templates', alb='Box Templates', mailer='Mailer Box Templates', gable='Gable Box Templates',
+              pillow='Pillow Box Templates', hexagon='Hexagon Box Templates', sleeve='Packaging Sleeves and Bands')
+jobs = []
+rows = []
+for t in TEMPLATES:
+    st = STYLES[t['style']]
+    jobs.append(dict(key=t['slug'], title=t['name'], sub=st['name'] + ' dieline', dims=tpl_dims(t), color=st['color']))
+    rows.append([t['h1'][:100], pin_desc(t), SITE + '/assets/pins/' + t['slug'] + '.jpg', SITE + '/templates/' + t['slug'] + '.html', BOARDS[t['style']],
+                 'box template, dieline, %s, free printable, diy packaging' % st['name'].split(' (')[0].lower()])
+for k in ORDER:
+    st = STYLES[k]
+    d = st['defaults']
+    jobs.append(dict(key='style-' + k, title=st['name'], sub='Free dieline generator + 3D', dims='%g × %g × %g mm' % (d['L'], d['W'], d['H']), color=st['color']))
+    rows.append([st['h1'][:100], 'Free %s dieline generator with a 3D fold preview. Enter your size, download SVG, PDF or DXF. #dieline #boxtemplate #diypackaging' % st['short'].lower(),
+                 SITE + '/assets/pins/style-' + k + '.jpg', SITE + '/' + ('' if st['path'] == 'index.html' else st['path']), BOARDS[k], 'dieline generator, box template, %s' % st['short'].lower()])
+json.dump(jobs, open(os.path.join(HERE, 'content', 'pins.json'), 'w'), ensure_ascii=False)
+os.makedirs(os.path.join(ROOT, 'pinterest'), exist_ok=True)
+with open(os.path.join(ROOT, 'pinterest', 'pins.csv'), 'w', newline='', encoding='utf-8') as fh:
+    w = csv.writer(fh)
+    w.writerow(['Title', 'Description', 'Media URL', 'Link', 'Pinterest board', 'Keywords'])
+    w.writerows(rows)
+
 print('Built %d pages for %s' % (len(PAGES) + 1, SITE))

@@ -13,7 +13,7 @@ window.PackDieline3D = (function () {
     net: null, meshes: [], warp: null, ghost: null,
     t: 1, target: 1, playing: false,
     theta: 0.62, phi: 1.12, dist: 215, tDist: 215, spin: false,
-    color: '#3b82f6', artImg: null, labels: false, brand: '',
+    color: '#3b82f6', artImg: null, logoImg: null, labels: false, brand: '', design: null,
     tex: null, dirty: true, onT: null, norm: 1
   };
 
@@ -26,6 +26,7 @@ window.PackDieline3D = (function () {
 
   /* ---------------- texture (artwork / colour mapped on the flat sheet) ---------------- */
   function buildTexture() {
+    initDesign();
     var net = S.net;
     if (!net) return null;
     var W = net.totalW, H = net.totalH;
@@ -34,21 +35,21 @@ window.PackDieline3D = (function () {
     var cv = document.createElement('canvas');
     cv.width = cw; cv.height = ch;
     var g = cv.getContext('2d');
-    g.fillStyle = S.color;
-    g.fillRect(0, 0, cw, ch);
+    var k = cw / W;
+    var D = window.PackDielineDesign, d = S.design, ref = d.color;
     if (S.artImg) {
+      g.fillStyle = d.color; g.fillRect(0, 0, cw, ch);
       var ir = S.artImg.width / S.artImg.height, cr = cw / ch;
       var dw, dh;
       if (ir > cr) { dh = ch; dw = ch * ir; } else { dw = cw; dh = cw / ir; }
       g.drawImage(S.artImg, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      if (D) ref = D.base(g, cw, ch, k, d, true);
+    } else if (D) {
+      ref = D.base(g, cw, ch, k, d, false);
     } else {
-      // subtle soft sheen so flat colour does not look like a plastic placeholder
-      var gr = g.createLinearGradient(0, 0, cw, ch);
-      gr.addColorStop(0, 'rgba(255,255,255,0.14)');
-      gr.addColorStop(1, 'rgba(0,0,0,0.10)');
-      g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
+      g.fillStyle = d.color; g.fillRect(0, 0, cw, ch);
     }
-    var k = cw / W;
+    if (D && net.byId) D.overlay(g, net, k, cw, ch, d, S.logoImg, S.artImg ? '#222222' : ref);
     if (S.labels && net.panels && !net.pillow) {
       g.lineWidth = 2;
       net.panels.forEach(function (p) {
@@ -65,17 +66,6 @@ window.PackDieline3D = (function () {
           g.fillText(p.label.toUpperCase(), c[0], c[1]);
         }
       });
-    }
-    if (S.brand && net.byId && (net.byId.P1 || net.byId.B)) {
-      var rootP = net.byId.P1 || net.byId.B;
-      var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
-      rootP.poly.forEach(function (q) { mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); });
-      var fw = (mxx - mnx) * k, fh = (mxy - mny) * k;
-      var fs = Math.min(fw * 0.8 / Math.max(3, S.brand.length * 0.58), fh * 0.3);
-      g.font = '800 ' + fs + 'px system-ui,sans-serif';
-      g.fillStyle = 'rgba(255,255,255,0.95)';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(S.brand, (mnx + mxx) / 2 * k, (mny + mxy) / 2 * k, fw * 0.9);
     }
     var tex = new THREE.CanvasTexture(cv);
     tex.anisotropy = 4;
@@ -398,10 +388,17 @@ window.PackDieline3D = (function () {
   function restyle() { if (!S.net) return; makeMaterials(); S.meshes.forEach(function (m) { var kids = m.group.children; kids[0].material = S.matOut; kids[1].material = S.matIn; });
     if (S.warp) { S.warp.group.children[0].material = S.matOut; S.warp.group.children[1].material = S.matIn; }
     S.dirty = true; }
-  function setColor(hex) { S.color = hex; restyle(); }
+  var pend = false;
+  function schedule() { if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function () { pend = false; restyle(); }); }
+  function initDesign() { if (!S.design) { S.design = {}; var D = window.PackDielineDesign; if (D) for (var k in D.DEFAULTS) S.design[k] = D.DEFAULTS[k]; else S.design.color = '#3b82f6'; } }
+  function setDesign(o) { initDesign(); for (var k in o) S.design[k] = o[k]; if ('color' in o) S.color = o.color; schedule(); }
+  function getDesign() { initDesign(); var c = {}; for (var k in S.design) c[k] = S.design[k]; return c; }
+  function applyPreset(name) { initDesign(); var D = window.PackDielineDesign; if (!D) return getDesign(); S.design = D.preset(name, S.design); S.color = S.design.color; restyle(); return getDesign(); }
+  function setColor(hex) { setDesign({ color: hex }); }
   function setArtwork(img) { S.artImg = img; restyle(); }
+  function setLogo(img) { S.logoImg = img; restyle(); }
   function setLabels(on) { S.labels = !!on; restyle(); }
-  function setBrand(txt) { S.brand = txt || ''; restyle(); }
+  function setBrand(txt) { setDesign({ headline: txt || '' }); }
   function setSpin(on) { S.spin = !!on; S.dirty = true; }
   function view(name) {
     var v = { front: [0, 1.4], iso: [0.62, 1.12], back: [Math.PI, 1.3], top: [0.0, 0.2], side: [Math.PI / 2, 1.4] }[name];
@@ -418,7 +415,7 @@ window.PackDieline3D = (function () {
 
   return {
     supported: hasWebGL, mount: mount, update: update, setFold: setFold, play: play, pause: pause, toggle: toggle,
-    setColor: setColor, setArtwork: setArtwork, setLabels: setLabels, setBrand: setBrand, setSpin: setSpin,
+    setColor: setColor, setArtwork: setArtwork, setLogo: setLogo, setDesign: setDesign, getDesign: getDesign, applyPreset: applyPreset, setLabels: setLabels, setBrand: setBrand, setSpin: setSpin,
     view: view, snapshot: snapshot, onProgress: onProgress, onDone: onDone, state: state
   };
 })();

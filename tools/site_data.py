@@ -356,3 +356,86 @@ BLOG = [
 <ol><li>Pick a style and size from a template.</li><li>Print and fold a paper sample.</li><li>Design artwork on the SVG, with 3 mm bleed.</li><li>Check it in the <a href="../guides/3d-mockup-from-dieline.html">3D preview</a>.</li><li>Cut small batches on a cutter or send the DXF to a printer.</li></ol>
 <p>Start small: 20 handcut boxes tell you more than 2,000 printed ones.</p>"""),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Extra templates (compact form). (slug, style, name, L, W, H, unit, fits, tip)
+# ---------------------------------------------------------------------------
+_KIND = dict(rte='Reverse Tuck End Box', ste='Straight Tuck Box', alb='Auto-Lock Bottom Box', mailer='Mailer Box',
+             gable='Gable Box', pillow='Pillow Box', hexagon='Hexagon Box', sleeve='Sleeve')
+_EXTRA = [
+ # --- reverse tuck end
+ ('cbd-tincture-30ml-box-dieline', 'rte', 'CBD Tincture Box', 35, 35, 110, 'mm', 'a 30 ml tincture dropper bottle', 'Leave room for the dropper cap and add a compliance panel on the back.'),
+ ('lotion-60ml-box-dieline', 'rte', 'Lotion 60ml Box', 40, 40, 120, 'mm', 'a 60 ml lotion or cream bottle', 'Squeezable bottles shift while shipping. A small paper insert keeps them upright.'),
+ ('hand-cream-tube-box-dieline', 'rte', 'Hand Cream Tube Box', 45, 30, 140, 'mm', 'a 50 ml hand cream tube', 'Measure the tube with its crimp, not just the body.'),
+ ('essential-oil-10ml-box-dieline', 'rte', 'Essential Oil Box', 25, 25, 75, 'mm', 'a 10 ml essential oil roller or dropper', 'Small boxes need a thin board, 250–300 gsm folds cleanly.'),
+ ('lip-balm-box-dieline', 'rte', 'Lip Balm Box', 20, 20, 70, 'mm', 'a standard lip balm tube', 'Use a 10 mm tuck. Longer tucks fight a tiny box.'),
+ ('beard-oil-box-dieline', 'rte', 'Beard Oil Box', 35, 35, 115, 'mm', 'a 30 ml beard oil bottle', 'Dark board with a single foil logo looks premium at low cost.'),
+ ('deodorant-stick-box-dieline', 'rte', 'Deodorant Stick Box', 40, 30, 110, 'mm', 'an oval 50 g deodorant stick', 'Measure the widest point of the oval, then add 1.5 mm clearance.'),
+ ('hair-oil-100ml-box-dieline', 'rte', 'Hair Oil 100ml Box', 40, 40, 130, 'mm', 'a 100 ml hair oil bottle', 'Put usage directions on the back panel so the front stays clean.'),
+ ('shampoo-bar-box-dieline', 'rte', 'Shampoo Bar Box', 90, 60, 30, 'mm', 'a round or rectangular shampoo bar', 'Soap-type products sweat. Choose uncoated or aqueous-coated board.'),
+ ('bath-bomb-box-dieline', 'rte', 'Bath Bomb Box', 70, 70, 70, 'mm', 'a 60–70 mm round bath bomb', 'Add a window die-cut only if the bomb is individually wrapped.'),
+ ('eyeshadow-palette-box-dieline', 'rte', 'Eyeshadow Palette Box', 90, 70, 20, 'mm', 'a small eyeshadow palette', 'A flat box is easy to ship in a poly mailer.'),
+ ('rte-3x3x5in-box-dieline', 'rte', 'RTE 3×3×5 in', 3, 3, 5, 'in', 'bottles and jars in a 3 in square footprint', 'Check the inch values on the toggle; the files export in mm.'),
+ ('rte-2x2x4in-box-dieline', 'rte', 'RTE 2×2×4 in', 2, 2, 4, 'in', 'small bottles, tubes and rolls', 'Print a paper sample before you order a full run.'),
+ ('rte-80x30x30mm-box-dieline', 'rte', 'RTE 80×30×30', 80, 30, 30, 'mm', 'pens, brushes and slim accessories', 'Long thin boxes need a deeper score on thick board.'),
+ # --- straight tuck end
+ ('business-card-box-dieline', 'ste', 'Business Card Box', 95, 55, 25, 'mm', 'about 50 standard business cards', 'Leave 2 mm clearance so cards slide out without catching.'),
+ ('supplement-bottle-box-dieline', 'ste', 'Supplement Bottle Box', 55, 55, 105, 'mm', 'a 60-count supplement bottle', 'Reserve a panel for supplement facts and a barcode.'),
+ ('chocolate-bar-box-dieline', 'ste', 'Chocolate Bar Box', 170, 85, 15, 'mm', 'a 100 g chocolate bar', 'Food-contact board and inks should be food-safe. Ask your printer.'),
+ ('tea-bag-box-dieline', 'ste', 'Tea Bag Box', 80, 60, 100, 'mm', 'about 20 pyramid tea bags', 'A straight tuck opens from the top, ideal for pulling bags out.'),
+ ('playing-card-box-dieline', 'ste', 'Playing Card Box', 65, 25, 90, 'mm', 'a standard poker-size deck', 'Use 300–350 gsm so the box keeps its shape under daily use.'),
+ ('spice-jar-box-dieline', 'ste', 'Spice Jar Box', 50, 50, 100, 'mm', 'a 100 ml spice jar', 'Make a 3-jar sleeve for a gift set using the sleeve generator.'),
+ # --- auto lock bottom
+ ('honey-jar-box-dieline', 'alb', 'Honey Jar Box', 60, 60, 90, 'mm', 'a 250 g honey jar', 'The locking bottom holds glass weight better than a tuck.'),
+ ('candle-3oz-box-dieline', 'alb', 'Candle 3oz Box', 65, 65, 65, 'mm', 'a 3 oz travel candle tin or jar', 'Glass jars need clearance of 1.5–2 mm per side.'),
+ ('face-cream-jar-box-dieline', 'alb', 'Face Cream Jar Box', 60, 60, 60, 'mm', 'a 50 g cosmetic cream jar', 'Add a soft-touch laminate for a luxury feel.'),
+ ('hot-sauce-bottle-box-dieline', 'alb', 'Hot Sauce Box', 55, 55, 190, 'mm', 'a 5 oz woozy bottle', 'Tall boxes need 350 gsm or more for stiffness.'),
+ ('wine-bottle-box-dieline', 'alb', 'Wine Bottle Box', 85, 85, 330, 'mm', 'a 750 ml wine bottle', 'Use E-flute corrugated rather than cardstock for this weight.'),
+ # --- mailer
+ ('subscription-box-dieline', 'mailer', 'Subscription Box', 260, 200, 90, 'mm', 'a monthly product bundle', 'Print the inside lid. It is the unboxing photo your customers share.'),
+ ('tshirt-mailer-dieline', 'mailer', 'T-Shirt Mailer', 300, 230, 50, 'mm', 'a folded T-shirt or hoodie panel', 'Fold the shirt first, measure the stack, then add 5 mm.'),
+ ('jewelry-mailer-dieline', 'mailer', 'Jewelry Mailer', 100, 100, 30, 'mm', 'a ring, necklace or earring box', 'A small mailer ships as a large letter in many countries.'),
+ ('phone-case-mailer-dieline', 'mailer', 'Phone Case Mailer', 180, 100, 25, 'mm', 'a phone case with retail packaging', 'Check the carrier rules for flat-rate envelope sizes.'),
+ ('candle-mailer-dieline', 'mailer', 'Candle Mailer', 120, 120, 120, 'mm', 'one 8 oz candle with padding', 'Add paper shred or a die-cut insert to stop the jar moving.'),
+ ('sticker-mailer-dieline', 'mailer', 'Sticker Mailer', 230, 160, 20, 'mm', 'flat sticker sheets and cards', 'A flat mailer saves postage. Keep the height under 20 mm.'),
+ ('pr-box-dieline', 'mailer', 'PR Box', 200, 200, 80, 'mm', 'a PR or influencer gift set', 'Make it look special. Fill the inside with a printed pattern.'),
+ ('a5-notebook-mailer-dieline', 'mailer', 'A5 Notebook Mailer', 220, 160, 30, 'mm', 'an A5 notebook or planner', 'A5 is 210 × 148 mm; the extra gives you clearance.'),
+ # --- gable
+ ('party-favor-gable-dieline', 'gable', 'Party Favor Gable', 70, 70, 70, 'mm', 'candies and small party favors', 'Punch a hole in the handle tabs and tie a ribbon.'),
+ ('takeaway-lunch-gable-dieline', 'gable', 'Takeaway Lunch Gable', 160, 90, 100, 'mm', 'a sandwich or small lunch set', 'Use food-safe board and a grease-resistant liner.'),
+ ('cookie-gable-dieline', 'gable', 'Cookie Gable', 120, 80, 60, 'mm', 'four to six cookies', 'Wrap cookies in parchment before they go in.'),
+ ('kids-party-gable-dieline', 'gable', 'Kids Party Gable', 100, 100, 120, 'mm', 'goodies for a kids party', 'Print a name tag area on the roof so it works as a place card.'),
+ ('easter-treat-gable-dieline', 'gable', 'Easter Treat Gable', 85, 60, 70, 'mm', 'a few eggs and treats', 'Print pastel artwork and send the SVG to a cutting machine.'),
+ # --- pillow
+ ('pillow-jewelry-dieline', 'pillow', 'Jewelry Pillow', 70, 45, 20, 'mm', 'a pair of earrings or a pendant', 'Pillow boxes bend with the paper grain. Fold along the grain.'),
+ ('pillow-candy-dieline', 'pillow', 'Candy Pillow', 100, 60, 25, 'mm', 'wrapped candy or chocolates', 'Use food-safe board and a window for a retail look.'),
+ ('pillow-gift-card-dieline', 'pillow', 'Gift Card Pillow', 100, 60, 15, 'mm', 'a gift card or voucher', 'A slim pillow is quick to assemble in bulk.'),
+ ('pillow-soap-dieline', 'pillow', 'Soap Pillow', 90, 55, 28, 'mm', 'a small guest soap', 'Keep the soap wrapped; oils will stain uncoated board.'),
+ ('pillow-tea-dieline', 'pillow', 'Tea Pillow', 80, 50, 18, 'mm', 'two or three tea bags', 'Add a string and tag for a wedding favour.'),
+ # --- hexagon
+ ('hexagon-truffle-dieline', 'hexagon', 'Truffle Hexagon', 30, 12, 45, 'mm', 'one or two chocolate truffles', 'Hexagons look best in thin board with a metallic finish.'),
+ ('hexagon-ornament-dieline', 'hexagon', 'Ornament Hexagon', 40, 20, 70, 'mm', 'a small tree ornament', 'Add a hanging loop through the lid.'),
+ ('hexagon-perfume-sample-dieline', 'hexagon', 'Perfume Sample Hexagon', 25, 10, 70, 'mm', 'a perfume sample vial', 'Make a set of six in six colours for a gift pack.'),
+ ('hexagon-cookie-dieline', 'hexagon', 'Cookie Hexagon', 55, 25, 40, 'mm', 'one large cookie', 'Line with parchment; cookies leave oil on board.'),
+ # --- sleeve
+ ('gift-set-band-dieline', 'sleeve', 'Gift Set Band', 220, 40, 60, 'mm', 'a gift set tray or box', 'A band is cheaper than a full box and still looks branded.'),
+ ('soap-duo-sleeve-dieline', 'sleeve', 'Soap Duo Sleeve', 150, 40, 50, 'mm', 'two bars of soap side by side', 'Wrap the soaps first so oils do not reach the sleeve.'),
+ ('chocolate-bar-sleeve-dieline', 'sleeve', 'Chocolate Bar Sleeve', 160, 85, 15, 'mm', 'a chocolate bar in a foil wrapper', 'Use a gloss coating to match the foil wrapper.'),
+ ('cosmetic-tube-sleeve-dieline', 'sleeve', 'Cosmetic Tube Sleeve', 150, 45, 45, 'mm', 'a cosmetic tube or small bottle', 'Add a perforated tear line if it is a tamper-evident band.'),
+ ('candle-sleeve-dieline', 'sleeve', 'Candle Sleeve', 250, 100, 100, 'mm', 'a straight-sided candle jar', 'Use matte stock and a single colour for a minimal look.'),
+]
+
+
+def _fmt(v):
+    return ('%g' % v)
+
+
+for _slug, _st, _name, _L, _W, _H, _u, _fits, _tip in _EXTRA:
+    _kind = _KIND[_st]
+    _dim = '%s × %s × %s %s' % (_fmt(_L), _fmt(_W), _fmt(_H), 'in' if _u == 'in' else 'mm')
+    if _st == 'sleeve':
+        _dim = '%s mm wide × %s mm band × %s mm deep' % (_fmt(_L), _fmt(_W), _fmt(_H)) if _u == 'mm' else _dim
+    TEMPLATES.append(T(_slug, _st, _name, _L, _W, _H, _u,
+                       '%s Dieline (%s)' % (_name if _name.lower().endswith(('box', 'mailer', 'sleeve', 'band')) else _name + ' Box', _dim),
+                       'Free %s template for %s.' % (_kind.lower(), _fits), _fits, _tip))

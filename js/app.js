@@ -333,7 +333,53 @@
     });
     var lab = $('toggleLabels'); if (lab) lab.addEventListener('change', function () { PackDieline3D.setLabels(lab.checked); });
     var spin = $('toggleSpin'); if (spin) spin.addEventListener('change', function () { PackDieline3D.setSpin(spin.checked); });
-    var brand = $('brandText'); if (brand) brand.addEventListener('input', function () { PackDieline3D.setBrand(brand.value.trim().slice(0, 24)); });
+    /* ---- design studio ---- */
+    var STORE = 'pd-design-v1', saveT = null;
+    function persist() {
+      clearTimeout(saveT);
+      saveT = setTimeout(function () { try { localStorage.setItem(STORE, JSON.stringify(PackDieline3D.getDesign())); } catch (e) {} }, 400);
+    }
+    function sync(d) {
+      document.querySelectorAll('[data-d]').forEach(function (el) {
+        var v = d[el.dataset.d]; if (v === undefined) return;
+        if (el.type === 'checkbox') el.checked = !!v;
+        else if (el.type === 'color') { if (v) el.value = v; }
+        else el.value = v;
+      });
+      if (col && d.color) col.value = d.color;
+      var o = $('oSize'); if (o) o.textContent = (d.size || 100) + '%';
+    }
+    document.querySelectorAll('[data-d]').forEach(function (el) {
+      var ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+      el.addEventListener(ev, function () {
+        var v = el.type === 'checkbox' ? el.checked : (el.type === 'range' ? Number(el.value) : el.value);
+        var o = {}; o[el.dataset.d] = v; PackDieline3D.setDesign(o);
+        if (el.dataset.d === 'size') { var os = $('oSize'); if (os) os.textContent = v + '%'; }
+        persist();
+      });
+    });
+    document.querySelectorAll('[data-clear]').forEach(function (b) {
+      b.addEventListener('click', function () { var o = {}; o[b.dataset.clear] = ''; PackDieline3D.setDesign(o); persist(); });
+    });
+    document.querySelectorAll('[data-dpreset]').forEach(function (b) {
+      b.addEventListener('click', function () { sync(PackDieline3D.applyPreset(b.dataset.dpreset)); persist(); });
+    });
+    on('dReset', function () {
+      var D = window.PackDielineDesign; if (!D) return;
+      PackDieline3D.setDesign(JSON.parse(JSON.stringify(D.DEFAULTS))); sync(D.DEFAULTS); PackDieline3D.setArtwork(null); PackDieline3D.setLogo(null);
+      var c1 = $('clearArt'), c2 = $('clearLogo'); if (c1) c1.style.display = 'none'; if (c2) c2.style.display = 'none'; persist();
+    });
+    var logoF = $('logoFile');
+    if (logoF) logoF.addEventListener('change', function () {
+      var f = logoF.files && logoF.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { alert('Please choose a PNG or JPG image.'); return; }
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () { PackDieline3D.setLogo(img); URL.revokeObjectURL(url); var c = $('clearLogo'); if (c) c.style.display = ''; };
+      img.src = url;
+    });
+    on('clearLogo', function () { PackDieline3D.setLogo(null); if (logoF) logoF.value = ''; $('clearLogo').style.display = 'none'; });
+    try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved) { PackDieline3D.setDesign(saved); } } catch (e) {}
+    sync(PackDieline3D.getDesign());
     var file = $('artFile');
     if (file) file.addEventListener('change', function () {
       var f = file.files && file.files[0]; if (!f) return;

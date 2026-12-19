@@ -57,7 +57,7 @@
   function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
   /* ---------- background: gradient + pattern + sheen ---------- */
-  function base(g, cw, ch, k, d, hasArt) {
+  function base(g, cw, ch, k, d, hasArt, noSheen) {
     var ref = d.color2 ? mix(d.color, d.color2, 0.5) : d.color;
     if (hasArt) return ref;
     var fill = d.color;
@@ -68,6 +68,7 @@
     }
     g.fillStyle = fill; g.fillRect(0, 0, cw, ch);
     pattern(g, cw, ch, k, d, ref);
+    if (noSheen) return ref;
     var sh = g.createLinearGradient(0, 0, cw, ch);
     sh.addColorStop(0, 'rgba(255,255,255,0.12)'); sh.addColorStop(1, 'rgba(0,0,0,0.09)');
     g.fillStyle = sh; g.fillRect(0, 0, cw, ch);

@@ -25,13 +25,11 @@ window.PackDieline3D = (function () {
   }
 
   /* ---------------- texture (artwork / colour mapped on the flat sheet) ---------------- */
-  function buildTexture() {
+  /* Paints the design onto a canvas. margin = extra mm around the sheet (bleed) for print export. */
+  function paintSheet(net, pxPerMm, margin, withLabels) {
     initDesign();
-    var net = S.net;
-    if (!net) return null;
-    var W = net.totalW, H = net.totalH;
-    var px = Math.min(2048, Math.max(512, Math.round(W * 6)));
-    var cw = px, ch = Math.max(64, Math.round(px * H / W));
+    var W = net.totalW + margin * 2, H = net.totalH + margin * 2;
+    var cw = Math.max(64, Math.round(W * pxPerMm)), ch = Math.max(64, Math.round(H * pxPerMm));
     var cv = document.createElement('canvas');
     cv.width = cw; cv.height = ch;
     var g = cv.getContext('2d');
@@ -45,12 +43,14 @@ window.PackDieline3D = (function () {
       g.drawImage(S.artImg, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
       if (D) ref = D.base(g, cw, ch, k, d, true);
     } else if (D) {
-      ref = D.base(g, cw, ch, k, d, false);
+      ref = D.base(g, cw, ch, k, d, false, !withLabels);
     } else {
       g.fillStyle = d.color; g.fillRect(0, 0, cw, ch);
     }
+    g.save();
+    g.translate(margin * k, margin * k);
     if (D && net.byId) D.overlay(g, net, k, cw, ch, d, S.logoImg, S.artImg ? '#222222' : ref);
-    if (S.labels && net.panels && !net.pillow) {
+    if (withLabels && S.labels && net.panels && !net.pillow) {
       g.lineWidth = 2;
       net.panels.forEach(function (p) {
         g.beginPath();
@@ -67,6 +67,16 @@ window.PackDieline3D = (function () {
         }
       });
     }
+    g.restore();
+    return cv;
+  }
+  function renderArtwork(net, pxPerMm, margin) { return paintSheet(net, pxPerMm, margin || 0, false); }
+
+  function buildTexture() {
+    var net = S.net;
+    if (!net) return null;
+    var px = Math.min(2048, Math.max(512, Math.round(net.totalW * 6)));
+    var cv = paintSheet(net, px / net.totalW, 0, true);
     var tex = new THREE.CanvasTexture(cv);
     tex.anisotropy = 4;
     if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
@@ -415,7 +425,7 @@ window.PackDieline3D = (function () {
 
   return {
     supported: hasWebGL, mount: mount, update: update, setFold: setFold, play: play, pause: pause, toggle: toggle,
-    setColor: setColor, setArtwork: setArtwork, setLogo: setLogo, setDesign: setDesign, getDesign: getDesign, applyPreset: applyPreset, setLabels: setLabels, setBrand: setBrand, setSpin: setSpin,
+    renderArtwork: renderArtwork, setColor: setColor, setArtwork: setArtwork, setLogo: setLogo, setDesign: setDesign, getDesign: getDesign, applyPreset: applyPreset, setLabels: setLabels, setBrand: setBrand, setSpin: setSpin,
     view: view, snapshot: snapshot, onProgress: onProgress, onDone: onDone, state: state
   };
 })();

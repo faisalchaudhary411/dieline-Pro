@@ -240,6 +240,61 @@
       } finally { if (window.PackDielineUX) PackDielineUX.setPdfLoading(btn, false); }
     }, 30);
   }
+
+  /* ---------------- print artwork export (design studio) ---------------- */
+  function artCanvas(maxPx, dpi) {
+    var p = getParams(), m = Math.max(0, p.bleed || 0);
+    var wMm = net.totalW + m * 2, hMm = net.totalH + m * 2;
+    var pxMm = Math.min(dpi / 25.4, maxPx / Math.max(wMm, hMm));
+    return { cv: PackDieline3D.renderArtwork(net, pxMm, m), margin: m, wMm: wMm, hMm: hMm, dpi: Math.round(pxMm * 25.4) };
+  }
+  function downloadArtPng() {
+    var a = artCanvas(4096, 300);
+    a.cv.toBlob(function (b) { save(b, baseName().replace('-dieline', '') + '-artwork-' + a.dpi + 'dpi.png'); }, 'image/png');
+    remember();
+  }
+  function downloadArtSvg() {
+    var a = artCanvas(2400, 150);
+    var uri = a.cv.toDataURL('image/jpeg', 0.88);
+    var s = exportSvgString();
+    var layer = '<g id="art-layer"><image x="' + r3(-a.margin) + '" y="' + r3(-a.margin) + '" width="' + r3(a.wMm) + '" height="' + r3(a.hMm) + '" preserveAspectRatio="none" href="' + uri + '" xlink:href="' + uri + '"/></g>';
+    s = s.replace(/<svg /, '<svg xmlns:xlink="http://www.w3.org/1999/xlink" ');
+    var i = s.indexOf('<g id="bleed-layer">');
+    s = i > -1 ? s.slice(0, i) + layer + s.slice(i) : s.replace('</svg>', layer + '</svg>');
+    save(new Blob([s], { type: 'image/svg+xml;charset=utf-8' }), baseName().replace('-dieline', '') + '-artwork-dieline.svg');
+    remember();
+  }
+  function downloadArtPdf() {
+    if (!window.jspdf || !window.jspdf.jsPDF) { alert('PDF library is still loading. Try again in a moment.'); return; }
+    var btn = $('dlArtPdf'); if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'Building…'; }
+    setTimeout(function () {
+      try {
+        var p = getParams(), m = Math.max(10, p.bleed + 6);
+        var a = artCanvas(3600, 300), uri = a.cv.toDataURL('image/jpeg', 0.92);
+        var pw = net.totalW + m * 2, ph = net.totalH + m * 2;
+        var pdf = new window.jspdf.jsPDF({ orientation: pw >= ph ? 'landscape' : 'portrait', unit: 'mm', format: [pw, ph] });
+        pdf.setProperties({ title: meta.name + ' artwork', subject: 'Packaging artwork and dieline', creator: 'PackDieline' });
+        var lines = function (bleedBox) {
+          if (bleedBox && p.bleed > 0) { pdf.setDrawColor(22, 163, 74); pdf.setLineWidth(0.25); pdf.rect(m - p.bleed, m - p.bleed, net.totalW + p.bleed * 2, net.totalH + p.bleed * 2); }
+          pdf.setDrawColor(37, 99, 235); pdf.setLineWidth(0.25); pdf.setLineDashPattern([2.5, 1.8], 0);
+          net.creases.forEach(function (c) { pdf.line(c[0] + m, c[1] + m, c[2] + m, c[3] + m); });
+          pdf.setLineDashPattern([], 0); pdf.setDrawColor(220, 38, 38); pdf.setLineWidth(0.35);
+          net.cutPaths.forEach(function (path) {
+            var pts = path.pts, n = pts.length;
+            for (var i = 0; i < n - 1; i++) pdf.line(pts[i][0] + m, pts[i][1] + m, pts[i + 1][0] + m, pts[i + 1][1] + m);
+            if (path.closed) pdf.line(pts[n - 1][0] + m, pts[n - 1][1] + m, pts[0][0] + m, pts[0][1] + m);
+          });
+        };
+        var place = function () { pdf.addImage(uri, 'JPEG', m - a.margin, m - a.margin, a.wMm, a.hMm, undefined, 'FAST'); };
+        place();                                   // page 1: print artwork only
+        pdf.setFontSize(7); pdf.setTextColor(120); pdf.text('Page 1: artwork with ' + r3(a.margin) + ' mm bleed (print file). Page 2: proof with cut and crease lines. Page 3: dieline only.', 4, ph - 3);
+        pdf.addPage([pw, ph], pw >= ph ? 'landscape' : 'portrait'); place(); lines(true);   // page 2: proof
+        pdf.addPage([pw, ph], pw >= ph ? 'landscape' : 'portrait'); lines(true);            // page 3: dieline only
+        pdf.save(baseName().replace('-dieline', '') + '-artwork-and-dieline.pdf');
+        remember();
+      } finally { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t || 'Print PDF'; } }
+    }, 40);
+  }
   function dxfLayers() {
     var sel = $('dxfPreset');
     var id = sel ? sel.value : 'standard';
@@ -364,6 +419,7 @@
     document.querySelectorAll('[data-dpreset]').forEach(function (b) {
       b.addEventListener('click', function () { sync(PackDieline3D.applyPreset(b.dataset.dpreset)); persist(); });
     });
+    on('dlArtPng', downloadArtPng); on('dlArtSvg', downloadArtSvg); on('dlArtPdf', downloadArtPdf);
     on('dReset', function () {
       var D = window.PackDielineDesign; if (!D) return;
       PackDieline3D.setDesign(JSON.parse(JSON.stringify(D.DEFAULTS))); sync(D.DEFAULTS); PackDieline3D.setArtwork(null); PackDieline3D.setLogo(null);

@@ -339,7 +339,8 @@ def generator_page(key):
 <div><span class="group-label">Logo (placed above the headline)</span><label class="btn btn-secondary btn-sm" for="logoFile" style="cursor:pointer">Upload logo</label><input type="file" id="logoFile" accept="image/*" hidden> <button class="btn btn-secondary btn-sm" type="button" id="clearLogo" style="display:none">Remove</button></div>
 <p class="hint ds-full">Images stay in your browser. They are never uploaded. Use a PNG with a transparent background for the logo.</p>
 </div></details>
-<div class="studio-foot"><button class="btn btn-secondary btn-sm" type="button" id="dReset">Reset design</button><span class="hint">Fonts depend on your device. The preview is a mock-up, not a print proof.</span></div>
+<div class="ds-export"><span class="group-label">Export your design (includes bleed)</span><div class="inline-btns"><button class="btn btn-primary btn-sm" type="button" id="dlArtPng">⬇ Artwork PNG (300 dpi)</button><button class="btn btn-primary btn-sm" type="button" id="dlArtPdf">⬇ Print PDF: artwork + dieline</button><button class="btn btn-secondary btn-sm" type="button" id="dlArtSvg">⬇ SVG with artwork</button></div><p class="hint">The PDF has 3 pages: artwork only, proof with cut and crease lines, dieline only. Check colours and fonts with your printer. Screen colours (RGB) can print differently (CMYK).</p></div>
+<div class="studio-foot"><button class="btn btn-secondary btn-sm" type="button" id="dReset">Reset design</button><span class="hint">Fonts depend on your device. Always test a sample.</span></div>
 </div></div>
 <div class="specs" aria-label="Specifications"><div class="spec"><span>Finished size</span><strong id="specLWH">–</strong></div><div class="spec"><span>Flat sheet</span><strong id="specFlat">–</strong></div><div class="spec"><span>Glue / tuck</span><strong id="specFlaps">–</strong></div><div class="spec"><span>Sheet area</span><strong id="specArea">–</strong></div></div>
 </section></div>

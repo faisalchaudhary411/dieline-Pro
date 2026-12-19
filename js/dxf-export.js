@@ -93,7 +93,12 @@ window.PackDielineDXF = (function () {
     const layerBleed = (opts.layers && opts.layers.bleed) || 'BLEED';
 
     let entities = '';
-    entities += pathToLines(opts.cutPath, layerCut, yFlip);
+    (opts.cutPaths || []).forEach(function (path) {
+      var pts = path.pts, n = pts.length;
+      for (var i = 0; i < n - 1; i++) entities += lineEntity(layerCut, pts[i][0], yFlip - pts[i][1], pts[i + 1][0], yFlip - pts[i + 1][1]);
+      if (path.closed) entities += lineEntity(layerCut, pts[n - 1][0], yFlip - pts[n - 1][1], pts[0][0], yFlip - pts[0][1]);
+    });
+    if (opts.cutPath) entities += pathToLines(opts.cutPath, layerCut, yFlip);
 
     (opts.creases || []).forEach(function (c) {
       entities += lineEntity(layerCrease, c[0], yFlip - c[1], c[2], yFlip - c[3]);

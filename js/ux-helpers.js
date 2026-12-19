@@ -39,28 +39,15 @@ window.PackDielineUX = (function () {
       return;
     }
     bar.style.display = 'flex';
-    bar.innerHTML =
-      '<span class="presets-label" style="width:100%;margin-bottom:0.25rem;">Recent</span>' +
-      filtered
-        .map(function (r) {
-          const label = r.name || (r.L + '×' + r.W + '×' + r.H + r.unit);
-          return (
-            '<button type="button" class="preset-chip recent-chip" data-l="' +
-            r.L +
-            '" data-w="' +
-            r.W +
-            '" data-h="' +
-            r.H +
-            '" data-unit="' +
-            r.unit +
-            '" data-name="' +
-            (r.name || '') +
-            '">' +
-            label +
-            '</button>'
-          );
-        })
-        .join('');
+    bar.innerHTML = '<span class="presets-label" style="width:100%;margin-bottom:0.25rem;">Recent</span>';
+    filtered.forEach(function (r) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-chip recent-chip';
+      btn.dataset.l = r.L; btn.dataset.w = r.W; btn.dataset.h = r.H; btn.dataset.unit = r.unit; btn.dataset.name = r.name || '';
+      btn.textContent = r.name || (r.L + '×' + r.W + '×' + r.H + r.unit);
+      bar.appendChild(btn);
+    });
   }
 
   function bindRecentClicks(onApply) {

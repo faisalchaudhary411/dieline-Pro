@@ -1,0 +1,274 @@
+{
+ "rte": [
+  {
+   "name": "30ml Serum Bottle",
+   "unit": "mm",
+   "l": "36",
+   "w": "36",
+   "h": "105",
+   "label": "Serum 30ml"
+  },
+  {
+   "name": "Lip Gloss Box",
+   "unit": "mm",
+   "l": "22",
+   "w": "22",
+   "h": "115",
+   "label": "Lip Gloss"
+  },
+  {
+   "name": "Soap Bar Box",
+   "unit": "in",
+   "l": "3.5",
+   "w": "1",
+   "h": "2.5",
+   "label": "Soap Bar"
+  },
+  {
+   "name": "Perfume 50ml",
+   "unit": "mm",
+   "l": "55",
+   "w": "35",
+   "h": "115",
+   "label": "Perfume 50ml"
+  }
+ ],
+ "ste": [
+  {
+   "name": "Retail Carton",
+   "unit": "mm",
+   "l": "80",
+   "w": "40",
+   "h": "120",
+   "label": "Retail 80\u00d740\u00d7120"
+  },
+  {
+   "name": "Pharma Box",
+   "unit": "mm",
+   "l": "50",
+   "w": "30",
+   "h": "90",
+   "label": "Pharma"
+  },
+  {
+   "name": "Tea Box",
+   "unit": "mm",
+   "l": "70",
+   "w": "70",
+   "h": "90",
+   "label": "Tea Box"
+  },
+  {
+   "name": "Small Gift",
+   "unit": "in",
+   "l": "4",
+   "w": "2",
+   "h": "3",
+   "label": "Gift 4\u00d72\u00d73 in"
+  }
+ ],
+ "mailer": [
+  {
+   "name": "Small Mailer",
+   "unit": "mm",
+   "l": "150",
+   "w": "100",
+   "h": "50",
+   "label": "150\u00d7100\u00d750"
+  },
+  {
+   "name": "Medium Mailer",
+   "unit": "mm",
+   "l": "200",
+   "w": "150",
+   "h": "80",
+   "label": "200\u00d7150\u00d780"
+  },
+  {
+   "name": "Book Mailer",
+   "unit": "mm",
+   "l": "250",
+   "w": "180",
+   "h": "40",
+   "label": "Book Mailer"
+  },
+  {
+   "name": "US 6x6x2",
+   "unit": "in",
+   "l": "6",
+   "w": "6",
+   "h": "2",
+   "label": "6\u00d76\u00d72 in"
+  }
+ ],
+ "pillow": [
+  {
+   "name": "Wedding Favor",
+   "unit": "mm",
+   "l": "80",
+   "w": "50",
+   "h": "20",
+   "label": "Wedding Favor"
+  },
+  {
+   "name": "Jewelry Pillow",
+   "unit": "mm",
+   "l": "60",
+   "w": "40",
+   "h": "15",
+   "label": "Jewelry"
+  },
+  {
+   "name": "Soap Favor",
+   "unit": "mm",
+   "l": "100",
+   "w": "60",
+   "h": "25",
+   "label": "Soap Favor"
+  },
+  {
+   "name": "Gift Pillow 4in",
+   "unit": "in",
+   "l": "4",
+   "w": "2.5",
+   "h": "0.8",
+   "label": "Gift 4 in"
+  }
+ ],
+ "alb": [
+  {
+   "name": "Serum Heavy",
+   "unit": "mm",
+   "l": "40",
+   "w": "40",
+   "h": "120",
+   "label": "Serum 40mm"
+  },
+  {
+   "name": "Jar 50mm",
+   "unit": "mm",
+   "l": "55",
+   "w": "55",
+   "h": "70",
+   "label": "Jar 50mm"
+  },
+  {
+   "name": "Bottle 100ml",
+   "unit": "mm",
+   "l": "50",
+   "w": "50",
+   "h": "140",
+   "label": "Bottle 100ml"
+  },
+  {
+   "name": "Candle 8oz ALB",
+   "unit": "mm",
+   "l": "85",
+   "w": "85",
+   "h": "100",
+   "label": "Candle 8oz"
+  }
+ ],
+ "gable": [
+  {
+   "name": "Takeout Small",
+   "unit": "mm",
+   "l": "120",
+   "w": "70",
+   "h": "90",
+   "label": "Takeout S"
+  },
+  {
+   "name": "Bakery Box",
+   "unit": "mm",
+   "l": "150",
+   "w": "100",
+   "h": "80",
+   "label": "Bakery"
+  },
+  {
+   "name": "Gift Gable",
+   "unit": "mm",
+   "l": "100",
+   "w": "60",
+   "h": "100",
+   "label": "Gift"
+  },
+  {
+   "name": "US Lunch",
+   "unit": "in",
+   "l": "6",
+   "w": "4",
+   "h": "4",
+   "label": "Lunch 6\u00d74\u00d74"
+  }
+ ],
+ "sleeve": [
+  {
+   "name": "Carton Sleeve",
+   "unit": "mm",
+   "l": "80",
+   "w": "40",
+   "h": "40",
+   "label": "Carton 80\u00d740"
+  },
+  {
+   "name": "Bottle Band",
+   "unit": "mm",
+   "l": "60",
+   "w": "30",
+   "h": "60",
+   "label": "Bottle Band"
+  },
+  {
+   "name": "Soap Sleeve",
+   "unit": "mm",
+   "l": "90",
+   "w": "35",
+   "h": "50",
+   "label": "Soap Sleeve"
+  },
+  {
+   "name": "Book Belly",
+   "unit": "in",
+   "l": "6",
+   "w": "2",
+   "h": "9",
+   "label": "Book Belly"
+  }
+ ],
+ "hexagon": [
+  {
+   "name": "Candle Hex",
+   "unit": "mm",
+   "l": "40",
+   "w": "25",
+   "h": "90",
+   "label": "Candle"
+  },
+  {
+   "name": "Gift Hex Small",
+   "unit": "mm",
+   "l": "30",
+   "w": "18",
+   "h": "60",
+   "label": "Gift S"
+  },
+  {
+   "name": "Gift Hex Large",
+   "unit": "mm",
+   "l": "50",
+   "w": "30",
+   "h": "100",
+   "label": "Gift L"
+  },
+  {
+   "name": "US Hex 2in",
+   "unit": "in",
+   "l": "1.5",
+   "w": "0.8",
+   "h": "3",
+   "label": "Hex 1.5in"
+  }
+ ]
+}

@@ -1,314 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Straight Tuck End (STE) Box Dieline Generator (SVG & PDF) | PackDieline</title>
-  <meta name="description" content="Free Straight Tuck End (STE) box dieline generator. Both tucks hinge from the same panel. Download print-ready 1:1 SVG and PDF templates instantly. No sign-up." />
-  <link rel="canonical" href="https://yourdomain.com/boxes/straight-tuck-end.html" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Free Straight Tuck End (STE) Box Dieline Generator" />
-  <meta property="og:description" content="Instant STE box templates for retail and cosmetics. SVG & PDF export." />
-  <meta property="og:type" content="website" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Straight Tuck End (STE) Box Dieline Generator",
-    "applicationCategory": "DesignApplication",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free browser-based STE packaging dieline generator with SVG and PDF export."
-  }
-  </script>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../css/styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | PackDieline</title>
+<meta name="description" content="Free straight tuck end (STE) box template. Both tuck flaps open on the same side, so the carton opens like a book. 3D fold preview and SVG, PDF, DXF downloads.">
+<link rel="canonical" href="https://yourdomain.com/boxes/straight-tuck-end.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1f4fd8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PackDieline">
+<meta property="og:title" content="Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | PackDieline">
+<meta property="og:description" content="Free straight tuck end (STE) box template. Both tuck flaps open on the same side, so the carton opens like a book. 3D fold preview and SVG, PDF, DXF downloads.">
+<meta property="og:url" content="https://yourdomain.com/boxes/straight-tuck-end.html">
+<meta property="og:image" content="https://yourdomain.com/assets/og/ste.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | PackDieline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | PackDieline">
+<meta name="twitter:description" content="Free straight tuck end (STE) box template. Both tuck flaps open on the same side, so the carton opens like a book. 3D fold preview and SVG, PDF, DXF downloads.">
+<meta name="twitter:image" content="https://yourdomain.com/assets/og/ste.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>try{var t=localStorage.getItem('pd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../css/styles.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Straight Tuck End Box Dieline Generator", "url": "https://yourdomain.com/boxes/straight-tuck-end.html", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "description": "Free straight tuck end (STE) box template. Both tuck flaps open on the same side, so the carton opens like a book. 3D fold preview and SVG, PDF, DXF downloads.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["3D fold preview", "SVG export", "PDF export", "DXF export", "Unit toggle mm/in"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yourdomain.com/index.html"}, {"@type": "ListItem", "position": 2, "name": "Box styles", "item": "https://yourdomain.com/boxes/index.html"}, {"@type": "ListItem", "position": 3, "name": "Straight Tuck End (STE)"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "STE or RTE: which is cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Board use is nearly identical. STE is slightly easier to run on automatic filling lines because both openings face the same direction."}}, {"@type": "Question", "name": "Do I need dust flaps?", "acceptedAnswer": {"@type": "Answer", "text": "They stop powders and small items from escaping and stiffen the box. They are included in this net by default."}}]}]}</script>
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="../index.html" class="logo">
-        <span class="logo-icon">PD</span>
-        PackDieline
-      </a>
-      <nav class="nav">
-        <a href="../index.html">Generator</a>
-        <div class="nav-dropdown" data-nav-drop>
-          <button type="button" aria-haspopup="true" aria-expanded="false">Box styles ▾</button>
-          <div class="nav-dropdown-menu">
-            <a href="../index.html">Reverse Tuck End (RTE)</a>
-            <a href="straight-tuck-end.html">Straight Tuck End (STE)</a>
-            <a href="mailer-box.html">Mailer</a>
-            <a href="pillow-box.html">Pillow</a>
-            <a href="auto-lock-bottom.html">Auto-Lock Bottom</a>
-            <a href="gable-box.html">Gable</a>
-            <a href="sleeve-belly-band.html">Sleeve / Belly Band</a>
-            <a href="hexagon-box.html">Hexagon</a>
-            <a href="index.html">All styles →</a>
-          </div>
-        </div>
-        <a href="../templates/index.html">Templates</a>
-        <a href="../guides/index.html">Guides</a>
-        <a href="../blog/index.html">Blog</a>
-        <a href="../about.html">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="tool-heading">
-    <h1 id="pageTitle">Straight Tuck End (STE) Dieline Generator</h1>
-    <p class="tool-sub">Free SVG, PDF &amp; DXF · 1:1 scale · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> downloads SVG</p>
-  </div>
-  <main class="app">
-    <aside class="sidebar">
-      <div class="presets-label">Quick Presets</div>
-      <div class="presets" id="presetBar">
-        <button class="preset-chip" type="button" data-name="Retail Carton" data-unit="mm" data-l="80" data-w="40" data-h="120">Retail 80×40×120</button>
-        <button class="preset-chip" type="button" data-name="Pharma Box" data-unit="mm" data-l="50" data-w="30" data-h="90">Pharma</button>
-        <button class="preset-chip" type="button" data-name="Tea Box" data-unit="mm" data-l="70" data-w="70" data-h="90">Tea Box</button>
-        <button class="preset-chip" type="button" data-name="Small Gift" data-unit="in" data-l="4" data-w="2" data-h="3">Gift 4×2×3 in</button>
-      </div>
-      <div class="presets" id="recentBar" data-style="STE" style="display:none;"></div>
-
-      <div class="unit-toggle">
-        <button id="btnMm" class="active" type="button">Millimeters (mm)</button>
-        <button id="btnIn" type="button">Inches (in)</button>
-      </div>
-
-      <div class="field-grid">
-        <div class="field">
-          <label for="length">Length (L)</label>
-          <input id="length" type="number" step="0.5" min="10" value="80" />
-        </div>
-        <div class="field">
-          <label for="width">Width / Depth (W)</label>
-          <input id="width" type="number" step="0.5" min="10" value="40" />
-        </div>
-      </div>
-      <div class="field-grid">
-        <div class="field">
-          <label for="height">Height (H)</label>
-          <input id="height" type="number" step="0.5" min="15" value="120" />
-        </div>
-        <div class="field">
-          <label for="bleed">Bleed Margin</label>
-          <input id="bleed" type="number" step="0.5" min="0" value="3" />
-        </div>
-      </div>
-      <div class="field-grid">
-        <div class="field">
-          <label for="glueFlap">Glue Flap</label>
-          <input id="glueFlap" type="number" step="0.5" min="5" value="15" />
-        </div>
-        <div class="field">
-          <label for="tuckFlap">Tuck Flap</label>
-          <input id="tuckFlap" type="number" step="0.5" min="5" value="15" />
-        </div>
-      </div>
-
-      
-      <div class="field-grid">
-        <div class="field">
-          <label for="boardThick">Board thickness (mm)</label>
-          <input id="boardThick" type="number" step="0.05" min="0.2" max="2" value="0.5" />
-        </div>
-        <div class="field">
-          <label for="gsmHint">Or GSM (approx.)</label>
-          <input id="gsmHint" type="number" step="10" min="200" max="600" value="350" />
-        </div>
-      </div>
-      <button type="button" id="btnApplyThickness" class="btn btn-secondary" style="margin-top:-0.25rem;">Apply thickness → flaps</button>
-      <p id="thicknessNote" class="preview-3d-hint" style="text-align:left;margin:0;"></p>
-      <div class="field" style="margin-top:0.25rem;">
-        <label for="dxfPreset">DXF layer preset</label>
-        <select id="dxfPreset" style="width:100%;padding:0.5rem 0.6rem;border:1px solid var(--border);border-radius:6px;font-size:0.9rem;">
-          <option value="standard">Standard (CUT / CREASE / BLEED)</option>
-          <option value="illustrator">Illustrator (Thru-cut / Fold)</option>
-          <option value="cricut">Cricut / Maker (Cut / Score)</option>
-        </select>
-      </div>
-
-      <label class="checkbox-row">
-        <input id="showBleed" type="checkbox" checked />
-        Show Outer Bleed Box
-      </label>
-
-      <div class="stats">
-        <div><span>Flat Sheet Width:</span> <strong id="statW">—</strong></div>
-        <div><span>Flat Sheet Height:</span> <strong id="statH">—</strong></div>
-        <div><span>Recommended Stock:</span> <strong>300–350 GSM</strong></div>
-      </div>
-
-      <div class="actions">
-        <button id="downloadSvg" class="btn btn-primary" type="button">Download SVG (Vector)</button>
-        <button id="downloadPdf" class="btn btn-secondary" type="button">Download PDF (1:1 Scale)</button>
-        <button id="downloadDxf" class="btn btn-secondary" type="button">Download DXF (CNC / Laser)</button>
-        <button id="copyLink" class="btn btn-secondary" type="button">Copy Shareable Preset Link</button>
-      </div>
-    </aside>
-
-    <section class="preview-pane">
-      <div class="canvas-card">
-        <svg id="previewSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-      </div>
-      <div class="legend">
-        <div class="legend-item"><span class="swatch cut"></span> Cut Line (Red)</div>
-        <div class="legend-item"><span class="swatch crease"></span> Crease / Fold (Blue Dashed)</div>
-        <div class="legend-item"><span class="swatch bleed"></span> Bleed Area (Green)</div>
-      </div>
-      <div class="preview-3d-wrap">
-        <div class="preview-3d-header">
-          <strong>3D Preview</strong>
-          <button type="button" id="btn3dToggle" class="btn btn-secondary" style="width:auto;padding:0.35rem 0.75rem;font-size:0.8rem;">Open / Close Lid</button>
-        </div>
-        <div id="preview3d" class="preview-3d"></div>
-        <p class="preview-3d-hint"><strong>Proportion preview only</strong> — not a crease-accurate fold simulation. Production = SVG / PDF / DXF. Drag to rotate.</p>
-      </div>
-    </section>
-  </main>
-
-  <div class="seo-container">
-    <section id="specs">
-      <h2>Live Box Specifications</h2>
-      <p>Straight Tuck End (STE) — both top and bottom closure flaps hinge from the same panel (usually the back).</p>
-      <table class="spec-table">
-        <thead><tr><th>Specification</th><th>Value</th></tr></thead>
-        <tbody>
-          <tr><td>Finished Box Dimensions (L × W × H)</td><td id="specLWH">—</td></tr>
-          <tr><td>Flat Unfolded Sheet Size (incl. Bleed)</td><td id="specFlat">—</td></tr>
-          <tr><td>Glue Flap / Tuck Flap Width</td><td id="specFlaps">—</td></tr>
-          <tr><td>Box Style</td><td>Straight Tuck End (STE)</td></tr>
-          <tr><td>Recommended Paper Stock</td><td>300–350 GSM SBS / Folding Carton</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="faq">
-      <h2>STE vs RTE</h2>
-      <div class="faq-list">
-        <details open>
-          <summary>What is the difference between Straight and Reverse Tuck End?</summary>
-          <p><strong>Straight Tuck End (STE):</strong> Top and bottom tucks both fold from the same panel (typically the back). Simpler assembly, common for many retail cartons.<br>
-          <strong>Reverse Tuck End (RTE):</strong> Top tuck from the back, bottom tuck from the front (opposite directions). Slightly stronger lock and very common for cosmetics and pharma. Use the <a href="../index.html">RTE generator</a> for that style.</p>
-        </details>
-        <details>
-          <summary>When should I choose STE?</summary>
-          <p>STE is ideal when you want both openings on the same side of the die, or when your product and shelf presentation favor that orientation. Many tea, food, and general retail cartons use STE.</p>
-        </details>
-      </div>
-    </section>
-
-    <section>
-      <h2>Other box styles</h2>
-      <div class="template-grid">
-        <a class="template-card" href="../index.html"><strong>Reverse Tuck End (RTE)</strong><span>Cosmetics &amp; pharma standard</span></a>
-        <a class="template-card" href="mailer-box.html"><strong>Mailer Box</strong><span>E-commerce shipping style</span></a>
-        <a class="template-card" href="../templates/index.html"><strong>Product Templates</strong><span>Serum, soap, candle presets</span></a>
-      </div>
-    </section>
-  </div>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <h4>Box Styles</h4>
-        <a href="../index.html">Reverse Tuck End (RTE)</a>
-        <a href="straight-tuck-end.html">Straight Tuck End (STE)</a>
-        <a href="mailer-box.html">Mailer</a>
-        <a href="pillow-box.html">Pillow</a>
-        <a href="auto-lock-bottom.html">ALB</a>
-        <a href="gable-box.html">Gable</a>
-        <a href="sleeve-belly-band.html">Sleeve</a>
-        <!-- >Mailer Box</a>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="../templates/index.html">Templates</a>
-        <a href="../guides/dieline-line-types.html">Dieline Guide</a>
-        <a href="../guides/choosing-cardstock-gsm.html">GSM Guide</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="../privacy.html">Privacy</a>
-        <a href="../terms.html">Terms</a>
-        <a href="../contact.html">Contact</a>
-      </div>
-    </div>
-    <div class="footer-bottom">© 2026 PackDieline · Free client-side packaging tools</div>
-  </footer>
-
-  <script src="../js/dxf-export.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script src="../js/preview-3d.js"></script>
-  <script src="../js/thickness.js"></script>
-  <script src="../js/ux-helpers.js"></script>
-  <script src="../js/dieline-ste.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.PackDieline3D) {
-        window.PackDieline3D.mount();
-        var b = document.getElementById('btn3dToggle');
-        if (b) b.addEventListener('click', function () { window.PackDieline3D.toggleFold(); });
-      }
-    });
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a href="../index.html" class="logo" aria-label="PackDieline home"><img src="../assets/logo-mark.svg" alt="" width="30" height="30"><span>PackDieline<small>Dieline studio</small></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu>Menu</button>
+<nav class="nav" aria-label="Main">
+<a href="../index.html">Generator</a>
+<div class="nav-dropdown" data-nav-drop><button type="button" aria-haspopup="true" aria-expanded="false">Box styles ▾</button>
+<div class="nav-dropdown-menu"><a href="../index.html"><img src="../assets/icon-rte.svg" alt="" width="22" height="22">Reverse Tuck End (RTE)</a><a href="../boxes/straight-tuck-end.html"><img src="../assets/icon-ste.svg" alt="" width="22" height="22">Straight Tuck End (STE)</a><a href="../boxes/auto-lock-bottom.html"><img src="../assets/icon-alb.svg" alt="" width="22" height="22">Auto-Lock Bottom (Snap-Lock)</a><a href="../boxes/mailer-box.html"><img src="../assets/icon-mailer.svg" alt="" width="22" height="22">Mailer Box</a><a href="../boxes/gable-box.html"><img src="../assets/icon-gable.svg" alt="" width="22" height="22">Gable Box</a><a href="../boxes/pillow-box.html"><img src="../assets/icon-pillow.svg" alt="" width="22" height="22">Pillow Box</a><a href="../boxes/sleeve-belly-band.html"><img src="../assets/icon-sleeve.svg" alt="" width="22" height="22">Sleeve / Belly Band</a><a href="../boxes/hexagon-box.html"><img src="../assets/icon-hexagon.svg" alt="" width="22" height="22">Hexagon Box</a><a href="../boxes/index.html">All styles →</a></div></div>
+<a href="../templates/index.html">Templates</a>
+<a href="../guides/index.html">Guides</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../about.html">About</a>
+<button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+</nav></div></header>
+<div class="app" id="main">
+<aside class="sidebar" aria-label="Box settings">
+<div><span class="badge">Free · no signup</span><h1 id="pageTitle">Straight Tuck End Box Dieline Generator</h1><p class="lead">Both tucks open on the same side. Quick to fill, popular for food and tea.</p></div>
+<div><div class="presets-label">Quick presets</div><div class="presets" id="presetBar"><button class="preset-chip" type="button" data-name="Retail Carton" data-unit="mm" data-l="80" data-w="40" data-h="120">Retail 80×40×120</button><button class="preset-chip" type="button" data-name="Pharma Box" data-unit="mm" data-l="50" data-w="30" data-h="90">Pharma</button><button class="preset-chip" type="button" data-name="Tea Box" data-unit="mm" data-l="70" data-w="70" data-h="90">Tea Box</button><button class="preset-chip" type="button" data-name="Small Gift" data-unit="in" data-l="4" data-w="2" data-h="3">Gift 4×2×3 in</button></div><div class="presets" id="recentBar" data-style="ste"></div></div>
+<div><div class="group-label" style="margin-bottom:.4rem">Units</div><div class="unit-toggle" role="group" aria-label="Units"><button type="button" id="btnMm" class="active" aria-pressed="true">mm</button><button type="button" id="btnIn" aria-pressed="false">inches</button></div></div>
+<div class="fields">
+<div class="field"><label for="length">Length (L)</label><input id="length" type="number" inputmode="decimal" value="60" step="0.5" min="0"></div><div class="field"><label for="width">Width / depth (W)</label><input id="width" type="number" inputmode="decimal" value="35" step="0.5" min="0"></div><div class="field"><label for="height">Height (H)</label><input id="height" type="number" inputmode="decimal" value="120" step="0.5" min="0"></div><div class="field"><label for="bleed">Bleed margin</label><input id="bleed" type="number" inputmode="decimal" value="3" step="0.5" min="0"></div>
+<div class="field"><label for="glueFlap">Glue flap</label><input id="glueFlap" type="number" inputmode="decimal" value="15" step="0.5" min="0"></div><div class="field"><label for="tuckFlap">Tuck flap</label><input id="tuckFlap" type="number" inputmode="decimal" value="15" step="0.5" min="0"></div>
+</div>
+<label class="check"><input type="checkbox" id="showBleed" checked> Show bleed margin</label>
+<details class="adv"><summary>Board thickness &amp; DXF layers</summary><div class="fields">
+<div class="field"><label for="boardThick">Board thickness (mm)</label><input id="boardThick" type="number" inputmode="decimal" value="0.4" step="0.05" min="0"></div><div class="field"><label for="gsmHint">Or approx. GSM</label><input id="gsmHint" type="number" inputmode="decimal" value="300" step="10" min="0"></div>
+<div class="field full"><button class="btn btn-secondary btn-sm" type="button" id="btnApplyThickness">Apply thickness → flaps</button><p class="hint" id="thicknessNote" style="margin-top:.4rem">Sets glue and tuck for your board.</p></div>
+<div class="field full"><label for="dxfPreset">DXF layer preset</label><select id="dxfPreset"><option value="standard">Standard (CUT / CREASE / BLEED)</option><option value="illustrator">Illustrator-style (Thru-cut / Fold)</option><option value="cricut">Cricut / Maker (Cut / Score)</option></select></div>
+</div></details>
+<div class="validation" id="validationMsg" role="status"></div>
+<div class="legend"><span><i class="l-cut"></i>Cut</span><span><i class="l-crease"></i>Crease</span><span><i class="l-bleed"></i>Bleed</span></div>
+</aside>
+<section class="main" aria-label="Dieline and 3D preview">
+<nav class="pill-row" aria-label="Box styles"><a href="../index.html">RTE</a><a href="../boxes/straight-tuck-end.html" class=on aria-current=page>STE</a><a href="../boxes/auto-lock-bottom.html">Auto-Lock</a><a href="../boxes/mailer-box.html">Mailer</a><a href="../boxes/gable-box.html">Gable</a><a href="../boxes/pillow-box.html">Pillow</a><a href="../boxes/sleeve-belly-band.html">Sleeve</a><a href="../boxes/hexagon-box.html">Hexagon</a></nav>
+<div class="toolbar">
+<button class="btn btn-primary" type="button" id="downloadSvg">⬇ SVG</button>
+<button class="btn btn-secondary" type="button" id="downloadPdf">⬇ PDF</button>
+<button class="btn btn-secondary" type="button" id="downloadDxf">⬇ DXF</button>
+<button class="btn btn-secondary" type="button" id="downloadPng">⬇ PNG</button>
+<button class="btn btn-secondary btn-sm" type="button" id="copyLink">Copy link</button>
+<span class="spacer"></span><span class="kbd-hint">Press <b>S</b> to save SVG</span>
+</div>
+<div class="stats"><span class="stat">Flat size <b id="statW">–</b> × <b id="statH">–</b></span><span class="stat" id="sheetFit">–</span></div>
+<div class="stage-tabs" role="tablist" aria-label="View"><button type="button" role="tab" class="active" data-tab="2d">Dieline</button><button type="button" role="tab" data-tab="3d">3D fold</button></div>
+<div class="stage" id="stage" data-tab="2d">
+<div class="card card-2d"><div class="card-head"><h2>Dieline (1:1 vector)</h2><span class="sub">Cut · Crease · Bleed</span></div><div class="svg-wrap"><svg id="previewSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"></svg></div></div>
+<div class="card card-3d" id="preview3dWrap"><div class="card-head"><h2>3D fold preview</h2><div class="view-btns"><button class="btn btn-secondary btn-sm" type="button" data-view="iso">3/4</button><button class="btn btn-secondary btn-sm" type="button" data-view="front">Front</button><button class="btn btn-secondary btn-sm" type="button" data-view="back">Back</button><button class="btn btn-secondary btn-sm" type="button" data-view="top">Top</button></div></div>
+<div id="preview3d"><p class="no3d">Loading 3D preview…</p></div>
+<div class="fold-bar"><button class="btn btn-primary btn-sm" type="button" id="btnPlay">↺ Unfold</button><input type="range" id="foldRange" min="0" max="100" value="100" aria-label="Fold progress"><span class="fold-label" id="foldLabel">Folded box</span></div>
+<div class="opts3d">
+<div><span class="group-label">Box colour</span><div class="swatches"><button class="swatch" type="button" data-swatch="#3b82f6" style="background:#3b82f6" aria-label="Box colour #3b82f6"></button><button class="swatch" type="button" data-swatch="#16a34a" style="background:#16a34a" aria-label="Box colour #16a34a"></button><button class="swatch" type="button" data-swatch="#f59e0b" style="background:#f59e0b" aria-label="Box colour #f59e0b"></button><button class="swatch" type="button" data-swatch="#ef4444" style="background:#ef4444" aria-label="Box colour #ef4444"></button><button class="swatch" type="button" data-swatch="#a855f7" style="background:#a855f7" aria-label="Box colour #a855f7"></button><button class="swatch" type="button" data-swatch="#111827" style="background:#111827" aria-label="Box colour #111827"></button><button class="swatch" type="button" data-swatch="#f8f5ee" style="background:#f8f5ee" aria-label="Box colour #f8f5ee"></button><button class="swatch" type="button" data-swatch="#c9a27a" style="background:#c9a27a" aria-label="Box colour #c9a27a"></button><input type="color" id="boxColor" value="#3b82f6" aria-label="Custom colour"></div></div>
+<div><label class="group-label" for="brandText">Brand text</label><input type="text" id="brandText" maxlength="24" placeholder="Your brand"></div>
+<div><span class="group-label">Artwork</span><label class="btn btn-secondary btn-sm" for="artFile" style="cursor:pointer">Upload image</label><input type="file" id="artFile" accept="image/*" hidden> <button class="btn btn-secondary btn-sm" type="button" id="clearArt" style="display:none">Remove</button></div>
+<div><label class="check"><input type="checkbox" id="toggleLabels"> Panel labels</label><label class="check" style="margin-top:.3rem"><input type="checkbox" id="toggleSpin"> Auto-rotate</label></div>
+<div><button class="btn btn-secondary btn-sm" type="button" id="snap3d">📷 Save 3D image</button></div>
+</div></div>
+</div>
+<div class="specs" aria-label="Specifications"><div class="spec"><span>Finished size</span><strong id="specLWH">–</strong></div><div class="spec"><span>Flat sheet</span><strong id="specFlat">–</strong></div><div class="spec"><span>Glue / tuck</span><strong id="specFlaps">–</strong></div><div class="spec"><span>Sheet area</span><strong id="specArea">–</strong></div></div>
+</section></div>
+<main class="content-wrap wide" style="padding-top:0">
+<h2>About the Straight Tuck End (STE) dieline</h2><p>A straight tuck end (STE) carton has both closure flaps on the same panel, so the top and bottom open on the same side. Because the lids line up, the box fills quickly from the front and the printed face stays uninterrupted on the opposite side.</p><p>Choose STE when the pack is filled by hand or from one direction and the front panel carries the artwork. Choose RTE when you want the opening hidden on a different side at each end.</p>
+<h3>Common uses</h3><ul><li>Loose-leaf tea and food packs</li><li>Cartons filled from one side</li><li>Retail boxes with a clean back panel</li><li>Hang-tab and display cartons</li></ul>
+<h2>How to use this generator</h2><ol><li>Decide which panel is the back (it carries both lids).</li><li>Enter L, W and H for the inside size of the product pocket.</li><li>Scrub the 3D fold slider to see the dust flaps close before the lid.</li><li>Export SVG or DXF and test with a hand-cut sample.</li></ol>
+<div class="callout"><p><strong>Always test a sample.</strong> Print the PDF at 100% on similar board, cut, score and fold before you approve a print run. Board thickness changes fit.</p></div>
+<h2>Ready-made STE templates</h2><div class="template-grid"><a class="template-card" href="../templates/tea-box-70x70x90mm-dieline.html"><span class="dims">70 mm × 70 × 90 mm</span><strong>Tea Box</strong><span>Straight tuck end carton for loose-leaf tea.</span></a></div>
+<h2>Frequently asked questions</h2><div class="faq"><details><summary>STE or RTE: which is cheaper?</summary><p>Board use is nearly identical. STE is slightly easier to run on automatic filling lines because both openings face the same direction.</p></details><details><summary>Do I need dust flaps?</summary><p>They stop powders and small items from escaping and stiffen the box. They are included in this net by default.</p></details></div>
+<h2>Other box styles</h2><div class="style-grid"><a class="style-card" href="../index.html"><img src="../assets/icon-rte.svg" alt="" width="46" height="46"><strong>Reverse Tuck End (RTE)</strong><span>The classic retail carton: tuck flaps on opposite sides. Cosmetics, pharma, supplements.</span></a><a class="style-card" href="../boxes/auto-lock-bottom.html"><img src="../assets/icon-alb.svg" alt="" width="46" height="46"><strong>Auto-Lock Bottom (Snap-Lock)</strong><span>Tape-free locking bottom with a tuck top, for jars and heavier products.</span></a><a class="style-card" href="../boxes/mailer-box.html"><img src="../assets/icon-mailer.svg" alt="" width="46" height="46"><strong>Mailer Box</strong><span>One-piece tuck-top mailer with a front lip. For e-commerce and subscription boxes.</span></a></div>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-col"><a href="../index.html" class="logo"><img src="../assets/logo-mark.svg" alt="" width="28" height="28"><span>PackDieline</span></a><p style="margin-top:.6rem">Free box dieline generator with a real 3D fold preview. Everything runs in your browser. No signup, no watermark.</p></div>
+<div class="footer-col"><h4>Box styles</h4><a href="../index.html">RTE</a><a href="../boxes/straight-tuck-end.html">STE</a><a href="../boxes/auto-lock-bottom.html">Auto-Lock</a><a href="../boxes/mailer-box.html">Mailer</a><a href="../boxes/gable-box.html">Gable</a><a href="../boxes/pillow-box.html">Pillow</a><a href="../boxes/sleeve-belly-band.html">Sleeve</a><a href="../boxes/hexagon-box.html">Hexagon</a></div>
+<div class="footer-col"><h4>Resources</h4><a href="../templates/index.html">Templates</a><a href="../guides/index.html">Guides</a><a href="../blog/index.html">Blog</a><a href="../guides/3d-mockup-from-dieline.html">3D preview guide</a></div>
+<div class="footer-col"><h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div>
+</div><div class="footer-bottom">© 2026 PackDieline · Free client-side packaging tools · Always test a sample before you print a run.</div></footer>
 <script>
-  (function () {
-    var boardThick = document.getElementById('boardThick');
-    var gsmHint = document.getElementById('gsmHint');
-    var btnThick = document.getElementById('btnApplyThickness');
-    var thicknessNote = document.getElementById('thicknessNote');
-    if (gsmHint && boardThick && window.PackDielineThickness) {
-      gsmHint.addEventListener('change', function () {
-        boardThick.value = window.PackDielineThickness.gsmToMm(gsmHint.value);
-      });
-    }
-    if (btnThick && window.PackDielineThickness) {
-      btnThick.addEventListener('click', function () {
-        var factor = (typeof unit !== 'undefined' && unit === 'in') ? 1/25.4 : 1;
-        var W = parseFloat(document.getElementById('width').value) || 40;
-        var L = parseFloat(document.getElementById('length').value) || 60;
-        if (typeof unit !== 'undefined' && unit === 'in') { W *= 25.4; L *= 25.4; }
-        var tmm = parseFloat(boardThick && boardThick.value) || 0.5;
-        var s = window.PackDielineThickness.suggestFlaps(tmm, W, L);
-        var g = document.getElementById('glueFlap');
-        var tk = document.getElementById('tuckFlap');
-        if (g) g.value = (typeof unit !== 'undefined' && unit === 'in') ? (s.glue/25.4).toFixed(2) : s.glue.toFixed(1);
-        if (tk) tk.value = (typeof unit !== 'undefined' && unit === 'in') ? (s.tuck/25.4).toFixed(2) : s.tuck.toFixed(1);
-        if (thicknessNote) thicknessNote.textContent = s.note + ' Glue≈' + s.glue + 'mm, tuck≈' + s.tuck + 'mm.';
-        if (typeof render === 'function') render();
-        else {
-          g && g.dispatchEvent(new Event('input'));
-        }
-      });
-    }
-  })();
+(function(){
+var d=document;
+d.querySelectorAll('[data-nav-drop]').forEach(function(x){var b=x.querySelector('button');b.addEventListener('click',function(e){e.stopPropagation();var o=x.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+d.addEventListener('click',function(){d.querySelectorAll('[data-nav-drop]').forEach(function(x){x.classList.remove('open')})});
+var m=d.querySelector('[data-menu]');if(m)m.addEventListener('click',function(){var n=d.querySelector('.nav');var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+var t=d.querySelector('[data-theme-toggle]');if(t)t.addEventListener('click',function(){var h=d.documentElement,cur=h.getAttribute('data-theme');if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var nx=cur==='dark'?'light':'dark';h.setAttribute('data-theme',nx);try{localStorage.setItem('pd-theme',nx)}catch(e){}});
+})();
 </script>
 
-  <script>
-  (function () {
-    document.querySelectorAll('[data-nav-drop]').forEach(function (drop) {
-      var btn = drop.querySelector('button');
-      if (!btn) return;
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = drop.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
-          if (d !== drop) { d.classList.remove('open'); var b=d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); }
-        });
-      });
-    });
-    document.addEventListener('click', function () {
-      document.querySelectorAll('[data-nav-drop]').forEach(function (d) {
-        d.classList.remove('open');
-        var b = d.querySelector('button');
-        if (b) b.setAttribute('aria-expanded', 'false');
-      });
-    });
-  })();
-  </script>
-
-</body>
-</html>
+<script>window.PD_PAGE={"style": "ste", "meta": {"name": "Straight Tuck End (STE)", "slug": "straight-tuck-end", "h1": "Straight Tuck End Box Dieline Generator", "title": "Straight Tuck End (STE) Box Dieline Generator \u2013 Free SVG, PDF, DXF | PackDieline", "defaults": {"L": 60, "W": 35, "H": 120, "glue": 15, "tuck": 15, "bleed": 3}, "mins": {"L": 10, "W": 10, "H": 10}}};</script>
+<script defer src="../js/vendor/three.min.js"></script>
+<script defer src="../js/vendor/jspdf.umd.min.js"></script>
+<script defer src="../js/dieline-core.js"></script>
+<script defer src="../js/thickness.js"></script>
+<script defer src="../js/dxf-export.js"></script>
+<script defer src="../js/ux-helpers.js"></script>
+<script defer src="../js/preview-3d.js"></script>
+<script defer src="../js/app.js"></script>
+<script>
+(function(){var st=document.getElementById('stage');document.querySelectorAll('.stage-tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.stage-tabs button').forEach(function(x){x.classList.toggle('active',x===b)});st.dataset.tab=b.dataset.tab;window.dispatchEvent(new Event('resize'))})})})();
+</script>
+</body></html>

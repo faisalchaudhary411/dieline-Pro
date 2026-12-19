@@ -1,336 +1,424 @@
 /**
- * PackDieline 3D Preview (honest MVP)
- * Proportion check + lid open/close — NOT crease-accurate fold simulation.
+ * PackDieline 3D — a real fold simulation.
+ * Every panel of the dieline is a mesh; every crease is a hinge. Dragging the slider (or pressing Play)
+ * folds the flat sheet into the finished box using exactly the same geometry that is exported to SVG/PDF/DXF.
+ * Optional artwork is mapped onto the flat sheet, so it wraps onto the box like real print.
  */
 window.PackDieline3D = (function () {
   'use strict';
 
-  let renderer, scene, camera, meshGroup;
-  let container = null;
-  let foldT = 1, targetFold = 1;
-  let current = { style: 'box', L: 60, W: 35, H: 120, side: 40 };
-  let initialized = false;
+  var D2R = Math.PI / 180;
+  var S = {
+    ready: false, el: null, renderer: null, scene: null, camera: null, root: null, ground: null,
+    net: null, meshes: [], warp: null, ghost: null,
+    t: 1, target: 1, playing: false,
+    theta: 0.62, phi: 1.12, dist: 215, tDist: 215, spin: false,
+    color: '#3b82f6', artImg: null, labels: false, brand: '',
+    tex: null, dirty: true, onT: null, norm: 1
+  };
 
-  function ensureContainer() {
-    container = document.getElementById('preview3d');
-    return container || null;
+  function hasWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
   }
 
-  function init() {
-    if (initialized) return true;
-    if (typeof THREE === 'undefined') return false;
-    const el = ensureContainer();
-    if (!el) return false;
-
-    const w = el.clientWidth || 320;
-    const h = el.clientHeight || 280;
-
-    scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf1f5f9);
-
-    camera = new THREE.PerspectiveCamera(40, w / h, 1, 5000);
-    camera.position.set(180, 140, 220);
-    camera.lookAt(0, 40, 0);
-
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h);
-    el.innerHTML = '';
-    el.appendChild(renderer.domElement);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const dir = new THREE.DirectionalLight(0xffffff, 0.55);
-    dir.position.set(90, 130, 70);
-    scene.add(dir);
-    scene.add(new THREE.DirectionalLight(0x94a3b8, 0.3).translateX(-70).translateY(50).translateZ(-50));
-
-    const grid = new THREE.GridHelper(200, 10, 0xcbd5e1, 0xe2e8f0);
-    scene.add(grid);
-
-    meshGroup = new THREE.Group();
-    scene.add(meshGroup);
-
-    let dragging = false, lx = 0, ly = 0;
-    const canvas = renderer.domElement;
-    canvas.style.cursor = 'grab';
-    canvas.addEventListener('pointerdown', function (e) {
-      dragging = true; lx = e.clientX; ly = e.clientY;
-      canvas.style.cursor = 'grabbing';
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointerup', function () {
-      dragging = false; canvas.style.cursor = 'grab';
-    });
-    canvas.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      meshGroup.rotation.y += (e.clientX - lx) * 0.01;
-      meshGroup.rotation.x += (e.clientY - ly) * 0.008;
-      meshGroup.rotation.x = Math.max(-0.85, Math.min(0.85, meshGroup.rotation.x));
-      lx = e.clientX; ly = e.clientY;
-    });
-
-    window.addEventListener('resize', onResize);
-    initialized = true;
-    buildMesh();
-    animate();
-    return true;
-  }
-
-  function onResize() {
-    if (!renderer || !container) return;
-    const w = container.clientWidth || 320;
-    const h = container.clientHeight || 280;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  }
-
-  function faceMat(hex, opacity) {
-    return new THREE.MeshLambertMaterial({
-      color: hex, transparent: true, opacity: opacity == null ? 0.93 : opacity, side: THREE.DoubleSide
-    });
-  }
-
-  function edgeOf(geometry) {
-    return new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: 0x1e293b }));
-  }
-
-  function clearGroup() {
-    if (!meshGroup) return;
-    while (meshGroup.children.length) {
-      const c = meshGroup.children.pop();
-      c.traverse(function (obj) {
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
-          if (Array.isArray(obj.material)) obj.material.forEach(function (m) { m.dispose(); });
-          else obj.material.dispose();
+  /* ---------------- texture (artwork / colour mapped on the flat sheet) ---------------- */
+  function buildTexture() {
+    var net = S.net;
+    if (!net) return null;
+    var W = net.totalW, H = net.totalH;
+    var px = Math.min(2048, Math.max(512, Math.round(W * 6)));
+    var cw = px, ch = Math.max(64, Math.round(px * H / W));
+    var cv = document.createElement('canvas');
+    cv.width = cw; cv.height = ch;
+    var g = cv.getContext('2d');
+    g.fillStyle = S.color;
+    g.fillRect(0, 0, cw, ch);
+    if (S.artImg) {
+      var ir = S.artImg.width / S.artImg.height, cr = cw / ch;
+      var dw, dh;
+      if (ir > cr) { dh = ch; dw = ch * ir; } else { dw = cw; dh = cw / ir; }
+      g.drawImage(S.artImg, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    } else {
+      // subtle soft sheen so flat colour does not look like a plastic placeholder
+      var gr = g.createLinearGradient(0, 0, cw, ch);
+      gr.addColorStop(0, 'rgba(255,255,255,0.14)');
+      gr.addColorStop(1, 'rgba(0,0,0,0.10)');
+      g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
+    }
+    var k = cw / W;
+    if (S.labels && net.panels && !net.pillow) {
+      g.lineWidth = 2;
+      net.panels.forEach(function (p) {
+        g.beginPath();
+        p.poly.forEach(function (q, i) { if (i) g.lineTo(q[0] * k, q[1] * k); else g.moveTo(q[0] * k, q[1] * k); });
+        g.closePath();
+        g.strokeStyle = 'rgba(255,255,255,0.55)'; g.stroke();
+        if (p.label && /^(Front|Back|Side|Panel|Bottom|Back wall|Front wall|Lid|Roof|Base)/.test(p.label)) {
+          var c = [0, 0]; p.poly.forEach(function (q) { c[0] += q[0]; c[1] += q[1]; });
+          c[0] = c[0] / p.poly.length * k; c[1] = c[1] / p.poly.length * k;
+          g.fillStyle = 'rgba(255,255,255,0.9)';
+          g.font = '600 ' + Math.max(14, Math.round(cw / 38)) + 'px system-ui,sans-serif';
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(p.label.toUpperCase(), c[0], c[1]);
         }
       });
     }
-  }
-
-  function makeLabelSprite(text, color) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 256; canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = 'rgba(15,23,42,0.8)';
-    ctx.fillRect(8, 8, 240, 48);
-    ctx.fillStyle = color || '#fff';
-    ctx.font = 'bold 26px system-ui,sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, 128, 34);
-    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: false }));
-    spr.scale.set(36, 9, 1);
-    return spr;
-  }
-
-  function buildBox() {
-    const L = current.L, W = current.W, H = current.H;
-    const g = new THREE.Group();
-    const s = 100 / Math.max(L, W, H, 1);
-    const l = L * s, w = W * s, h = H * s, t = 1.2;
-
-    const front = new THREE.Mesh(new THREE.BoxGeometry(l, h, t), faceMat(0x3b82f6));
-    front.position.set(0, h / 2, w / 2); g.add(front); g.add(edgeOf(front.geometry));
-    const back = new THREE.Mesh(new THREE.BoxGeometry(l, h, t), faceMat(0x6366f1));
-    back.position.set(0, h / 2, -w / 2); g.add(back);
-    const left = new THREE.Mesh(new THREE.BoxGeometry(t, h, w), faceMat(0x38bdf8));
-    left.position.set(-l / 2, h / 2, 0); g.add(left);
-    const right = new THREE.Mesh(new THREE.BoxGeometry(t, h, w), faceMat(0x38bdf8));
-    right.position.set(l / 2, h / 2, 0); g.add(right);
-    const bot = new THREE.Mesh(new THREE.BoxGeometry(l, t, w), faceMat(0x1d4ed8, 0.88));
-    bot.position.set(0, t / 2, 0); g.add(bot);
-
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, h, -w / 2);
-    const lid = new THREE.Mesh(new THREE.BoxGeometry(l * 0.98, t, w * 0.98), faceMat(0xbfdbfe));
-    lid.position.set(0, t / 2, w / 2);
-    lidPivot.add(lid); lidPivot.add(edgeOf(lid.geometry));
-    lidPivot.userData.isLid = true; g.add(lidPivot);
-
-    const lf = makeLabelSprite('FRONT', '#93c5fd'); lf.position.set(0, h * 0.55, w / 2 + 8); g.add(lf);
-    meshGroup.add(g); meshGroup.userData.lidPivot = lidPivot;
-  }
-
-  function buildHexagon() {
-    const side = current.side || current.L, H = current.H;
-    const g = new THREE.Group();
-    const s = 100 / Math.max(side * 2.2, H, 1);
-    const r = side * s, h = H * s;
-    const shape = new THREE.Shape();
-    for (let i = 0; i < 6; i++) {
-      const a = (Math.PI / 3) * i - Math.PI / 6;
-      const x = r * Math.cos(a), y = r * Math.sin(a);
-      if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+    if (S.brand && net.byId && (net.byId.P1 || net.byId.B)) {
+      var rootP = net.byId.P1 || net.byId.B;
+      var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+      rootP.poly.forEach(function (q) { mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); });
+      var fw = (mxx - mnx) * k, fh = (mxy - mny) * k;
+      var fs = Math.min(fw * 0.8 / Math.max(3, S.brand.length * 0.58), fh * 0.3);
+      g.font = '800 ' + fs + 'px system-ui,sans-serif';
+      g.fillStyle = 'rgba(255,255,255,0.95)';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(S.brand, (mnx + mxx) / 2 * k, (mny + mxy) / 2 * k, fw * 0.9);
     }
-    shape.closePath();
-    const extrude = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
-    extrude.rotateX(-Math.PI / 2);
-    g.add(new THREE.Mesh(extrude, faceMat(0x8b5cf6)));
-    g.add(edgeOf(extrude));
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, h, 0);
-    const lidGeo = new THREE.ShapeGeometry(shape); lidGeo.rotateX(-Math.PI / 2);
-    const lid = new THREE.Mesh(lidGeo, faceMat(0xc4b5fd)); lid.position.y = 0.8;
-    lidPivot.add(lid); lidPivot.userData.isLid = true; g.add(lidPivot);
-    meshGroup.add(g); meshGroup.userData.lidPivot = lidPivot;
+    var tex = new THREE.CanvasTexture(cv);
+    tex.anisotropy = 4;
+    if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    return tex;
   }
 
-  /** Gable: box body + triangular roof peaks */
-  function buildGable() {
-    const L = current.L, W = current.W, H = current.H;
-    const gableH = Math.max(H * 0.35, current.side || 25);
-    const g = new THREE.Group();
-    const s = 100 / Math.max(L, W, H + gableH, 1);
-    const l = L * s, w = W * s, h = H * s, gh = gableH * s, t = 1.2;
+  /* ---------------- scene ---------------- */
+  function init(el) {
+    if (S.ready) return true;
+    if (typeof THREE === 'undefined' || !el || !hasWebGL()) return false;
+    S.el = el;
+    var w = el.clientWidth || 600, h = el.clientHeight || 420;
+    var r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.setSize(w, h);
+    if (THREE.sRGBEncoding) r.outputEncoding = THREE.sRGBEncoding;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.setClearColor(0x000000, 0);
+    el.innerHTML = '';
+    el.appendChild(r.domElement);
+    r.domElement.style.touchAction = 'none';
+    r.domElement.setAttribute('aria-label', '3D fold preview. Drag to rotate, scroll or pinch to zoom.');
+    S.renderer = r;
 
-    // Body walls
-    const front = new THREE.Mesh(new THREE.BoxGeometry(l, h, t), faceMat(0xf59e0b));
-    front.position.set(0, h / 2, w / 2); g.add(front);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(l, h, t), faceMat(0xd97706));
-    back.position.set(0, h / 2, -w / 2); g.add(back);
-    const left = new THREE.Mesh(new THREE.BoxGeometry(t, h, w), faceMat(0xfbbf24));
-    left.position.set(-l / 2, h / 2, 0); g.add(left);
-    const right = new THREE.Mesh(new THREE.BoxGeometry(t, h, w), faceMat(0xfbbf24));
-    right.position.set(l / 2, h / 2, 0); g.add(right);
-    const bot = new THREE.Mesh(new THREE.BoxGeometry(l, t, w), faceMat(0xb45309, 0.9));
-    bot.position.set(0, t / 2, 0); g.add(bot);
+    S.scene = new THREE.Scene();
+    S.camera = new THREE.PerspectiveCamera(32, w / h, 5, 2000);
 
-    // Front gable triangle (XY plane facing +Z)
-    const tri = new THREE.Shape();
-    tri.moveTo(-l / 2, 0); tri.lineTo(l / 2, 0); tri.lineTo(0, gh); tri.closePath();
-    const triGeo = new THREE.ShapeGeometry(tri);
-    const frontPeak = new THREE.Mesh(triGeo, faceMat(0xfcd34d));
-    frontPeak.position.set(0, h, w / 2);
-    g.add(frontPeak);
-    const backPeak = new THREE.Mesh(triGeo.clone(), faceMat(0xfde68a));
-    backPeak.position.set(0, h, -w / 2);
-    g.add(backPeak);
+    S.scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c4d6, 0.85));
+    var dl = new THREE.DirectionalLight(0xffffff, 0.75);
+    dl.position.set(70, 130, 90);
+    dl.castShadow = true;
+    dl.shadow.mapSize.set(1024, 1024);
+    var sc = dl.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 90; sc.bottom = -90; sc.near = 10; sc.far = 400;
+    dl.shadow.bias = -0.0008;
+    S.scene.add(dl);
+    var fill = new THREE.DirectionalLight(0xdbe7ff, 0.35);
+    fill.position.set(-80, 40, -60);
+    S.scene.add(fill);
 
-    // Handle-ish lid pivot (roof opens slightly)
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, h + gh * 0.2, 0);
-    lidPivot.userData.isLid = true;
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(l * 0.35, 2, 2), faceMat(0x92400e));
-    bar.position.y = gh * 0.5;
-    lidPivot.add(bar);
-    g.add(lidPivot);
+    var gm = new THREE.ShadowMaterial({ opacity: 0.22 });
+    S.ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), gm);
+    S.ground.rotation.x = -Math.PI / 2;
+    S.ground.receiveShadow = true;
+    S.scene.add(S.ground);
 
-    const lab = makeLabelSprite('GABLE', '#fef3c7');
-    lab.position.set(0, h * 0.5, w / 2 + 10); g.add(lab);
+    S.root = new THREE.Group();
+    S.scene.add(S.root);
 
-    meshGroup.add(g); meshGroup.userData.lidPivot = lidPivot;
+    bindControls(r.domElement);
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(el); else window.addEventListener('resize', resize);
+    S.ready = true;
+    loop();
+    return true;
   }
 
-  /** Sleeve: thin band around a ghost product box */
-  function buildSleeve() {
-    const L = current.L, band = current.W, D = current.H;
-    const g = new THREE.Group();
-    const s = 100 / Math.max(L, D, band * 2, 1);
-    const l = L * s, d = D * s, bh = Math.max(band * s, 12), t = 1.5;
-
-    // Ghost product
-    const prod = new THREE.Mesh(new THREE.BoxGeometry(l * 0.92, bh * 1.8, d * 0.92), faceMat(0xe2e8f0, 0.35));
-    prod.position.y = bh * 0.9; g.add(prod);
-
-    // Sleeve band (open box without top/bottom)
-    const front = new THREE.Mesh(new THREE.BoxGeometry(l, bh, t), faceMat(0x14b8a6));
-    front.position.set(0, bh / 2, d / 2); g.add(front);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(l, bh, t), faceMat(0x0d9488));
-    back.position.set(0, bh / 2, -d / 2); g.add(back);
-    const left = new THREE.Mesh(new THREE.BoxGeometry(t, bh, d), faceMat(0x2dd4bf));
-    left.position.set(-l / 2, bh / 2, 0); g.add(left);
-    const right = new THREE.Mesh(new THREE.BoxGeometry(t, bh, d), faceMat(0x2dd4bf));
-    right.position.set(l / 2, bh / 2, 0); g.add(right);
-
-    const lab = makeLabelSprite('SLEEVE', '#ccfbf1');
-    lab.position.set(0, bh / 2, d / 2 + 8); g.add(lab);
-
-    // No lid — fold toggles band opacity-ish via slight scale
-    const lidPivot = new THREE.Group();
-    lidPivot.userData.isLid = true;
-    lidPivot.userData.isSleeve = true;
-    g.add(lidPivot);
-
-    meshGroup.add(g); meshGroup.userData.lidPivot = lidPivot; meshGroup.userData.sleeveRoot = g;
+  function resize() {
+    if (!S.ready) return;
+    var w = S.el.clientWidth || 600, h = S.el.clientHeight || 420;
+    S.renderer.setSize(w, h);
+    S.camera.aspect = w / h;
+    S.camera.updateProjectionMatrix();
+    S.dirty = true;
   }
 
-  /** Pillow: elongated capsule-like solid */
-  function buildPillow() {
-    const L = current.L, W = current.W, bulge = Math.max(current.H, 10);
-    const g = new THREE.Group();
-    const s = 100 / Math.max(L, W * 2, bulge * 3, 1);
-    const l = L * s, w = W * s, b = bulge * s;
-
-    // Approximate pillow with scaled sphere + box core
-    const core = new THREE.Mesh(new THREE.BoxGeometry(l * 0.7, b * 1.2, w * 0.85), faceMat(0xec4899, 0.85));
-    core.position.y = b * 0.7; g.add(core);
-    const sph = new THREE.Mesh(new THREE.SphereGeometry(Math.min(l, w) * 0.35, 24, 16), faceMat(0xf472b6, 0.9));
-    sph.scale.set(l / (Math.min(l, w) * 0.7), 1.1, w / (Math.min(l, w) * 0.7));
-    sph.position.y = b * 0.7; g.add(sph);
-    g.add(edgeOf(new THREE.BoxGeometry(l * 0.7, b * 1.2, w * 0.85)));
-
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, b * 1.3, 0);
-    lidPivot.userData.isLid = true;
-    const end = new THREE.Mesh(new THREE.SphereGeometry(w * 0.2, 12, 12), faceMat(0xdb2777));
-    end.position.set(l * 0.4, 0, 0);
-    lidPivot.add(end);
-    g.add(lidPivot);
-
-    const lab = makeLabelSprite('PILLOW', '#fce7f3');
-    lab.position.set(0, b * 1.5, w * 0.5 + 6); g.add(lab);
-
-    meshGroup.add(g); meshGroup.userData.lidPivot = lidPivot;
-  }
-
-  function buildMesh() {
-    if (!meshGroup) return;
-    clearGroup();
-    meshGroup.rotation.set(0.3, 0.7, 0);
-    meshGroup.userData.sleeveRoot = null;
-    const st = (current.style || 'box').toLowerCase();
-    if (st === 'hexagon') buildHexagon();
-    else if (st === 'gable') buildGable();
-    else if (st === 'sleeve') buildSleeve();
-    else if (st === 'pillow') buildPillow();
-    else buildBox();
-    applyFold(foldT);
-  }
-
-  function applyFold(t) {
-    const lid = meshGroup && meshGroup.userData.lidPivot;
-    if (!lid) return;
-    if (lid.userData.isSleeve) {
-      // subtle “open” = lift band
-      if (meshGroup.userData.sleeveRoot) {
-        meshGroup.userData.sleeveRoot.position.y = (1 - t) * 12;
+  /* ---------------- orbit controls (drag / wheel / pinch) ---------------- */
+  function bindControls(cv) {
+    var pts = {}, lastD = 0;
+    cv.addEventListener('pointerdown', function (e) {
+      cv.setPointerCapture(e.pointerId);
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      S.spin = false; cv.style.cursor = 'grabbing';
+    });
+    function up(e) { delete pts[e.pointerId]; lastD = 0; cv.style.cursor = 'grab'; }
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('pointermove', function (e) {
+      var p = pts[e.pointerId];
+      if (!p) return;
+      var ids = Object.keys(pts);
+      if (ids.length === 1) {
+        S.theta -= (e.clientX - p.x) * 0.008;
+        S.phi = Math.max(0.12, Math.min(Math.PI - 0.12, S.phi - (e.clientY - p.y) * 0.008));
+      } else if (ids.length === 2) {
+        var o = pts[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+        var d = Math.hypot(e.clientX - o.x, e.clientY - o.y);
+        if (lastD) S.tDist = Math.max(90, Math.min(420, S.tDist * (lastD / d)));
+        lastD = d;
       }
-      return;
+      p.x = e.clientX; p.y = e.clientY;
+      S.dirty = true;
+    });
+    cv.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      S.tDist = Math.max(90, Math.min(420, S.tDist * (1 + e.deltaY * 0.001)));
+      S.dirty = true;
+    }, { passive: false });
+    cv.style.cursor = 'grab';
+  }
+
+  /* ---------------- model build ---------------- */
+  function clearModel() {
+    S.meshes.forEach(function (m) {
+      S.root.remove(m.group);
+      m.geo.dispose();
+    });
+    S.meshes = [];
+    if (S.warp) { S.root.remove(S.warp.group); S.warp.geo.dispose(); S.warp = null; }
+    if (S.ghost) { S.root.remove(S.ghost); S.ghost = null; }
+  }
+
+  function makeMaterials() {
+    if (S.matOut) { S.matOut.dispose(); S.matIn.dispose(); }
+    var tex = buildTexture();
+    if (S.tex) S.tex.dispose();
+    S.tex = tex;
+    S.matOut = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72, metalness: 0.0, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    S.matIn = new THREE.MeshStandardMaterial({ color: 0xf1ebdd, roughness: 0.9, metalness: 0.0, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  }
+
+  function uvFor(geo, net) {
+    var pos = geo.attributes.position, uv = new Float32Array(pos.count * 2);
+    for (var i = 0; i < pos.count; i++) {
+      uv[i * 2] = pos.getX(i) / net.totalW;
+      uv[i * 2 + 1] = 1 + pos.getY(i) / net.totalH;
     }
-    lid.rotation.x = (1 - t) * (-Math.PI * 0.7);
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   }
 
-  function animate() {
-    requestAnimationFrame(animate);
-    if (Math.abs(foldT - targetFold) > 0.001) {
-      foldT += (targetFold - foldT) * 0.1;
-      applyFold(foldT);
+  function build(net) {
+    clearModel();
+    S.net = net;
+    makeMaterials();
+    if (net.pillow) buildWarp(net); else buildRigid(net);
+    S.t = S.target = Math.min(S.t, 1);
+    S.dirty = true;
+  }
+
+  function buildRigid(net) {
+    net.panels.forEach(function (p) {
+      var shape = new THREE.Shape();
+      p.poly.forEach(function (q, i) { if (i) shape.lineTo(q[0], -q[1]); else shape.moveTo(q[0], -q[1]); });
+      shape.closePath();
+      var geo = new THREE.ShapeGeometry(shape);
+      uvFor(geo, net);
+      var g = new THREE.Group();
+      g.matrixAutoUpdate = false;
+      var o = new THREE.Mesh(geo, S.matOut); o.castShadow = true; o.receiveShadow = true;
+      var i2 = new THREE.Mesh(geo, S.matIn); i2.receiveShadow = true; i2.castShadow = true;
+      var ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.28 }));
+      g.add(o); g.add(i2); g.add(ed);
+      S.root.add(g);
+      S.meshes.push({ id: p.id, group: g, geo: geo });
+    });
+    if (net.opts.ghost) {
+      var gh = net.opts.ghost;
+      var m = new THREE.Mesh(new THREE.BoxGeometry(gh.w * 0.98, gh.h, gh.d * 0.98), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9, transparent: true, opacity: 0 }));
+      m.castShadow = true;
+      S.root.add(m); S.ghost = m;
     }
-    if (renderer && scene && camera) renderer.render(scene, camera);
   }
 
-  function update(dims) {
-    if (!dims) return;
-    current = Object.assign({}, current, dims);
-    if (!initialized && !init()) return;
-    if (initialized) buildMesh();
+  /* pillow: curved sheet warped into a flattened tube */
+  function buildWarp(net) {
+    var pl = net.pillow, NU = 72, NV = 20;
+    var C = pl.C, g = pl.g, a = pl.a, b = pl.b, L = pl.L;
+    // arclength table of the cross-section ellipse
+    var N = 400, tab = [0];
+    for (var i = 1; i <= N; i++) {
+      var t0 = (i - 1) / N * 2 * Math.PI, t1 = i / N * 2 * Math.PI;
+      var dx0 = a * Math.cos(t0), dy0 = b * Math.sin(t0), dx1 = a * Math.cos(t1), dy1 = b * Math.sin(t1);
+      tab.push(tab[i - 1] + Math.hypot(dx1 - dx0, dy1 - dy0));
+    }
+    var tot = tab[N];
+    function theta(u) {
+      var s = (((u % C) + C) % C) / C * tot, lo = 0, hi = N;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (tab[mid] <= s) lo = mid; else hi = mid; }
+      var f = (s - tab[lo]) / ((tab[hi] - tab[lo]) || 1);
+      return (lo + f) / N * 2 * Math.PI;
+    }
+    var ec = pl.ec;
+    function endY(u, top) {
+      var f = (((u % (C / 2)) + C / 2) % (C / 2)) / (C / 2);
+      var d = ec * (1 - Math.sin(Math.PI * f));
+      return top ? d : ec + L - d;
+    }
+    var flat = [], fold = [], uvs = [], idx = [];
+    var gt = Math.min(6, g * 0.4);
+    var cx = net.totalW / 2, cy = net.totalH / 2;
+    // the normalise() shift: find min y of outline
+    var minY = Infinity; net.panels[0].poly.forEach(function (q) { minY = Math.min(minY, q[1]); });
+    // outline was shifted by (-minX,-minY): minX = 0 at the glue edge, so x_net = u + g
+    var shiftY = 0;
+    // endY(0,true) = ec is the lowest top-y; find the offset used by normalise
+    var rawMinY = ec * 0; // top arcs reach 0 at face centres
+    shiftY = -(0 - minY) * 0; // (outline minY is already 0 after normalise)
+    for (var j = 0; j <= NV; j++) {
+      for (var k = 0; k <= NU; k++) {
+        var u = -g + (C + g) * k / NU;
+        var tp, bt;
+        if (u < 0) {
+          var f0 = -u / g;
+          tp = endY(0, true) + gt * f0; bt = endY(0, false) - gt * f0;
+        } else { tp = endY(u, true); bt = endY(u, false); }
+        var nu = j / NV;
+        var yNet = tp + (bt - tp) * nu - minY * 0;
+        flat.push((u + g) - cx, -(yNet - cy), 0);
+        var th = theta(u < 0 ? u + C : u);
+        var gn = Math.pow(Math.sin(Math.PI * Math.min(0.999, Math.max(0.001, nu))), 0.55);
+        var sc = u < 0 ? 0.985 : 1;
+        fold.push((nu - 0.5) * L, -b * gn * Math.cos(th) * sc, a * Math.sin(th) * sc * (0.6 + 0.4 * gn));
+        uvs.push((u + g) / net.totalW, 1 - yNet / net.totalH);
+      }
+    }
+    for (j = 0; j < NV; j++) for (k = 0; k < NU; k++) {
+      var i0 = j * (NU + 1) + k, i1 = i0 + 1, i2 = i0 + NU + 1, i3 = i2 + 1;
+      idx.push(i0, i2, i1, i1, i2, i3);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(flat.length), 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), 2));
+    geo.setIndex(idx);
+    var grp = new THREE.Group();
+    var o = new THREE.Mesh(geo, S.matOut); o.castShadow = true; o.receiveShadow = true;
+    var i2m = new THREE.Mesh(geo, S.matIn); i2m.castShadow = true;
+    grp.add(o); grp.add(i2m);
+    S.root.add(grp);
+    S.warp = { group: grp, geo: geo, flat: flat, fold: fold };
   }
 
-  function setFoldOpen(open) { targetFold = open ? 0 : 1; }
-  function toggleFold() { targetFold = targetFold > 0.5 ? 0 : 1; }
-  function mount() { return init(); }
+  function updateWarp(t) {
+    var w = S.warp, p = w.geo.attributes.position.array;
+    var e = t * t * (3 - 2 * t);
+    for (var i = 0; i < p.length; i++) p[i] = w.flat[i] + (w.fold[i] - w.flat[i]) * e;
+    w.geo.attributes.position.needsUpdate = true;
+    w.geo.computeVertexNormals();
+    w.geo.computeBoundingSphere();
+    return p;
+  }
 
-  return { mount: mount, update: update, setFoldOpen: setFoldOpen, toggleFold: toggleFold };
+  /* ---------------- per-frame pose ---------------- */
+  function pose(t) {
+    var net = S.net;
+    var minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+    function acc(x, y, z) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+    if (net.pillow) {
+      var arr = updateWarp(t);
+      for (var i = 0; i < arr.length; i += 3) acc(arr[i], arr[i + 1], arr[i + 2]);
+    } else {
+      var M = PackDielineCore.math;
+      var w = net.worldMatrices(t);
+      var P = M.mIdentity();
+      if (net.opts.orient === 'tray') {
+        var a = t * 90 * D2R, c = Math.cos(a), s = Math.sin(a);
+        P = [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1];
+      }
+      S.meshes.forEach(function (m, idx) {
+        var panel = net.panels[idx];
+        var fm = M.mMul(P, w[panel.id]);
+        m.group.matrix.fromArray(fm);
+        m.group.matrixWorldNeedsUpdate = true;
+        panel.poly.forEach(function (q) { var v = M.mApply(fm, q[0], -q[1], 0); acc(v[0], v[1], v[2]); });
+      });
+    }
+    var dx = maxX - minX, dy = maxY - minY, dz = maxZ - minZ;
+    var diag = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+    var sc2 = 100 / diag;
+    S.root.scale.setScalar(sc2);
+    S.root.position.set(-(minX + maxX) / 2 * sc2, -minY * sc2, -(minZ + maxZ) / 2 * sc2);
+    S.camTargetY = dy * sc2 * 0.42;
+    if (S.ghost) {
+      var gh = net.opts.ghost, fb = net.finalBox;
+      var cxm = (fb.min[0] + fb.max[0]) / 2, czm = (fb.min[2] + fb.max[2]) / 2, cym = (fb.min[1] + fb.max[1]) / 2;
+      S.ghost.position.set(cxm, cym, czm);
+      S.ghost.material.opacity = Math.max(0, Math.min(1, (t - 0.8) / 0.2)) * 0.42;
+      S.ghost.visible = S.ghost.material.opacity > 0.01;
+    }
+  }
+
+  function loop() {
+    requestAnimationFrame(loop);
+    if (!S.ready || !S.net) return;
+    var moved = false;
+    if (S.playing) {
+      S.t += 0.0055;
+      if (S.t >= 1) { S.t = 1; S.playing = false; if (S.onDone) S.onDone(); }
+      moved = true;
+      if (S.onT) S.onT(S.t);
+    } else if (Math.abs(S.t - S.target) > 0.0005) {
+      S.t += (S.target - S.t) * 0.14; moved = true;
+      if (S.onT) S.onT(S.t);
+    }
+    if (S.spin) { S.theta += 0.006; moved = true; }
+    if (Math.abs(S.dist - S.tDist) > 0.1) { S.dist += (S.tDist - S.dist) * 0.2; moved = true; }
+    if (!moved && !S.dirty) return;
+    S.dirty = false;
+    pose(S.t);
+    var d = S.dist, ty = S.camTargetY || 40;
+    var st = Math.sin(S.phi), cam = S.camera;
+    cam.position.set(d * st * Math.sin(S.theta), ty + d * Math.cos(S.phi), d * st * Math.cos(S.theta));
+    cam.lookAt(0, ty, 0);
+    S.renderer.render(S.scene, cam);
+  }
+
+  /* ---------------- public API ---------------- */
+  function mount(el) { return init(el); }
+  function update(net) { if (!S.ready) return; build(net); }
+  function setFold(t, instant) { S.playing = false; S.target = Math.max(0, Math.min(1, t)); if (instant) S.t = S.target; S.dirty = true; }
+  function play() {
+    if (S.t >= 0.999) S.t = 0;
+    S.target = 1; S.playing = true; S.dirty = true;
+  }
+  function pause() { S.playing = false; S.target = S.t; }
+  function toggle() { if (S.playing) pause(); else if (S.t > 0.5) { S.playing = false; S.target = 0; } else play(); }
+  function restyle() { if (!S.net) return; makeMaterials(); S.meshes.forEach(function (m) { var kids = m.group.children; kids[0].material = S.matOut; kids[1].material = S.matIn; });
+    if (S.warp) { S.warp.group.children[0].material = S.matOut; S.warp.group.children[1].material = S.matIn; }
+    S.dirty = true; }
+  function setColor(hex) { S.color = hex; restyle(); }
+  function setArtwork(img) { S.artImg = img; restyle(); }
+  function setLabels(on) { S.labels = !!on; restyle(); }
+  function setBrand(txt) { S.brand = txt || ''; restyle(); }
+  function setSpin(on) { S.spin = !!on; S.dirty = true; }
+  function view(name) {
+    var v = { front: [0, 1.4], iso: [0.62, 1.12], back: [Math.PI, 1.3], top: [0.0, 0.2], side: [Math.PI / 2, 1.4] }[name];
+    if (v) { S.theta = v[0]; S.phi = v[1]; S.spin = false; S.dirty = true; }
+  }
+  function snapshot() {
+    pose(S.t);
+    S.renderer.render(S.scene, S.camera);
+    return S.renderer.domElement.toDataURL('image/png');
+  }
+  function onProgress(fn) { S.onT = fn; }
+  function onDone(fn) { S.onDone = fn; }
+  function state() { return { t: S.t, playing: S.playing, spin: S.spin }; }
+
+  return {
+    supported: hasWebGL, mount: mount, update: update, setFold: setFold, play: play, pause: pause, toggle: toggle,
+    setColor: setColor, setArtwork: setArtwork, setLabels: setLabels, setBrand: setBrand, setSpin: setSpin,
+    view: view, snapshot: snapshot, onProgress: onProgress, onDone: onDone, state: state
+  };
 })();

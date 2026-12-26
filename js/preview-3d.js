@@ -162,6 +162,48 @@ window.PackDieline3D = (function () {
   /* =============================================================== */
   function initDesign() { if (!S.design) { S.design = {}; var D = window.PackDielineDesign; if (D) for (var k in D.DEFAULTS) S.design[k] = D.DEFAULTS[k]; else S.design.color = '#3b82f6'; } }
 
+
+  /* ---- Foldary stamps on the box itself (preview only: never in print-artwork exports) ---- */
+  function lum(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '')); if (!m) return 0.5;
+    var n = parseInt(m[1], 16), r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * gg + 0.114 * b) / 255;
+  }
+  function stampOne(g, cx, cy, h, withName, dark, rot) {
+    /* h = height of the F glyph in canvas px; glyph is 64-unit art scaled so the F spans ~44 units */
+    var sc = h / 44, fg = dark ? '#312e81' : '#ffffff';
+    g.save(); g.translate(cx, cy); if (rot) g.rotate(rot * D2R);
+    g.globalAlpha = 0.92;
+    g.font = '800 ' + (h * 0.78) + 'px Inter, "Segoe UI", system-ui, sans-serif';
+    var tw = withName ? g.measureText('Foldary').width : 0, gw = 39 * sc, gap = withName ? h * 0.3 : 0, tot = gw + gap + tw;
+    g.save(); g.translate(-tot / 2 - 13 * sc, -32 * sc); g.scale(sc, sc);
+    g.fillStyle = fg; g.fill(MARK_F); g.fillStyle = '#f2b45a'; g.fill(MARK_FLAP); g.restore();
+    if (withName) { g.fillStyle = fg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Foldary', -tot / 2 + gw + gap, h * 0.04); }
+    g.restore();
+  }
+  function paintBrand(g, net, k, refColor) {
+    if (S.watermark === false || !net.panels) return;
+    var dark = lum(refColor) > 0.62, hasText = !!(S.design && (S.design.headline || S.design.tagline)) || S.layers.some(function (L) { return !L.hidden && (L.side || 'out') === 'out'; });
+    var mainId = net.mainId || (net.panels[0] && net.panels[0].id);
+    net.panels.forEach(function (pn) {
+      if (!pn.poly || pn.poly.length < 4) return;
+      var r = rectOf(pn.poly), lab = String(pn.label || '');
+      var isMain = pn.id === mainId, isBack = /back/i.test(lab), isSide = /side|left|right/i.test(lab);
+      if (!isMain && !isBack && !isSide) return;
+      if (r.w < 10 || r.h < 10) return;
+      var full = (isMain || isBack) && r.w >= 20 && r.h >= 20;
+      var gh = Math.min(r.w * (full ? 0.15 : 0.3), r.h * 0.12, 14) * k;
+      if (gh < 6) return;
+      var cx = (r.x + r.w / 2) * k, cy = (r.y + r.h * ((isMain && hasText) ? 0.085 : 0.5)) * k;
+      if (isBack && !isMain) cy = (r.y + r.h * 0.5) * k;
+      g.save(); g.beginPath();
+      pn.poly.forEach(function (q, i) { if (i) g.lineTo(q[0] * k, q[1] * k); else g.moveTo(q[0] * k, q[1] * k); });
+      g.closePath(); g.clip();
+      stampOne(g, cx, cy, gh, full, dark, 0);
+      g.restore();
+    });
+  }
+
   /* Paints the design onto a canvas. margin = extra mm around the sheet (bleed) for print export. */
   function paintSheet(net, pxPerMm, margin, withLabels) {
     initDesign();
@@ -187,6 +229,7 @@ window.PackDieline3D = (function () {
     g.translate(margin * k, margin * k);
     if (D && net.byId) D.overlay(g, net, k, cw, ch, d, S.logoImg, S.artImg ? '#222222' : ref);
     paintLayers(g, net, k, 'out', withLabels);
+    if (withLabels) paintBrand(g, net, k, S.artImg ? '#222222' : ref);
     if (withLabels && S.labels && net.panels && !net.pillow) {
       g.lineWidth = 2;
       net.panels.forEach(function (p) {
@@ -789,7 +832,7 @@ window.PackDieline3D = (function () {
     g.fillText('Foldary', x + padX + u * 1.5 + gap, y + bh / 2 + u * 0.04);
     g.restore();
   }
-  function setWatermark(v) { S.watermark = !!v; S.dirty = true; }
+  function setWatermark(v) { S.watermark = !!v; if (S.net) restyle(); S.dirty = true; }
   function getWatermark() { return S.watermark !== false; }
 
   /* PNG at a chosen size, optional solid background */

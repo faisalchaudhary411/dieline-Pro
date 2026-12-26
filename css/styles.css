@@ -423,3 +423,7 @@ body.modal-open { overflow: hidden; }
 .sa-badge button:hover { background: #dfe3f7; }
 .sa-badge button:focus-visible { outline: 2px solid #4338ca; outline-offset: 2px; }
 @media (max-width: 560px) { .sa-badge { left: .55rem; bottom: .55rem; } }
+
+.sa-bar #clearArt3d { margin-left: auto; margin-right: .5rem; }
+.studio-foot { flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 560px) { .sa-bar #clearArt3d { display: none; } }

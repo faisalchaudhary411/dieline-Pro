@@ -53,10 +53,11 @@
 <div class="seg" role="group" aria-label="View"><button type="button" data-view="3d" class="on" aria-pressed="true">3D</button><button type="button" data-view="2d" aria-pressed="false">Dieline</button></div>
 <span class="sp"></span>
 <span class="zoom" data-only="2d" hidden><button class="ibtn" type="button" id="zoomOut" aria-label="Zoom out">−</button><button class="ibtn zl" type="button" id="zoomFit"><span id="zoomLabel">100%</span></button><button class="ibtn" type="button" id="zoomIn" aria-label="Zoom in">+</button></span>
+<button class="btn btn-secondary btn-sm" type="button" id="clearArt3d" title="Remove all text, images, layers and patterns from the box">Clear artwork</button>
 <button class="btn btn-secondary btn-sm" type="button" id="copyLink">Share link</button>
 </div>
 <div class="sa-stage" id="stage" data-view="3d" data-bg="none">
-<div class="pane pane-3d" id="preview3dWrap"><div id="preview3d"><p class="no3d">Loading 3D preview…</p></div><div class="sa-badge" id="saBadge"><img src="../assets/logo-mark.svg" alt="" width="22" height="22"><b>Foldary</b><button type="button" id="badgeOff" title="Remove the Foldary badge from the preview and exports">Remove</button></div><div class="sa-hint" id="dragHint">Drag a layer to move it · drag the background to rotate · scroll to zoom</div></div>
+<div class="pane pane-3d" id="preview3dWrap"><div id="preview3d"><p class="no3d">Loading 3D preview…</p></div><div class="sa-badge" id="saBadge"><img src="../assets/logo-mark.svg" alt="" width="22" height="22"><b>Foldary</b><button type="button" id="badgeOff" title="Remove Foldary branding from the box, the preview and exports">Remove branding</button></div><div class="sa-hint" id="dragHint">Drag a layer to move it · drag the background to rotate · scroll to zoom</div></div>
 <div class="pane pane-2d"><div class="svg-wrap" id="svgWrap"><svg id="previewSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"></svg></div></div>
 </div>
 <div class="sa-foldbar" id="foldBar"><button class="btn btn-primary btn-sm" type="button" id="btnPlay" aria-label="Fold or unfold">↺</button><span class="fl">Flat</span><input type="range" id="foldRange" min="0" max="100" value="100" aria-label="Fold progress"><span class="fl">Closed</span><span class="fold-label" id="foldLabel">Closed</span></div>
@@ -83,6 +84,7 @@
 </div></details>
 <details class="ds"><summary>Dieline view</summary><div class="ds-grid">
 <label class="check"><input type="checkbox" id="showBleed" checked> Show bleed margin</label>
+<label class="check"><input type="checkbox" id="showArt" checked> Show artwork on the dieline</label>
 <label class="check"><input type="checkbox" id="showDims"> Show dimensions</label>
 <label class="check"><input type="checkbox" id="showNames"> Show panel names</label>
 <div class="ds-full"><label class="group-label" for="dxfPreset">DXF layer preset</label><select id="dxfPreset"><option value="standard">Standard (CUT / CREASE / BLEED)</option><option value="illustrator">Illustrator-style (Thru-cut / Fold)</option><option value="cricut">Cricut / Maker (Cut / Score)</option></select></div>
@@ -145,14 +147,14 @@
 <div><span class="group-label">Logo above the headline</span><label class="btn btn-secondary btn-sm" for="logoFile" style="cursor:pointer">Upload logo</label><input type="file" id="logoFile" accept="image/*" hidden> <button class="btn btn-secondary btn-sm" type="button" id="clearLogo" style="display:none">Remove</button></div>
 <p class="hint ds-full">Images never leave your browser. Use a PNG with a transparent background for logos. For more control, use + Image in Layers.</p>
 </div></details>
-<div class="studio-foot"><button class="btn btn-secondary btn-sm" type="button" id="dReset">Reset design</button><span class="hint">Saved in this browser. Fonts depend on your device.</span></div>
+<div class="studio-foot"><button class="btn btn-secondary btn-sm" type="button" id="clearAll">Clear artwork</button><button class="btn btn-secondary btn-sm" type="button" id="dReset">Reset design</button><span class="hint">Saved in this browser. Fonts depend on your device.</span></div>
 </div>
 
 <div class="sa-pane" data-pane="scene" hidden>
 <div><span class="group-label">Background</span><div class="bgsw-row" id="bgSwatches"><button type="button" data-bg="transparent" class="bgsw on" style="" aria-label="Background Transparent" title="Transparent"></button><button type="button" data-bg="#ffffff" class="bgsw" style="background:#ffffff" aria-label="Background White" title="White"></button><button type="button" data-bg="#eef2f7" class="bgsw" style="background:#eef2f7" aria-label="Background Mist" title="Mist"></button><button type="button" data-bg="#f3e9d9" class="bgsw" style="background:#f3e9d9" aria-label="Background Sand" title="Sand"></button><button type="button" data-bg="#d9f2f0" class="bgsw" style="background:#d9f2f0" aria-label="Background Aqua" title="Aqua"></button><button type="button" data-bg="#0f1b33" class="bgsw" style="background:#0f1b33" aria-label="Background Navy" title="Navy"></button><button type="button" data-bg="#0b0b0f" class="bgsw" style="background:#0b0b0f" aria-label="Background Black" title="Black"></button><input type="color" id="bgCustom" value="#e2e8f0" aria-label="Custom background"></div></div>
 <div><span class="group-label">Lighting</span><div class="presets"><button class="preset-chip on" type="button" data-light="studio">Studio</button><button class="preset-chip" type="button" data-light="soft">Soft</button><button class="preset-chip" type="button" data-light="dramatic">Dramatic</button></div></div>
 <div><span class="group-label">Camera</span><div class="presets"><button class="preset-chip" type="button" data-cam="iso">3/4</button><button class="preset-chip" type="button" data-cam="front">Front</button><button class="preset-chip" type="button" data-cam="back">Back</button><button class="preset-chip" type="button" data-cam="side">Side</button><button class="preset-chip" type="button" data-cam="top">Top</button><button class="preset-chip" type="button" data-cam="low">Low</button><button class="preset-chip" type="button" id="camOpen">Half open</button></div></div>
-<label class="check"><input type="checkbox" id="toggleBadge" checked> Foldary badge on the preview, PNG and video</label>
+<label class="check"><input type="checkbox" id="toggleBadge" checked> Foldary branding on the box, preview, PNG and video</label>
 <label class="check"><input type="checkbox" id="toggleShadow" checked> Floor shadow</label>
 <label class="check"><input type="checkbox" id="toggleSpin"> Auto-rotate</label>
 <label class="check"><input type="checkbox" id="toggleLabels"> Panel labels on the model</label>

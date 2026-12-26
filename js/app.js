@@ -183,6 +183,7 @@
   function apply2dArt() {
     var im = $('artImage');
     if (!im || !lastSheet) return;
+    var sa = $('showArt'); if (sa && !sa.checked) { im.style.display = 'none'; return; }
     try { im.setAttribute('href', lastSheet.toDataURL('image/jpeg', 0.84)); im.style.display = ''; } catch (e) { /* tainted */ }
   }
 
@@ -539,6 +540,16 @@
       D3.setDesign(JSON.parse(JSON.stringify(D.DEFAULTS))); sync(D.DEFAULTS); D3.setArtwork(null); D3.setLogo(null); D3.setLayers([]);
       ['clearArt', 'clearLogo'].forEach(function (i) { var c = $(i); if (c) c.style.display = 'none'; }); persist();
     });
+    function clearArtwork() {
+      var D = window.PackDielineDesign; if (!D) return;
+      if (!window.confirm('Remove all artwork (text, images, layers, patterns) from this box?')) return;
+      var keep = D3.getDesign().color, blank = JSON.parse(JSON.stringify(D.DEFAULTS)); blank.color = keep;
+      D3.setDesign(blank); sync(blank); D3.setArtwork(null); D3.setLogo(null); D3.setLayers([]);
+      ['clearArt', 'clearLogo'].forEach(function (i) { var c = $(i); if (c) c.style.display = 'none'; });
+      ['artFile', 'logoFile'].forEach(function (i) { var c = $(i); if (c) c.value = ''; });
+      persist();
+    }
+    on('clearAll', clearArtwork); on('clearArt3d', clearArtwork);
     function loadImage(file, cb) {
       if (!file) return;
       if (!/^image\//.test(file.type)) { alert('Please choose a PNG, JPG, SVG or WebP image.'); return; }
@@ -640,6 +651,7 @@
       var b = $('saBadge'); if (b) b.hidden = !on;
       if (save) lsSet('pd-badge', on ? '1' : '0');
     }
+    on('showArt', function () { apply2dArt(); }, 'change');
     on('toggleBadge', function () { applyBadge($('toggleBadge').checked, true); }, 'change');
     on('badgeOff', function () { applyBadge(false, true); });
     applyBadge(lsGet('pd-badge') !== '0', false);

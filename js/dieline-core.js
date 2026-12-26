@@ -1,5 +1,5 @@
 /**
- * PackDieline core — one geometry model for every box style.
+ * Foldary core — one geometry model for every box style.
  *
  * Each style is described as a tree of flat PANELS joined by HINGES (creases).
  * From that single description we derive:
@@ -121,6 +121,12 @@
     this.byId[id] = p;
     return p;
   };
+  /** punch a closed hole through a panel (cut in 2D, real hole in 3D) */
+  Net.prototype.hole = function (id, pts) {
+    var p = this.byId[id];
+    (p.holes = p.holes || []).push(pts.map(function (q) { return [q[0], q[1]]; }));
+    this.extraPaths.push({ pts: pts.map(function (q) { return [q[0], q[1]]; }), closed: true });
+  };
   Net.prototype.cut = function (x1, y1, x2, y2) { this.extraCuts.push([x1, y1, x2, y2]); };
 
   /** shift so the bounding box starts at (0,0) */
@@ -137,7 +143,9 @@
     this.panels.forEach(function (p) {
       p.poly.forEach(mv);
       if (p.hinge) { mv(p.hinge.a); mv(p.hinge.b); }
+      if (p.holes) p.holes.forEach(function (h) { h.forEach(mv); });
     });
+    if (this.cone) mv(this.cone.apex);
     this.extraCuts.forEach(function (c) { c[0] += dx; c[1] += dy; c[2] += dx; c[3] += dy; });
     this.extraPaths.forEach(function (pa) { pa.pts.forEach(mv); });
     this.extraCreases.forEach(function (c) { c[0] += dx; c[1] += dy; c[2] += dx; c[3] += dy; });
@@ -286,6 +294,8 @@
       var n = [wm[8], wm[9], wm[10]];
       var d = (c[0] - o[0]) * n[0] + (c[1] - o[1]) * n[1] + (c[2] - o[2]) * n[2];
       p.dz = (d >= 0 ? 1 : -1) * p.depth * tt;
+      /* flat folded stack (brochures, cards): the centre test is ambiguous, so stack every layer behind the cover */
+      if (mx[2] - mn[2] < 4 * tt + 1 && p.depth > 0) p.dz = -(n[2] >= 0 ? 1 : -1) * p.depth * tt;
     });
   };
 
@@ -525,6 +535,164 @@
     return net;
   };
 
+
+  /* ================================================================== */
+  /* v3 structures: trays, cards, folds, flat die-cuts, cylinders, cones   */
+  /* ================================================================== */
+  function rrect(x0, y0, x1, y1, r) {
+    r = clamp(r || 0, 0, Math.min(x1 - x0, y1 - y0) / 2 - 0.01);
+    if (r < 0.1) return rect(x0, y0, x1, y1);
+    return [].concat(arc(x0 + r, y0 + r, r, 180, 270, 6), arc(x1 - r, y0 + r, r, 270, 360, 6), arc(x1 - r, y1 - r, r, 0, 90, 6), arc(x0 + r, y1 - r, r, 90, 180, 6));
+  }
+  function circlePts(cx, cy, r, n) {
+    var pts = [], i; n = n || 72;
+    for (i = 0; i < n; i++) { var a = 2 * Math.PI * i / n; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    return pts;
+  }
+
+  /** open tray: floor, four walls, corner tabs */
+  styles.tray = function (p) {
+    var L = p.L, W = p.W, H = p.H, c = clamp(p.glue, 4, Math.max(4, W / 2 - 1));
+    var net = new Net({ thickness: p.thickness });
+    var xB = Math.max(H, c), xE = xB + L, yBW = 0, yB = H, yFW = H + W, yLip = yFW + H;
+    net.add('B', rect(xB, yB, xE, yFW), null, null, 0, 'Floor');
+    net.add('BW', rect(xB, yBW, xE, yB), 'B', { a: [xB, yB], b: [xE, yB], angle: 90, stage: 0 }, 0, 'Wall');
+    net.add('FW', rect(xB, yFW, xE, yLip), 'B', { a: [xB, yFW], b: [xE, yFW], angle: 90, stage: 0 }, 0, 'Wall');
+    net.add('SL', rect(xB - H, yB, xB, yFW), 'B', { a: [xB, yB], b: [xB, yFW], angle: 90, stage: 0 }, 0, 'Wall');
+    net.add('SR', rect(xE, yB, xE + H, yFW), 'B', { a: [xE, yB], b: [xE, yFW], angle: 90, stage: 0 }, 0, 'Wall');
+    var ch = Math.min(4, c * 0.4, H * 0.2);
+    function tab(id, par, xa, dirx, ya, yb) {
+      var xo = xa + dirx * c;
+      net.add(id, [[xa, ya], [xo, ya + ch], [xo, yb - ch], [xa, yb]], par, { a: [xa, ya], b: [xa, yb], angle: 90, stage: 1 }, 1, 'Corner tab');
+    }
+    tab('BWl', 'BW', xB, -1, yBW, yB); tab('BWr', 'BW', xE, 1, yBW, yB);
+    tab('FWl', 'FW', xB, -1, yFW, yLip); tab('FWr', 'FW', xE, 1, yFW, yLip);
+    net.opts.orient = 'tray';
+    return net;
+  };
+
+  /** folded greeting card (book fold): W = unused */
+  styles.foldcard = function (p) {
+    var L = p.L, H = p.H, net = new Net({ thickness: p.thickness });
+    net.add('P1', rect(L, 0, 2 * L, H), null, null, 0, 'Front cover');
+    net.add('P2', rect(0, 0, L, H), 'P1', { a: [L, 0], b: [L, H], angle: 165, stage: 0 }, 0, 'Back cover');
+    return net;
+  };
+
+  /** table tent card: W = opening angle between the faces */
+  styles.tent = function (p) {
+    var L = p.L, H = p.H, open = clamp(p.W, 20, 120), net = new Net({ thickness: p.thickness });
+    net.add('P1', rect(0, H, L, 2 * H), null, null, 0, 'Front');
+    net.add('P2', rect(0, 0, L, H), 'P1', { a: [0, H], b: [L, H], angle: 180 - open, stage: 0 }, 0, 'Back');
+    net.opts.orient = 'tent'; net.opts.tilt = open / 2;
+    return net;
+  };
+
+  /** brochures: panel width L, height H, W = how much shorter the tuck-in panel is */
+  function brochure(p, mode) {
+    var L = p.L, H = p.H, f = clamp(p.W, 0, L * 0.2), net = new Net({ thickness: p.thickness });
+    if (mode === 'z') {
+      net.add('P1', rect(0, 0, L, H), null, null, 0, 'Panel 1');
+      net.add('P2', rect(L, 0, 2 * L, H), 'P1', { a: [L, 0], b: [L, H], angle: -179, stage: 0 }, 1, 'Panel 2');
+      net.add('P3', rect(2 * L, 0, 3 * L, H), 'P2', { a: [2 * L, 0], b: [2 * L, H], angle: 179, stage: 1 }, 2, 'Panel 3');
+    } else if (mode === 'gate') {
+      var w = L * 0.5 - f / 2;
+      net.add('P2', rect(w, 0, w + L, H), null, null, 0, 'Centre');
+      net.add('P1', rect(0, 0, w, H), 'P2', { a: [w, 0], b: [w, H], angle: -179, stage: 0 }, 1, 'Left gate');
+      net.add('P3', rect(w + L, 0, w + L + w, H), 'P2', { a: [w + L, 0], b: [w + L, H], angle: -179, stage: 0 }, 1, 'Right gate');
+    } else {
+      net.add('P2', rect(L - f, 0, 2 * L - f, H), null, null, 0, 'Cover');
+      net.add('P1', rect(0, 0, L - f, H), 'P2', { a: [L - f, 0], b: [L - f, H], angle: 179, stage: 0 }, 2, 'Flap');
+      net.add('P3', rect(2 * L - f, 0, 3 * L - f, H), 'P2', { a: [2 * L - f, 0], b: [2 * L - f, H], angle: 179, stage: 0 }, 1, 'Back');
+    }
+    net.frontId = mode === 'z' ? 'P1' : 'P2';
+    return net;
+  }
+  styles.trifold = function (p) { return brochure(p, 'tri'); };
+  styles.zfold = function (p) { return brochure(p, 'z'); };
+  styles.gatefold = function (p) { return brochure(p, 'gate'); };
+
+  /* flat die-cuts */
+  styles.label = function (p) {
+    var net = new Net({ thickness: p.thickness });
+    net.add('P1', rrect(0, 0, p.L, p.H, p.W), null, null, 0, 'Label');
+    return net;
+  };
+  styles.card = function (p) {
+    var net = new Net({ thickness: p.thickness });
+    net.add('P1', rrect(0, 0, p.L, p.H, p.W), null, null, 0, 'Card');
+    return net;
+  };
+  styles.coaster = function (p) {
+    var net = new Net({ thickness: p.thickness }), r = p.L / 2;
+    net.add('P1', circlePts(r, r, r, 90), null, null, 0, 'Coaster');
+    return net;
+  };
+  styles.hangtag = function (p) {
+    var L = p.L, H = p.H, ch = clamp(p.glue, 0, L * 0.3), d = clamp(p.W, 2, L * 0.4), net = new Net({ thickness: p.thickness });
+    net.add('P1', [[ch, 0], [L - ch, 0], [L, ch], [L, H], [0, H], [0, ch]], null, null, 0, 'Tag');
+    net.hole('P1', circlePts(L / 2, Math.max(d, 3 + d / 2 + ch * 0.2), d / 2, 36));
+    return net;
+  };
+  styles.doorhanger = function (p) {
+    var L = p.L, H = p.H, d = clamp(p.W, 20, L * 0.7), net = new Net({ thickness: p.thickness });
+    net.add('P1', rrect(0, 0, L, H, 6), null, null, 0, 'Door hanger');
+    var cy = d / 2 + 12;
+    net.hole('P1', circlePts(L / 2, cy, d / 2, 60));
+    net.cut(L / 2 + d / 2, cy, L, cy);
+    return net;
+  };
+
+  /* cylinder wrap: L = diameter, W = body height, H = label height, glue = overlap */
+  function cylNet(p, kind) {
+    var D = p.L, g = clamp(p.glue, 3, 25), C = Math.PI * D + g;
+    var Hl = kind === 'can' ? p.H : p.H, Hb = kind === 'can' ? p.H : Math.max(p.W, p.H);
+    var net = new Net({ thickness: p.thickness });
+    var pn = net.add('SHEET', rect(0, 0, C, Hl), null, null, 0, kind === 'can' ? 'Can wrap' : 'Label');
+    pn.warp = true;
+    net.cyl = { kind: kind, R: D / 2, C: C, g: g, Hl: Hl, Hb: Hb };
+    net.extraCreases.push([Math.PI * D, 0, Math.PI * D, Hl]);
+    net.opts.orient = 'warp';
+    if (kind === 'wrap' && p.W < p.H) net.warnings.push('The product body (W) is shorter than the label (H). Increase W.');
+    if (g > 20) net.warnings.push('A long overlap wastes material. 3 to 10 mm is typical.');
+    return net;
+  }
+  styles.wrap = function (p) { return cylNet(p, 'wrap'); };
+  styles.can = function (p) { return cylNet(p, 'can'); };
+
+  /* cone wrap (cups and cup sleeves): L = top diameter, W = bottom diameter, H = height */
+  function coneNet(p, kind) {
+    var Rt = p.L / 2, Rb = Math.min(p.W / 2, Rt - 1.5), Hh = p.H, g = clamp(p.glue, 3, 20);
+    var net = new Net({ thickness: p.thickness });
+    var sl = Math.hypot(Hh, Rt - Rb), sinB = Math.max(0.03, (Rt - Rb) / sl);
+    var rho2 = Rt / sinB, rho1 = Rb / sinB;
+    var alpha = 2 * Math.PI * sinB + g / rho2;
+    var ax = rho2 * Math.sin(alpha / 2) + 1, ay = rho2 + 1, pts = [], i, n = 60;
+    for (i = 0; i <= n; i++) { var a = -alpha / 2 + alpha * i / n; pts.push([ax + rho2 * Math.sin(a), ay - rho2 * Math.cos(a)]); }
+    for (i = n; i >= 0; i--) { var b = -alpha / 2 + alpha * i / n; pts.push([ax + rho1 * Math.sin(b), ay - rho1 * Math.cos(b)]); }
+    var pn = net.add('SHEET', pts, null, null, 0, kind === 'cup' ? 'Cup wrap' : 'Sleeve');
+    pn.warp = true;
+    net.cone = { kind: kind, apex: [ax, ay], rho1: rho1, rho2: rho2, alpha: alpha, sinF: sinB, Rt: Rt, Rb: Rb, H: Hh };
+    net.opts.orient = 'warp';
+    if (p.W >= p.L - 3) net.warnings.push('Bottom diameter must be smaller than the top diameter for a cup shape.');
+    return net;
+  }
+  styles.cup = function (p) { return coneNet(p, 'cup'); };
+  styles.cupsleeve = function (p) { return coneNet(p, 'cupsleeve'); };
+
+  /* window cut-out (true hole in 2D, 3D and every export) */
+  var MAIN = { rte: 'P1', ste: 'P1', alb: 'P1', gable: 'P1', hexagon: 'P1', sleeve: 'P1', mailer: 'LID' };
+  function applyWindow(net, p, styleId) {
+    var id = MAIN[styleId];
+    net.mainId = id || (net.byId.P1 ? 'P1' : 'SHEET');
+    if (!id || !(p.winW > 0) || !(p.winH > 0)) return;
+    var pn = net.byId[id], mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    pn.poly.forEach(function (q) { mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); });
+    var w = (mxx - mnx) * clamp(p.winW, 10, 85) / 100, h = (mxy - mny) * clamp(p.winH, 10, 85) / 100;
+    var cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2;
+    net.hole(id, rrect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, Math.min(w, h) * 0.12));
+  }
+
   /* ------------------------------------------------------------------ */
   function build(styleId, params) {
     var fn = styles[styleId];
@@ -533,9 +701,11 @@
     var net = fn(p);
     net.params = p;
     net.styleId = styleId;
+    applyWindow(net, p, styleId);
     net.normalise();
     net.derive2D();
-    if (!net.pillow) net.prepare3D(); else { net.stages = 1; net.finalBox = null; }
+    net.warped = !!(net.pillow || net.cyl || net.cone);
+    if (!net.warped) net.prepare3D(); else { net.stages = 1; net.finalBox = null; }
     return net;
   }
 

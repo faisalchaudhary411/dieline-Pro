@@ -1,11 +1,11 @@
 {
- "name": "PackDieline",
- "short_name": "PackDieline",
+ "name": "Foldary",
+ "short_name": "Foldary",
  "description": "Free box dieline generator with a real 3D fold preview",
  "start_url": "./index.html",
  "display": "standalone",
- "background_color": "#f6f5f1",
- "theme_color": "#1f4fd8",
+ "background_color": "#f3f5fb",
+ "theme_color": "#4338ca",
  "icons": [
   {
    "src": "assets/icon-192.png",

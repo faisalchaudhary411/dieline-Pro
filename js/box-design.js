@@ -1,5 +1,5 @@
 /*
- * PackDieline box design studio: paints colour, gradients, patterns, frames, badges, logo and
+ * Foldary box design studio: paints colour, gradients, patterns, frames, badges, logo and
  * multi-line typography onto the flat sheet texture used by the 3D preview. Pure canvas, no deps.
  */
 (function (root) {
@@ -34,7 +34,7 @@
       sample: { headline: 'Yum Yum!', tagline: 'Sweet treats', details: 'Handmade with love', backText: 'Contains sugar, butter and happiness.' } },
     spa: { color: '#d6e6da', color2: '', pattern: 'waves', patAlpha: 0.2, font: 'script', textColor: '#23543a', caps: false, spacing: 0.02, effect: 'plain', frame: 'single', badge: 'pill', badgeColor: '#f8fbf6', where: 'front-back',
       sample: { headline: 'Calm Botanics', tagline: 'Soap · Bath · Body', details: 'Natural ingredients', backText: 'Cold-process soap with shea butter and lavender oil.' } },
-    midnight: { color: '#0b1b3a', color2: '#1f4fd8', gradDir: 'd', pattern: 'grid', patAlpha: 0.16, font: 'mono', textColor: '#bfe0ff', caps: true, spacing: 0.1, effect: 'outline', frame: 'single', badge: 'ribbon', badgeColor: '#0b1b3a', where: 'all-sides',
+    midnight: { color: '#0b1b3a', color2: '#4338ca', gradDir: 'd', pattern: 'grid', patAlpha: 0.16, font: 'mono', textColor: '#bfe0ff', caps: true, spacing: 0.1, effect: 'outline', frame: 'single', badge: 'ribbon', badgeColor: '#0b1b3a', where: 'all-sides',
       sample: { headline: 'Nova Labs', tagline: 'Gadgets for makers', details: 'MODEL NX-01', backText: 'In the box: device, USB-C cable, quick start guide.' } },
     bold: { color: '#fff200', color2: '', pattern: 'stripes', patColor: '#000000', patAlpha: 0.1, font: 'display', textColor: '#101010', caps: true, spacing: 0.04, effect: 'plain', frame: 'single', badge: 'ribbon', badgeColor: '#ffffff', where: 'all-sides',
       sample: { headline: 'Big Flavor', tagline: 'Hot sauce co.', details: '5 FL OZ', backText: 'Ingredients: chili, vinegar, garlic, salt.' } }
@@ -118,7 +118,7 @@
     if (has('SHEET')) return [{ id: 'SHEET', role: 'full' }];
     var mailer = has('FW') && has('LID');
     var hex = has('P5');
-    var front = mailer ? 'LID' : (has('P1') ? 'P1' : null);
+    var front = mailer ? 'LID' : (net.frontId && has(net.frontId) ? net.frontId : (has('P1') ? 'P1' : null));
     if (!front) return [];
     var back = mailer ? 'BW' : (hex ? 'P4' : (has('P3') ? 'P3' : null));
     var lid = mailer ? 'LID' : (has('Tlid') ? 'Tlid' : (has('R1') ? 'R1' : (has('LID') ? 'LID' : null)));
@@ -304,7 +304,9 @@
     list.forEach(function (t) {
       var p = net.byId[t.id]; if (!p) return;
       var r = rectOf(p.poly);
-      if (t.id === 'SHEET') { r = { x: r.x + r.w * 0.3, y: r.y + r.h * 0.12, w: r.w * 0.4, h: r.h * 0.76 }; }
+      if (t.id === 'SHEET' && net.cyl) { r = { x: r.x + r.w * 0.33, y: r.y + r.h * 0.08, w: r.w * 0.34, h: r.h * 0.84 }; }
+      if (t.id === 'SHEET' && net.cone) { r = { x: r.x + r.w * 0.3, y: r.y + r.h * 0.2, w: r.w * 0.4, h: r.h * 0.6 }; }
+      if (t.id === 'SHEET' && net.pillow) { r = { x: r.x + r.w * 0.3, y: r.y + r.h * 0.12, w: r.w * 0.4, h: r.h * 0.76 }; }
       var X = r.x * k, Y = r.y * k, Wp = r.w * k, Hp = r.h * k;
       g.save();
       g.beginPath(); g.rect(X, Y, Wp, Hp); g.clip();
@@ -329,5 +331,5 @@
     return out;
   }
 
-  root.PackDielineDesign = { DEFAULTS: DEFAULTS, FONTS: FONTS, PRESETS: PRESETS, base: base, overlay: overlay, preset: preset, targets: targets, contrast: contrast };
+  root.PackDielineDesign = { DEFAULTS: DEFAULTS, FONTS: FONTS, WEIGHT: WEIGHT, PRESETS: PRESETS, base: base, overlay: overlay, preset: preset, targets: targets, contrast: contrast };
 })(window);

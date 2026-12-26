@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Content + configuration for the PackDieline static site builder."""
+"""Content + configuration for the Foldary static site builder."""
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESETS = json.load(open(os.path.join(HERE, 'content', 'presets.json'), encoding='utf-8'))
 
-BRAND = 'PackDieline'
+BRAND = 'Foldary'
 TAGLINE = 'Free box dieline generator with a real 3D fold preview'
 
 # ---------------------------------------------------------------------------
@@ -15,7 +15,7 @@ STYLES = {
  'rte': dict(
     path='index.html', slug='rte-box', name='Reverse Tuck End (RTE)', short='RTE', icon='icon-rte.svg', color='#2f6bff',
     h1='Reverse Tuck End Box Dieline Generator',
-    title='Reverse Tuck End (RTE) Box Dieline Generator – Free SVG, PDF, DXF | PackDieline',
+    title='Reverse Tuck End (RTE) Box Dieline Generator – Free SVG, PDF, DXF | Foldary',
     desc='Free reverse tuck end box template generator. Enter L × W × H, watch it fold in 3D, then download a 1:1 SVG, PDF or DXF dieline. No signup, runs in your browser.',
     blurb='The classic retail carton: tuck flaps on opposite sides. Cosmetics, pharma, supplements.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap'),
@@ -33,7 +33,7 @@ STYLES = {
  'ste': dict(
     path='boxes/straight-tuck-end.html', slug='straight-tuck-end', name='Straight Tuck End (STE)', short='STE', icon='icon-ste.svg', color='#0e9f6e',
     h1='Straight Tuck End Box Dieline Generator',
-    title='Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | PackDieline',
+    title='Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | Foldary',
     desc='Free straight tuck end (STE) box template. Both tuck flaps open on the same side, so the carton opens like a book. 3D fold preview and SVG, PDF, DXF downloads.',
     blurb='Both tucks open on the same side. Quick to fill, popular for food and tea.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap'),
@@ -50,7 +50,7 @@ STYLES = {
  'mailer': dict(
     path='boxes/mailer-box.html', slug='mailer-box', name='Mailer Box', short='Mailer', icon='icon-mailer.svg', color='#d9822b',
     h1='Mailer Box Dieline Generator',
-    title='Mailer Box Template Generator – Free Dieline SVG, PDF, DXF | PackDieline',
+    title='Mailer Box Template Generator – Free Dieline SVG, PDF, DXF | Foldary',
     desc='Free mailer box dieline generator with a tuck-front lid, double-walled front and corner tabs. See it fold in 3D and download SVG, PDF or DXF in any size.',
     blurb='One-piece tuck-top mailer with a front lip. For e-commerce and subscription boxes.',
     labels=dict(L='Length (L)', W='Width (W)', H='Height (H)', glue='Corner tab', tuck='Lid tuck'),
@@ -67,7 +67,7 @@ STYLES = {
  'pillow': dict(
     path='boxes/pillow-box.html', slug='pillow-box', name='Pillow Box', short='Pillow', icon='icon-pillow.svg', color='#d6457f',
     h1='Pillow Box Template Generator',
-    title='Pillow Box Template Generator – Free SVG, PDF, DXF | PackDieline',
+    title='Pillow Box Template Generator – Free SVG, PDF, DXF | Foldary',
     desc='Free pillow box template maker for favors and small gifts. Set length, width and bulge, preview the curved fold in 3D, and download cut-ready SVG, PDF, DXF files.',
     blurb='Curved favor box rolled from a single sheet. Weddings, jewelry, small gifts.',
     labels=dict(L='Length (L)', W='Flat width (W)', H='Bulge / thickness (H)', glue='Glue flap', tuck='End curve depth'),
@@ -84,7 +84,7 @@ STYLES = {
  'alb': dict(
     path='boxes/auto-lock-bottom.html', slug='auto-lock-bottom', name='Auto-Lock Bottom (Snap-Lock)', short='Auto-Lock', icon='icon-alb.svg', color='#7c4dff',
     h1='Auto-Lock Bottom Box Dieline Generator',
-    title='Auto-Lock Bottom Box Dieline Generator – Free SVG, PDF, DXF | PackDieline',
+    title='Auto-Lock Bottom Box Dieline Generator – Free SVG, PDF, DXF | Foldary',
     desc='Free auto-lock (snap-lock) bottom box template with a tuck top. Tape-free locking bottom for bottles, jars and heavier products. 3D fold preview, SVG, PDF, DXF.',
     blurb='Tape-free locking bottom with a tuck top, for jars and heavier products.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap'),
@@ -101,7 +101,7 @@ STYLES = {
  'gable': dict(
     path='boxes/gable-box.html', slug='gable-box', name='Gable Box', short='Gable', icon='icon-gable.svg', color='#e0533d',
     h1='Gable Box Dieline Generator',
-    title='Gable Box Template Generator – Free Dieline SVG, PDF, DXF | PackDieline',
+    title='Gable Box Template Generator – Free Dieline SVG, PDF, DXF | Foldary',
     desc='Free gable box template with a carry handle and tape-free locking bottom. Set size and gable height, preview the roof folding in 3D, download SVG, PDF or DXF.',
     blurb='Carry-handle gable box for bakery, takeout and party favors.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Gable height'),
@@ -118,7 +118,7 @@ STYLES = {
  'sleeve': dict(
     path='boxes/sleeve-belly-band.html', slug='sleeve-belly-band', name='Sleeve / Belly Band', short='Sleeve', icon='icon-sleeve.svg', color='#0891b2',
     h1='Sleeve and Belly Band Dieline Generator',
-    title='Sleeve & Belly Band Template Generator – Free SVG, PDF, DXF | PackDieline',
+    title='Sleeve & Belly Band Template Generator – Free SVG, PDF, DXF | Foldary',
     desc='Free belly band and sleeve template generator. Wraps around soap, books, tea tins or cartons. Enter front width, band height and depth, then download SVG, PDF, DXF.',
     blurb='Open-ended wrap-around band. Soap, books, boxes and bundles.',
     labels=dict(L='Front width', W='Band height', H='Product depth', glue='Glue flap', tuck=''),
@@ -134,7 +134,7 @@ STYLES = {
  'hexagon': dict(
     path='boxes/hexagon-box.html', slug='hexagon-box', name='Hexagon Box', short='Hexagon', icon='icon-hexagon.svg', color='#9333ea',
     h1='Hexagon Box Dieline Generator',
-    title='Hexagon Box Template Generator – Free Dieline SVG, PDF, DXF | PackDieline',
+    title='Hexagon Box Template Generator – Free Dieline SVG, PDF, DXF | Foldary',
     desc='Free hexagonal box template with a hinged lid and glued base. Set side length and height, watch the six-sided fold in 3D, and download SVG, PDF or DXF.',
     blurb='Six-sided gift box with a hinged lid and tuck. Candles, truffles, gifts.',
     labels=dict(L='Side length', W='Base tab depth', H='Body height', glue='Glue flap', tuck='Lid tuck'),
@@ -148,6 +148,185 @@ STYLES = {
     related=['gable', 'pillow', 'rte']),
 }
 ORDER = ['rte', 'ste', 'alb', 'mailer', 'gable', 'pillow', 'sleeve', 'hexagon']
+
+# ---------------------------------------------------------------------------
+# v3 structures (trays, cards, folds, labels, cylinders, cones)
+# ---------------------------------------------------------------------------
+NEW_ORDER = ['tray', 'label', 'wrap', 'can', 'cup', 'cupsleeve', 'foldcard', 'tent', 'trifold', 'zfold', 'gatefold', 'card', 'hangtag', 'doorhanger', 'coaster']
+CATS = [('box', 'Boxes'), ('mail', 'Mailers'), ('label', 'Labels & wraps'), ('cup', 'Cups & sleeves'), ('print', 'Cards & print')]
+
+
+def _ns(key, name, short, color, cat, kw, blurb, labels, defaults, mins, hide, intro, uses, steps, faq, related, h1=None, free='dieline'):
+    lab = dict(L='Length (L)', W='Width (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap')
+    lab.update(labels)
+    d = dict(bleed=3, glue=8, tuck=15)
+    d.update(defaults)
+    h1 = h1 or (name + ' Template Generator')
+    return dict(path='structures/%s.html' % key, slug=key, name=name, short=short, icon='icon-%s.svg' % key, color=color, cat=cat, kw=kw,
+                h1=h1, title='%s – Free %s, 3D Preview, SVG, PDF, DXF | Foldary' % (h1, free.capitalize()),
+                desc='Free %s %s. Enter your size, preview it in 3D, add your own text and images, and download a 1:1 SVG, PDF or DXF. No signup.' % (name.lower(), free),
+                blurb=blurb, labels=lab, defaults=d, mins=mins, hide=hide, intro=intro, uses=uses, steps=steps, faq=faq, related=related)
+
+
+STYLES.update({
+ 'tray': _ns('tray', 'Open Tray', 'Tray', '#0ea5a4', 'box', 'tray food bakery cookie sushi gift open lid base',
+   'Floor, four walls and corner tabs. Bakery, food and gift trays.',
+   dict(L='Length (L)', W='Width (W)', H='Wall height (H)', glue='Corner tab'), dict(L=150, W=100, H=40, glue=25), dict(L=30, W=30, H=8), ['tuck'],
+   ['An open tray is a flat floor with four walls that fold up. Corner tabs on the long walls fold against the short walls and lock the shape. It is the base of every two-piece box and a classic for baked goods, sushi and gift hampers.',
+    'Make a lid by generating a second tray 2 to 3 mm bigger in length and width. Use food-safe board with a grease-proof lining for anything edible.'],
+   ['Cookies, brownies and pastries', 'Sushi, deli and takeaway food', 'Gift hampers and kits', 'Base for a lid-and-tray box'],
+   ['Measure the contents and add 3 mm of ease per side.', 'Set the wall height. Higher than 60 mm needs stiffer board.', 'Watch the walls rise in the 3D fold, then print the PDF on 300 gsm board.', 'Glue or tape the corner tabs to the inside of the short walls.'],
+   [('How do I make a lid for this tray?', 'Generate a second tray 2 to 3 mm longer and wider, and a lower wall height (15 to 25 mm). It drops over the base like a shoe box lid.'), ('Are the corner tabs needed?', 'Yes. They hold the walls square and carry the glue. Make them about the wall height wide for a firm fold.')],
+   ['mailer', 'ste', 'sleeve']),
+ 'label': _ns('label', 'Label & Sticker', 'Label', '#e11d48', 'label', 'label sticker bottle jar tag rectangle rounded stationery',
+   'Flat rectangular label with rounded corners and bleed.',
+   dict(L='Width (L)', W='Corner radius', H='Height (H)'), dict(L=100, W=4, H=60), dict(L=10, W=0, H=10), ['glue', 'tuck'],
+   ['A flat label template sized to your product. Set width, height and corner radius, add your text and logo in the design studio and export a print-ready PDF with bleed and a cut line.',
+    'Rounded corners (3 to 5 mm) peel better and look cleaner than sharp ones. Keep text 3 mm inside the cut line.'],
+   ['Product stickers and shipping labels', 'Candle, soap and cosmetic labels', 'Bottle and jar front labels', 'Gift tags and seals'],
+   ['Measure the flat area of the product where the label will sit.', 'Enter the width and height, then the corner radius.', 'Add your text and logo in the Design tab.', 'Download the print PDF and send the SVG to a cutter.'],
+   [('How much bleed should a label have?', '2 to 3 mm on every side. The generator adds it for you and keeps it outside the cut line.'), ('Can I use this for wrap-around labels?', 'For a label that goes right around a jar or bottle use the Jar and Bottle Label Wrap generator, which shows the overlap and the cylinder in 3D.')],
+   ['wrap', 'card', 'hangtag']),
+ 'wrap': _ns('wrap', 'Jar & Bottle Label Wrap', 'Wrap', '#7c3aed', 'label', 'jar bottle label wrap candle mason tin cylinder around circumference',
+   'Wrap-around label that shows on a 3D cylinder. Enter the diameter.',
+   dict(L='Diameter (L)', W='Product height (W)', H='Label height (H)', glue='Overlap'), dict(L=75, W=90, H=60, glue=8), dict(L=15, W=20, H=10), ['tuck'],
+   ['A wrap-around label is a rectangle as wide as the circumference of the product (pi × diameter) plus a small overlap. Enter the diameter and the label height and the generator calculates the width for you, then wraps the artwork around a 3D jar.',
+    'Keep the overlap between 3 and 10 mm and keep text away from the seam. Make the label 3 to 5 mm lower than the shoulder of the jar so it stays flat.'],
+   ['Candle and mason jars', 'Bottles and tins', 'Spice and cosmetic jars', 'Supplement tubs'],
+   ['Measure the outside diameter of the container where the label will sit.', 'Enter the diameter, product height and label height.', 'Place logos and text on the front third of the sheet. That is the part that faces the shopper.', 'Download the print PDF and cut along the red line.'],
+   [('How wide is the label?', 'Pi × diameter + overlap. For a 75 mm jar with an 8 mm overlap the label is 243.6 mm wide. The generator shows the exact width.'), ('Where do I put text?', 'Keep your main design in the middle third of the sheet, which faces forward. Put barcodes or legal text on the back third.')],
+   ['label', 'can', 'cup'], h1='Jar and Bottle Label Wrap Template Generator'),
+ 'can': _ns('can', 'Beverage Can Wrap', 'Can', '#0284c7', 'label', 'can beverage soda beer energy drink aluminium 330ml 500ml wrap shrink sleeve',
+   'Full-body can wrap with 3D can ends. 330 ml, 500 ml and slim sizes.',
+   dict(L='Can diameter (L)', H='Can height (H)', glue='Overlap'), dict(L=66, W=0, H=122, glue=8), dict(L=20, W=0, H=30), ['W', 'tuck'],
+   ['A beverage can wrap is a flat rectangle printed edge to edge. Enter the can diameter and height and the generator calculates the exact sheet width and shows the finished wrap on a 3D can with metal ends.',
+    'Standard 330 ml cans are 66 mm across and 115 mm tall. Slim 250 ml cans are about 58 mm across.'],
+   ['Energy drink and soda concept art', 'Craft beer label mock-ups', 'Shrink sleeve and wrap print files', 'Packaging pitches and presentations'],
+   ['Pick a can size preset or enter the diameter and height.', 'Design the artwork on the sheet. The middle third faces forward.', 'Rotate the 3D can to check the seam and the back.', 'Export the print PDF with bleed or a transparent PNG for pitches.'],
+   [('What size is a standard can?', 'A 330 ml can is about 66 mm in diameter and 115 mm tall; a 500 ml can is 66 mm by 168 mm. Always check against your supplier spec sheet.'), ('Can I show it on a transparent background?', 'Yes. Open the Scene tab, choose Transparent and download a PNG.')],
+   ['wrap', 'label', 'cup']),
+ 'cup': _ns('cup', 'Paper Cup Wrap', 'Cup', '#ea580c', 'cup', 'paper cup coffee tea cone fan sleeve wrap 8oz 12oz 16oz',
+   'Cone-shaped paper cup blank. Enter top and bottom diameters.',
+   dict(L='Top diameter (L)', W='Bottom diameter (W)', H='Height (H)', glue='Seam overlap'), dict(L=90, W=60, H=110, glue=8), dict(L=30, W=20, H=30), ['tuck'],
+   ['A paper cup is cut from a fan-shaped blank. The arc length at the top equals the top circumference and the arc at the bottom equals the base circumference, so the shape depends on all three sizes: top diameter, bottom diameter and height.',
+    'Enter the numbers and the generator calculates the fan angle and radii, bends the blank into a 3D cone and adds the bottom disc.'],
+   ['Coffee and tea cup artwork', 'Ice cream and snack cups', 'Party and event cups', 'Cup branding mock-ups'],
+   ['Enter the top diameter, bottom diameter and height of your cup.', 'Check the fan shape in the dieline view.', 'Add your artwork and watch it wrap in 3D.', 'Download the print PDF. Cups are usually printed and die-cut by a manufacturer.'],
+   [('Why is the blank curved?', 'Wrapping a cone from a flat sheet needs a fan shape. The wider the cup is at the top compared with the bottom, the larger the fan angle.'), ('Can I use it for a cup holder sleeve?', 'Yes, use the Coffee Cup Sleeve generator for an open ring without a bottom.')],
+   ['cupsleeve', 'wrap', 'can']),
+ 'cupsleeve': _ns('cupsleeve', 'Coffee Cup Sleeve', 'Cup sleeve', '#b45309', 'cup', 'coffee cup sleeve jacket holder cafe cone',
+   'Curved sleeve that slides over a hot cup. Enter cup size.',
+   dict(L='Top diameter (L)', W='Bottom diameter (W)', H='Sleeve height (H)', glue='Seam overlap'), dict(L=90, W=65, H=80, glue=8), dict(L=30, W=20, H=20), ['tuck'],
+   ['A coffee cup sleeve is a ring cut from a cone. Measure the cup at the top and at the bottom of where the sleeve will sit and enter the sleeve height. The generator draws the arc-shaped blank and a 3D cone preview.',
+    'Use 250 to 300 gsm board with a corrugated or kraft finish for insulation. Allow 3 mm of play so the sleeve slides over the cup.'],
+   ['Coffee shop branding', 'Event and festival cups', 'Take-away tea and chocolate', 'Cafe launch artwork'],
+   ['Measure the cup diameter at the top and bottom edge of the sleeve.', 'Enter the sleeve height. 80 mm is a common value.', 'Add your logo and text in the design studio.', 'Print, cut along the red line and glue the overlap.'],
+   [('What size is a standard coffee sleeve?', 'For an 8 to 12 oz cup, about 90 mm at the top, 65 mm at the bottom and 80 mm high. Measure your own cup first.'), ('Do I need an overlap?', 'Yes. The overlap is the glued seam, 6 to 10 mm.')],
+   ['cup', 'wrap', 'label']),
+ 'foldcard': _ns('foldcard', 'Folded Card & Invitation', 'Folded card', '#db2777', 'print', 'greeting card invitation folded a6 a5 wedding thank you book fold',
+   'Greeting card that folds in half. Front cover and back with a spine.',
+   dict(L='Width of one side (L)', H='Height (H)'), dict(L=105, W=0, H=148), dict(L=30, W=0, H=30), ['W', 'glue', 'tuck'],
+   ['A folded card is one sheet with a crease down the middle. Enter the finished width of one side and the height; the dieline is twice that width. The 3D view shows the card closing along the spine.',
+    'Common sizes are A6 (105 × 148 mm), A5 (148 × 210 mm) and 5 × 7 inches. Score before you fold, especially on heavy stock.'],
+   ['Wedding and party invitations', 'Greeting and thank-you cards', 'Gift enclosure cards', 'Menus and programs'],
+   ['Choose a card size or enter the width of one side and the height.', 'Add text and images on the front cover. Use the Inside tab for the inside spread.', 'Download the print PDF.', 'Score along the dashed line and fold.'],
+   [('How wide is the sheet?', 'Twice the finished width. An A6 card (105 × 148 mm) is cut from a 210 × 148 mm sheet.'), ('Which side is the front?', 'The right panel of the flat sheet is the front cover, the left is the back cover.')],
+   ['tent', 'card', 'trifold']),
+ 'tent': _ns('tent', 'Table Tent Card', 'Table tent', '#9333ea', 'print', 'table tent card menu place name number event restaurant a-frame',
+   'A-frame table card. Choose the opening angle.',
+   dict(L='Width (L)', W='Opening angle in degrees', H='Face height (H)'), dict(L=100, W=60, H=70), dict(L=30, W=20, H=20), ['glue', 'tuck'],
+   ['A table tent is one panel folded in half to stand up. Enter the width, the height of each face and the opening angle between them. 50 to 70 degrees is stable on a flat table.',
+    'The two faces have the same size so one side can be the menu and the other the promotion or table number.'],
+   ['Restaurant menus and specials', 'Table numbers at events', 'Reserved signs', 'Hotel and cafe promos'],
+   ['Enter the width and the face height.', 'Pick an opening angle that is stable. Wider means steadier.', 'Add text and images to the front.', 'Score the centre line and fold.'],
+   [('What opening angle should I use?', '60 degrees is a good default. Below 40 degrees it tips over easily.'), ('Can I print both sides?', 'Yes. The back face is the upper half of the flat sheet; print it upside down so it reads correctly.')],
+   ['foldcard', 'card', 'hangtag']),
+ 'trifold': _ns('trifold', 'Tri-fold Brochure', 'Tri-fold', '#16a34a', 'print', 'tri fold trifold brochure leaflet flyer letter fold a4',
+   'Three-panel letter fold leaflet with a shorter tuck-in flap.',
+   dict(L='Panel width (L)', W='Flap inset', H='Height (H)'), dict(L=99, W=4, H=210), dict(L=40, W=0, H=60), ['glue', 'tuck'],
+   ['A tri-fold has three panels: cover, back and an inside flap that is a few millimetres shorter so the fold closes cleanly. Enter the panel width and the height; the sheet is about three panel widths wide.',
+    'The standard A4 tri-fold has three panels of 99 mm, and a US letter tri-fold has panels of 3.67 inches.'],
+   ['Menus and price lists', 'Service brochures', 'Event programs', 'Real estate leaflets'],
+   ['Enter the panel width and the height.', 'Set the flap inset (2 to 5 mm).', 'Add text and images in the design studio.', 'Score both creases before folding.'],
+   [('Why is one panel shorter?', 'The inside flap is 2 to 4 mm narrower so it tucks in without bunching against the fold.'), ('What is a letter fold?', 'Another name for the tri-fold: the sheet folds in thirds like a letter.')],
+   ['zfold', 'gatefold', 'foldcard']),
+ 'zfold': _ns('zfold', 'Z-fold Brochure', 'Z-fold', '#0d9488', 'print', 'z fold zfold accordion brochure leaflet map menu',
+   'Three equal panels folding in a zigzag.',
+   dict(L='Panel width (L)', H='Height (H)'), dict(L=99, W=0, H=210), dict(L=40, W=0, H=60), ['W', 'glue', 'tuck'],
+   ['A Z-fold has three equal panels folded in opposite directions so the sheet opens like an accordion. It works well for maps, menus and step-by-step guides because every panel is visible when it is opened.',
+    'Score each fold before folding to avoid cracking on heavy stock.'],
+   ['Maps and city guides', 'Menus and itineraries', 'Instruction leaflets', 'Event timelines'],
+   ['Enter the panel width and the height.', 'Add content to each panel on the flat sheet.', 'Fold the left panel forward and the right panel back.', 'Print on 130 to 170 gsm paper for the best result.'],
+   [('How is it different from a tri-fold?', 'A tri-fold wraps panels inward. A Z-fold alternates so the sheet opens flat like an accordion.'), ('How wide is the sheet?', 'Three panel widths exactly.')],
+   ['trifold', 'gatefold', 'foldcard']),
+ 'gatefold': _ns('gatefold', 'Gate-fold Brochure', 'Gate-fold', '#4f46e5', 'print', 'gate fold gatefold brochure wedding invitation doors open',
+   'Two doors that open outward from a centre panel.',
+   dict(L='Centre panel width (L)', W='Gap between doors', H='Height (H)'), dict(L=100, W=4, H=150), dict(L=40, W=0, H=60), ['glue', 'tuck'],
+   ['A gate fold has a wide centre panel and two narrow doors that meet in the middle when closed. It looks premium for invitations, jewellery inserts and annual reports.',
+    'The two doors are slightly narrower than half the centre so they do not overlap. Leave a 2 to 4 mm gap.'],
+   ['Wedding invitations', 'Luxury brochures and menus', 'Product inserts', 'Annual report covers'],
+   ['Enter the centre width and the height.', 'Set the gap between the closed doors.', 'Design the outside on the doors and the inside on the centre.', 'Score both folds and fold the doors inward.'],
+   [('How wide is each door?', 'Half of the centre width minus half of the gap.'), ('Why does the 3D view show the back of the doors?', 'When closed, the outside of the doors faces you. Use the Inside design to print on the reverse.')],
+   ['trifold', 'zfold', 'foldcard']),
+ 'card': _ns('card', 'Business Card & Gift Card', 'Card', '#f59e0b', 'print', 'business card gift card postcard loyalty id name card flat',
+   'Flat card with rounded corners. Standard business and gift card sizes.',
+   dict(L='Width (L)', W='Corner radius', H='Height (H)'), dict(L=89, W=3, H=51), dict(L=20, W=0, H=20), ['glue', 'tuck'],
+   ['A flat card template with bleed and a cut line. The standard business card is 89 × 51 mm (3.5 × 2 inches) in the US and 85 × 55 mm in much of Europe. A credit-card size gift card is 85.6 × 54 mm.',
+    'Keep text and logos 3 mm inside the cut line and extend backgrounds into the bleed.'],
+   ['Business cards', 'Gift and loyalty cards', 'Postcards and thank-you cards', 'Name and ID cards'],
+   ['Choose a size or enter your own.', 'Set the corner radius (0 for square).', 'Add your logo and text in the design studio.', 'Download the print PDF with bleed.'],
+   [('What bleed do I need?', '3 mm on each side is the standard. The generator adds it automatically.'), ('How do I design the back?', 'Open the Design tab, choose Inside and add layers. It exports as a mirrored back page.')],
+   ['label', 'hangtag', 'foldcard']),
+ 'hangtag': _ns('hangtag', 'Hang Tag', 'Hang tag', '#ca8a04', 'print', 'hang tag price tag gift tag clothing swing label hole string',
+   'Tag with a hole for string and chamfered top corners.',
+   dict(L='Width (L)', W='Hole diameter', H='Height (H)', glue='Corner chamfer'), dict(L=50, W=6, H=90, glue=8), dict(L=20, W=2, H=30), ['tuck'],
+   ['A hang tag is a small flat card with a punched hole for string. Enter the width and height, the hole diameter and how much the top corners are chamfered.',
+    'A 4 to 6 mm hole is typical. Keep 5 mm of board between the hole and the edge so the tag does not tear.'],
+   ['Clothing and candle tags', 'Gift tags', 'Price and product info tags', 'Wedding favour tags'],
+   ['Enter the size, hole diameter and chamfer.', 'Add your text and logo.', 'Cut the hole as part of the cut line.', 'Thread with cord or ribbon.'],
+   [('What size is a typical hang tag?', '50 × 90 mm for clothing and 30 × 60 mm for price tags.'), ('How big should the hole be?', '4 to 6 mm for string, 8 mm for ribbon.')],
+   ['card', 'label', 'doorhanger']),
+ 'doorhanger': _ns('doorhanger', 'Door Hanger', 'Door hanger', '#dc2626', 'print', 'door hanger knob hotel do not disturb marketing flyer',
+   'Door knob hanger with a round hole and a slit.',
+   dict(L='Width (L)', W='Hole diameter', H='Height (H)'), dict(L=90, W=35, H=230), dict(L=40, W=20, H=100), ['glue', 'tuck'],
+   ['A door hanger is a tall rectangle with a large round hole that fits over a door knob and a slit that lets it slip on. The default 90 × 230 mm with a 35 mm hole fits most knobs.',
+    'Use 300 to 350 gsm board so it holds its shape and does not tear at the slit.'],
+   ['Hotel do-not-disturb signs', 'Local marketing and menus', 'Real estate flyers', 'Airbnb guest notices'],
+   ['Enter the width, height and hole diameter.', 'Add artwork to both sides if you need.', 'Cut the round hole and the slit as one path.', 'Check that the slit is wider than the door knob neck.'],
+   [('How big is the hole?', '32 to 38 mm fits most door knobs.'), ('Does it need a slit?', 'Yes, otherwise it cannot be slipped over the knob.')],
+   ['hangtag', 'card', 'tent']),
+ 'coaster': _ns('coaster', 'Round Coaster', 'Coaster', '#475569', 'print', 'coaster round circle drink beer mat cup',
+   'Round coaster with bleed and a cut circle.',
+   dict(L='Diameter (L)'), dict(L=95, W=0, H=95), dict(L=30, W=0, H=30), ['W', 'H', 'glue', 'tuck'],
+   ['A round coaster is a circle of thick board. The usual size is 90 to 100 mm across. Add 3 mm of bleed so the print runs to the edge after die cutting.',
+    'Use 1.5 to 2 mm coaster board for absorbency.'],
+   ['Bar and cafe coasters', 'Wedding and event favours', 'Brand giveaways', 'Beer mats'],
+   ['Enter the diameter.', 'Add your design.', 'Print and die cut with the circle.', 'Round the edges with a light sanding for a neat finish.'],
+   [('What size is a coaster?', '90 to 100 mm is standard.'), ('What board should I use?', 'Absorbent coaster board of 1.5 to 2 mm.')],
+   ['card', 'label', 'hangtag']),
+})
+ORDER_ALL = ORDER + NEW_ORDER
+for _k in ORDER:
+    STYLES[_k].setdefault('cat', 'mail' if _k == 'mailer' else 'box')
+    STYLES[_k].setdefault('kw', '')
+
+PRESETS.update({
+ 'tray': [dict(name='Cookie Tray', unit='mm', l='150', w='100', h='35', label='Cookie tray'), dict(name='Gift Tray', unit='mm', l='220', w='160', h='45', label='Gift tray'), dict(name='Sushi Tray', unit='mm', l='200', w='120', h='30', label='Sushi tray')],
+ 'label': [dict(name='Soap Label', unit='mm', l='80', w='3', h='40', label='Soap 80×40'), dict(name='Bottle Label', unit='mm', l='100', w='4', h='60', label='Bottle'), dict(name='Shipping Label', unit='mm', l='150', w='0', h='100', label='Shipping 4×6')],
+ 'wrap': [dict(name='Candle Jar 8oz', unit='mm', l='75', w='90', h='60', label='Candle 8 oz'), dict(name='Mason Jar', unit='mm', l='70', w='95', h='55', label='Mason jar'), dict(name='Bottle 500ml', unit='mm', l='65', w='200', h='100', label='Bottle 500 ml')],
+ 'can': [dict(name='330ml Can', unit='mm', l='66', w='0', h='122', label='330 ml'), dict(name='Slim Can 250ml', unit='mm', l='58', w='0', h='135', label='Slim 250 ml'), dict(name='500ml Can', unit='mm', l='66', w='0', h='168', label='500 ml')],
+ 'cup': [dict(name='8oz Cup', unit='mm', l='80', w='56', h='92', label='8 oz'), dict(name='12oz Cup', unit='mm', l='90', w='60', h='110', label='12 oz'), dict(name='16oz Cup', unit='mm', l='90', w='60', h='136', label='16 oz')],
+ 'cupsleeve': [dict(name='Standard Sleeve', unit='mm', l='90', w='65', h='80', label='Standard'), dict(name='Tall Sleeve', unit='mm', l='92', w='66', h='95', label='Tall')],
+ 'foldcard': [dict(name='A6 Card', unit='mm', l='105', w='0', h='148', label='A6'), dict(name='A5 Card', unit='mm', l='148', w='0', h='210', label='A5'), dict(name='5x7 Card', unit='in', l='5', w='0', h='7', label='5×7 in')],
+ 'tent': [dict(name='Table Number', unit='mm', l='100', w='60', h='70', label='Table number'), dict(name='Menu Tent', unit='mm', l='100', w='60', h='150', label='Menu tent')],
+ 'trifold': [dict(name='A4 Tri-fold', unit='mm', l='99', w='4', h='210', label='A4'), dict(name='Letter Tri-fold', unit='in', l='3.67', w='0.15', h='8.5', label='US letter')],
+ 'zfold': [dict(name='A4 Z-fold', unit='mm', l='99', w='0', h='210', label='A4'), dict(name='Letter Z-fold', unit='in', l='3.67', w='0', h='8.5', label='US letter')],
+ 'gatefold': [dict(name='Invitation Gatefold', unit='mm', l='100', w='4', h='150', label='Invitation'), dict(name='Brochure Gatefold', unit='mm', l='148', w='4', h='210', label='Brochure')],
+ 'card': [dict(name='Business Card', unit='mm', l='89', w='3', h='51', label='Business 3.5×2 in'), dict(name='Gift Card', unit='mm', l='85.6', w='3.5', h='54', label='Gift card'), dict(name='A6 Postcard', unit='mm', l='148', w='3', h='105', label='A6 postcard')],
+ 'hangtag': [dict(name='Gift Tag', unit='mm', l='50', w='6', h='90', label='Gift tag'), dict(name='Price Tag', unit='mm', l='30', w='4', h='60', label='Price tag'), dict(name='Large Tag', unit='mm', l='60', w='6', h='110', label='Large')],
+ 'doorhanger': [dict(name='Standard Door Hanger', unit='mm', l='90', w='35', h='230', label='3.5×9 in'), dict(name='Large Door Hanger', unit='mm', l='105', w='38', h='260', label='Large')],
+ 'coaster': [dict(name='Round Coaster', unit='mm', l='95', w='0', h='95', label='95 mm'), dict(name='Large Coaster', unit='mm', l='105', w='0', h='105', label='105 mm')],
+})
 
 # ---------------------------------------------------------------------------
 # Ready-made templates (one page each, slug kept from the original site)
@@ -188,7 +367,7 @@ GUIDES = [
  dict(slug='bleed-safety-trap-packaging', title='Bleed, Safety Margin and Trap on Packaging Artwork', desc='How much bleed to add, where to keep text, and what trapping means. A plain-English guide for first-time box designers.', body="""
 <p>Three margins decide whether printed packaging looks sharp or sloppy: bleed, safety and trap. They solve one problem: cutting and folding are never perfect.</p>
 <h2>Bleed: extend past the cut</h2>
-<p>Bleed is artwork that runs beyond the cut line. A die can shift by a millimetre or two, so without bleed a hairline of unprinted white can show on the edge. Use <strong>3 mm (0.125 in)</strong> unless your printer asks for something else. PackDieline draws it as the green rectangle and you can switch it on or off.</p>
+<p>Bleed is artwork that runs beyond the cut line. A die can shift by a millimetre or two, so without bleed a hairline of unprinted white can show on the edge. Use <strong>3 mm (0.125 in)</strong> unless your printer asks for something else. Foldary draws it as the green rectangle and you can switch it on or off.</p>
 <h2>Safety margin: keep text inside</h2>
 <p>Keep logos, barcodes and text at least <strong>3–5 mm inside</strong> every cut and crease line. Folds are the biggest risk. Board moves when it is scored and folded, so type that touches a crease looks crooked even when everything is cut correctly.</p>
 <div class="callout"><p><strong>Rule of thumb:</strong> background to the bleed line, important content 3–5 mm inside the cut, nothing important across a fold.</p></div>
@@ -235,7 +414,7 @@ GUIDES = [
 <p>The code only names a family. Dimensions, flute, glue flap position and locks still come from the converter.</p>
 <h2>ECMA: folding cartons</h2>
 <p>Lighter paperboard cartons such as tuck-end boxes follow ECMA codes, which are a separate catalogue maintained by the European Carton Makers Association. Tuck-end, lock-bottom and sleeve styles each have a code. Because not every printer uses the same catalogue, ask which numbering they work to.</p>
-<h2>How PackDieline maps</h2>
+<h2>How Foldary maps</h2>
 <div class="table-scroll"><table class="spec-table"><thead><tr><th>Generator</th><th>Family</th></tr></thead><tbody>
 <tr><td>RTE / STE</td><td>Tuck-end folding cartons</td></tr>
 <tr><td>Auto-lock bottom</td><td>Lock-bottom folding cartons (snap-lock variant)</td></tr>
@@ -290,7 +469,7 @@ GUIDES = [
 <tr><td><strong>Auto-lock</strong></td><td>Usually tuck</td><td>Locking flaps, no tape</td><td>Jars, bottles, heavier fills</td></tr></tbody></table></div>
 <h2>When to choose each</h2>
 <ul><li><strong>RTE</strong> when you want the opening hidden and a tidy front and back.</li><li><strong>STE</strong> when the box is filled from one side and the back is a single clean panel.</li><li><strong>Auto-lock</strong> when the product is heavy or the box must stand without taping the bottom.</li></ul>
-<div class="callout"><p><strong>Snap-lock vs crash-lock.</strong> The auto-lock generator on PackDieline builds a hand-closed snap-lock bottom. The pre-glued, pop-open crash-lock used on automatic lines is a separate structure, so if you run an automated line, ask your converter for their own dieline.</p></div>
+<div class="callout"><p><strong>Snap-lock vs crash-lock.</strong> The auto-lock generator on Foldary builds a hand-closed snap-lock bottom. The pre-glued, pop-open crash-lock used on automatic lines is a separate structure, so if you run an automated line, ask your converter for their own dieline.</p></div>
 <p>Open the generators: <a href="../index.html">RTE</a>, <a href="../boxes/straight-tuck-end.html">STE</a>, <a href="../boxes/auto-lock-bottom.html">Auto-lock</a>. The 3D fold shows how each closes.</p>"""),
  dict(slug='measure-your-product-for-a-box', title='How to Measure Your Product for a Custom Box', desc='A step-by-step method for taking product dimensions, adding clearance and choosing L × W × H for a folding carton.', body="""
 <p>Wrong sizes cause most failed prototypes. Measure like this and you will rarely have to redo a sample.</p>
@@ -314,8 +493,8 @@ GUIDES = [
 <p>Use the 3D fold slider on the generator page. It shows the real order of folding for that style.</p>
 <h2>Fixing common problems</h2>
 <ul><li><strong>Cracked folds:</strong> score deeper, or switch to lighter board.</li><li><strong>Tuck pops open:</strong> lengthen it by 2 mm or reduce board thickness.</li><li><strong>Box twisted:</strong> check that the glue flap is straight and clamped flat while drying.</li></ul>"""),
- dict(slug='3d-mockup-from-dieline', title='3D Mockup From a Dieline: How the Fold Preview Works', desc='How the PackDieline 3D preview folds the dieline, how to put artwork on it, and what the preview can and cannot show.', body="""
-<p>Most dieline generators show a flat drawing or a pre-made box picture. PackDieline folds the actual dieline you are about to download.</p>
+ dict(slug='3d-mockup-from-dieline', title='3D Mockup From a Dieline: How the Fold Preview Works', desc='How the Foldary 3D preview folds the dieline, how to put artwork on it, and what the preview can and cannot show.', body="""
+<p>Most dieline generators show a flat drawing or a pre-made box picture. Foldary folds the actual dieline you are about to download.</p>
 <h2>How it works</h2>
 <p>Every style is described as flat panels joined by creases. The 2D drawing is the outline of those panels; the 3D view rotates each panel around its crease by 90° (60° on a hexagon). Because both views come from one model, a flap that clashes in 3D is a flap that will clash on paper.</p>
 <h2>Using it</h2>
@@ -329,7 +508,7 @@ BLOG = [
  dict(slug='cricut-packaging-prototypes', title='Prototyping Packaging on a Cricut Before You Pay for a Steel Die', desc='Use SVG or DXF exports to cut cardstock samples at home, then lock dimensions before ordering a commercial die.', body="""
 <p>A steel-rule die and a first print run cost real money. A Cricut or Silhouette costs less than one failed run, and it lets you test fit in an afternoon.</p>
 <h2>The workflow</h2>
-<ol><li>Generate the dieline in <a href="../index.html">PackDieline</a>.</li><li>Download SVG for Cricut, or DXF with the <em>Cricut / Maker</em> preset.</li><li>Import it, assign the red outline to Cut and the blue dashed lines to Score.</li><li>Cut 250–300 gsm cardstock, fold and glue.</li><li>Put the real product in. Adjust by 1 mm and cut again.</li></ol>
+<ol><li>Generate the dieline in <a href="../index.html">Foldary</a>.</li><li>Download SVG for Cricut, or DXF with the <em>Cricut / Maker</em> preset.</li><li>Import it, assign the red outline to Cut and the blue dashed lines to Score.</li><li>Cut 250–300 gsm cardstock, fold and glue.</li><li>Put the real product in. Adjust by 1 mm and cut again.</li></ol>
 <h2>What to check on a sample</h2>
 <ul><li>Does the product slide in without force?</li><li>Does the tuck stay shut?</li><li>Do the dust flaps clear each other?</li><li>Is the glue flap large enough to hold?</li></ul>
 <p>When it fits, send the same geometry to the die-maker. Do not redraw from memory. Read <a href="../guides/dxf-for-cricut-vs-commercial-die.html">DXF for Cricut vs commercial dies</a> next.</p>"""),
@@ -342,7 +521,7 @@ BLOG = [
 <h2>What a good generator gives you</h2>
 <ul><li>Exact geometry for your size, not a nearby template.</li><li>Vector files you can open in Illustrator, Cricut or a die-maker's CAD.</li><li>A way to check the fold before paying for a sample.</li></ul>
 <h2>Why it runs in your browser</h2>
-<p>PackDieline computes everything on your device. Your dimensions and artwork never leave the page, there is no signup and the files are yours. You still need a good printer and a sample, but you own the starting geometry.</p>
+<p>Foldary computes everything on your device. Your dimensions and artwork never leave the page, there is no signup and the files are yours. You still need a good printer and a sample, but you own the starting geometry.</p>
 <p>Try the <a href="../index.html">RTE generator</a> or browse the <a href="../templates/index.html">product templates</a>.</p>"""),
  dict(slug='dielines-for-etsy-sellers', title='Dielines for Etsy and Handmade Sellers: A Starter Guide', desc='Which box styles suit handmade products, how to size them, and how to get from a free dieline to a branded box.', body="""
 <p>Handmade sellers usually sell soaps, candles, jewelry, tea or baked goods. Each has a box style that fits well.</p>

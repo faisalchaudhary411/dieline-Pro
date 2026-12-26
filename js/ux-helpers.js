@@ -4,7 +4,7 @@
 window.PackDielineUX = (function () {
   'use strict';
 
-  const RECENT_KEY = 'packdieline_recent_presets';
+  const RECENT_KEY = 'foldary_recent_presets';
   const MAX_RECENT = 5;
 
   function getRecent() {

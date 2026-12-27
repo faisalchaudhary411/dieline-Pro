@@ -167,7 +167,7 @@
 <div class="exp"><h3>3D video</h3><div class="ds-grid"><div><label class="group-label" for="videoMode">Animation</label><select id="videoMode"><option value="spin">360° turntable</option><option value="fold">Fold up, then turn</option></select></div></div>
 <button class="btn btn-primary btn-sm" type="button" id="btnVideo">● Record 6 s video</button><p class="hint" id="videoNote">MP4 where your browser supports it, otherwise WebM.</p></div>
 <div class="exp"><h3>Dieline files</h3><div class="inline-btns"><button class="btn btn-primary btn-sm" type="button" id="downloadSvg">⬇ SVG</button><button class="btn btn-secondary btn-sm" type="button" id="downloadPdf">⬇ PDF</button><button class="btn btn-secondary btn-sm" type="button" id="downloadDxf">⬇ DXF</button><button class="btn btn-secondary btn-sm" type="button" id="downloadPng">⬇ PNG</button></div><p class="hint">1:1 scale. Press <b>S</b> to save the SVG.</p></div>
-<div class="exp"><h3>Print-ready artwork</h3><div class="inline-btns"><button class="btn btn-primary btn-sm" type="button" id="dlArtPng">⬇ Artwork PNG (300 dpi)</button><button class="btn btn-primary btn-sm" type="button" id="dlArtPdf">⬇ Print PDF</button><button class="btn btn-secondary btn-sm" type="button" id="dlArtSvg">⬇ SVG with artwork</button></div>
+<div class="exp"><h3>Print-ready artwork</h3><div class="inline-btns"><button class="btn btn-primary btn-sm" type="button" id="dlArtPng">⬇ Artwork PNG (300 dpi)</button><button class="btn btn-primary btn-sm" type="button" id="dlArtPdf">⬇ Print PDF (RGB)</button><button class="btn btn-primary btn-sm" type="button" id="dlArtCmyk">⬇ Print PDF (CMYK)</button><button class="btn btn-secondary btn-sm" type="button" id="dlArtSvg">⬇ SVG with artwork</button></div><p class="hint">CMYK PDF: artwork is converted to CMYK ink values and cut/crease lines are named spot colours (CutContour, Crease) with trim and bleed boxes. It is a plain conversion without a colour profile, so bright screen colours print duller; ask your printer for a proof.</p>
 <p class="hint">The PDF has artwork only, a proof with cut and crease lines, the dieline only, and the mirrored inside print when you use inside layers. Check colours with your printer: screens use RGB, printers use CMYK.</p></div>
 <div class="exp"><h3>Share</h3><button class="btn btn-secondary btn-sm" type="button" id="copyLink2">Copy share link</button><p class="hint">The link keeps your size and text design. Images are not included.</p></div>
 </div>
@@ -213,5 +213,6 @@ var t=d.querySelector('[data-theme-toggle]');if(t)t.addEventListener('click',fun
 <script defer src="js/ux-helpers.js"></script>
 <script defer src="js/box-design.js"></script>
 <script defer src="js/preview-3d.js"></script>
+<script defer src="js/cmyk-pdf.js"></script>
 <script defer src="js/app.js"></script>
 </body></html>

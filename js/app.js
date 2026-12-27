@@ -327,6 +327,19 @@
     s = i > -1 ? s.slice(0, i) + layer + s.slice(i) : s.replace('</svg>', layer + '</svg>');
     save(new Blob([s], { type: 'image/svg+xml;charset=utf-8' }), plain() + '-artwork-dieline.svg'); remember();
   }
+
+  function downloadArtCmyk() {
+    if (!window.PackDielineCMYK) { alert('CMYK module is still loading. Try again in a moment.'); return; }
+    var btn = $('dlArtCmyk'); if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'Building…'; }
+    setTimeout(function () {
+      var p = getParams(), m = Math.max(10, p.bleed + 6);
+      var art = artCanvas(3600, 300), ins = P3().hasInside() ? artCanvas(3600, 300, true) : null;
+      window.PackDielineCMYK.makePdf({ net: net, margin: m, bleed: art.margin, art: art, inside: ins, title: plain() + ' CMYK' })
+        .then(function (blob) { save(blob, plain() + '-print-cmyk.pdf'); remember(); })
+        .catch(function (e) { alert('CMYK export failed: ' + e.message); })
+        .then(function () { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t || 'Print PDF (CMYK)'; } });
+    }, 40);
+  }
   function downloadArtPdf() {
     if (!window.jspdf || !window.jspdf.jsPDF) { alert('PDF library is still loading. Try again in a moment.'); return; }
     var btn = $('dlArtPdf'); if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'Building…'; }
@@ -406,6 +419,7 @@
   }
   on('downloadSvg', downloadSvg); on('downloadPdf', downloadPdf); on('downloadDxf', downloadDxf); on('downloadPng', downloadPng);
   on('dlArtPng', downloadArtPng); on('dlArtSvg', downloadArtSvg); on('dlArtPdf', downloadArtPdf);
+  on('dlArtCmyk', downloadArtCmyk);
   on('dl3d', download3dImage); on('btnVideo', recordVideo);
   ['copyLink', 'copyLink2'].forEach(function (id) {
     on(id, function () {

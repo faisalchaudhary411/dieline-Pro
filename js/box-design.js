@@ -1,5 +1,5 @@
 /*
- * Foldary box design studio: paints colour, gradients, patterns, frames, badges, logo and
+ * Foldmock box design studio: paints colour, gradients, patterns, frames, badges, logo and
  * multi-line typography onto the flat sheet texture used by the 3D preview. Pure canvas, no deps.
  */
 (function (root) {
@@ -16,7 +16,7 @@
   var WEIGHT = { sans: 800, serif: 700, display: 400, script: 400, mono: 700, rounded: 800 };
 
   var DEFAULTS = {
-    color: '#3b82f6', color2: '', gradDir: 'v',
+    color: '#c9a27a', color2: '', gradDir: 'v',
     pattern: 'none', patColor: '', patAlpha: 0.14, patScale: 1,
     headline: '', tagline: '', details: '', backText: '',
     font: 'sans', textColor: '', size: 100, caps: false, spacing: 0, effect: 'plain', rotate: false,

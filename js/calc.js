@@ -1,4 +1,4 @@
-/* Foldary calculators: box size, dimensional weight, barcode, QR code. Everything runs in the browser. */
+/* Foldmock calculators: box size, dimensional weight, barcode, QR code. Everything runs in the browser. */
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }

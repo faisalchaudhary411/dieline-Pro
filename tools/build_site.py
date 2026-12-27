@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Foldary static site builder.
+Foldmock static site builder.
 
     python3 tools/build_site.py https://yourdomain.com
 
@@ -59,7 +59,7 @@ def og_image(key, depth):
 # ---------------------------------------------------------------------------
 # Layout pieces
 # ---------------------------------------------------------------------------
-THEME_INIT = "<script>try{var t=localStorage.getItem('pd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
+THEME_INIT = "<script>try{var t=localStorage.getItem('pd-theme')||'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
 
 
 def head(title, desc, path, depth, og_key='default', jsonld=None, extra=''):
@@ -77,7 +77,7 @@ def head(title, desc, path, depth, og_key='default', jsonld=None, extra=''):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(url)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#0d0c1d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{E(title)}">
@@ -144,7 +144,7 @@ var d=document;
 d.querySelectorAll('[data-nav-drop]').forEach(function(x){{var b=x.querySelector('button');b.addEventListener('click',function(e){{e.stopPropagation();var o=x.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}});
 d.addEventListener('click',function(){{d.querySelectorAll('[data-nav-drop]').forEach(function(x){{x.classList.remove('open')}})}});
 var m=d.querySelector('[data-menu]');if(m)m.addEventListener('click',function(){{var n=d.querySelector('.nav');var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)}});
-var t=d.querySelector('[data-theme-toggle]');if(t)t.addEventListener('click',function(){{var h=d.documentElement,cur=h.getAttribute('data-theme');if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var nx=cur==='dark'?'light':'dark';h.setAttribute('data-theme',nx);try{{localStorage.setItem('pd-theme',nx)}}catch(e){{}}}});
+var t=d.querySelector('[data-theme-toggle]');if(t)t.addEventListener('click',function(){{var h=d.documentElement,cur=h.getAttribute('data-theme');if(!cur)cur='dark';var nx=cur==='dark'?'light':'dark';h.setAttribute('data-theme',nx);try{{localStorage.setItem('pd-theme',nx)}}catch(e){{}}}});
 }})();
 </script>
 </body></html>
@@ -238,7 +238,7 @@ def generator_page(key):
     d = s['defaults']
     lab = s['labels']
     home = key == 'rte'
-    title = 'Free Box Dieline Generator – 3D Fold Preview, SVG, PDF & DXF | Foldary' if home else s['title']
+    title = 'Free Box Dieline Generator – 3D Fold Preview, SVG, PDF & DXF | Foldmock' if home else s['title']
     desc = ('Free dieline generator for %d structures: boxes, mailers, trays, labels, cups and cards. Enter a size, watch it fold in 3D, add text and images, and download 1:1 SVG, PDF or DXF. No signup.' % len(ORDER_ALL) if home else s['desc'])
     cat = s.get('cat', 'box')
     meta = dict(name=s['name'], slug=s['slug'], h1=s['h1'], title=title, defaults=d, mins=s['mins'], hide=s['hide'],
@@ -267,7 +267,7 @@ def generator_page(key):
     dxf_opts = ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in
                        [('standard', 'Standard (CUT / CREASE / BLEED)'), ('illustrator', 'Illustrator-style (Thru-cut / Fold)'), ('cricut', 'Cricut / Maker (Cut / Score)')])
     swatches = ''.join(f'<button class="swatch" type="button" data-swatch="{c}" style="background:{c}" aria-label="Colour {c}"></button>' for c in
-                       ['#3b82f6', '#16a34a', '#f59e0b', '#ef4444', '#a855f7', '#111827', '#f8f5ee', '#c9a27a'])
+                       ['#c9a27a', '#f8f5ee', '#3b82f6', '#16a34a', '#f59e0b', '#ef4444', '#a855f7', '#111827'])
     bgs = ''.join(f'<button type="button" data-bg="{c}" class="bgsw{" on" if c == "transparent" else ""}" style="{"" if c == "transparent" else "background:" + c}" aria-label="Background {n}" title="{n}"></button>' for c, n in
                   [('transparent', 'Transparent'), ('#ffffff', 'White'), ('#eef2f7', 'Mist'), ('#f3e9d9', 'Sand'), ('#d9f2f0', 'Aqua'), ('#0f1b33', 'Navy'), ('#0b0b0f', 'Black')])
     preset_chips = ''.join(f'<button class="preset-chip" type="button" data-dpreset="{k2}">{n2}</button>' for k2, n2 in [('minimal', 'Minimal'), ('kraft', 'Kraft eco'), ('luxury', 'Luxury gold'), ('playful', 'Playful'), ('spa', 'Spa green'), ('midnight', 'Midnight tech'), ('bold', 'Bold yellow')])
@@ -308,7 +308,7 @@ def generator_page(key):
 <button class="btn btn-secondary btn-sm" type="button" id="copyLink">Share link</button>
 </div>
 <div class="sa-stage" id="stage" data-view="3d" data-bg="none">
-<div class="pane pane-3d" id="preview3dWrap"><div id="preview3d"><p class="no3d">Loading 3D preview…</p></div><div class="sa-badge" id="saBadge"><img src="{r}assets/logo-mark.svg" alt="" width="22" height="22"><b>Foldary</b><button type="button" id="badgeOff" title="Remove Foldary branding from the box, the preview and exports">Remove branding</button></div><div class="sa-hint" id="dragHint">Drag a layer to move it · drag the background to rotate · scroll to zoom</div></div>
+<div class="pane pane-3d" id="preview3dWrap"><div id="preview3d"><p class="no3d">Loading 3D preview…</p></div><div class="sa-badge" id="saBadge"><img src="{r}assets/logo-mark.svg" alt="" width="22" height="22"><b>Foldmock</b><button type="button" id="badgeOff" title="Remove Foldmock branding from the box, the preview and exports">Remove branding</button></div><div class="sa-hint" id="dragHint">Drag a layer to move it · drag the background to rotate · scroll to zoom</div></div>
 <div class="pane pane-2d"><div class="svg-wrap" id="svgWrap"><svg id="previewSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"></svg></div></div>
 </div>
 <div class="sa-foldbar" id="foldBar"><button class="btn btn-primary btn-sm" type="button" id="btnPlay" aria-label="Fold or unfold">↺</button><span class="fl">Flat</span><input type="range" id="foldRange" min="0" max="100" value="100" aria-label="Fold progress"><span class="fl">Closed</span><span class="fold-label" id="foldLabel">Closed</span></div>
@@ -394,7 +394,7 @@ def generator_page(key):
 <div><span class="group-label">Background</span><div class="bgsw-row" id="bgSwatches">{bgs}<input type="color" id="bgCustom" value="#e2e8f0" aria-label="Custom background"></div></div>
 <div><span class="group-label">Lighting</span><div class="presets"><button class="preset-chip on" type="button" data-light="studio">Studio</button><button class="preset-chip" type="button" data-light="soft">Soft</button><button class="preset-chip" type="button" data-light="dramatic">Dramatic</button></div></div>
 <div><span class="group-label">Camera</span><div class="presets"><button class="preset-chip" type="button" data-cam="iso">3/4</button><button class="preset-chip" type="button" data-cam="front">Front</button><button class="preset-chip" type="button" data-cam="back">Back</button><button class="preset-chip" type="button" data-cam="side">Side</button><button class="preset-chip" type="button" data-cam="top">Top</button><button class="preset-chip" type="button" data-cam="low">Low</button><button class="preset-chip" type="button" id="camOpen">Half open</button></div></div>
-<label class="check"><input type="checkbox" id="toggleBadge" checked> Foldary branding on the box, preview, PNG and video</label>
+<label class="check"><input type="checkbox" id="toggleBadge" checked> Foldmock branding on the box, preview, PNG and video</label>
 <label class="check"><input type="checkbox" id="toggleShadow" checked> Floor shadow</label>
 <label class="check"><input type="checkbox" id="toggleSpin"> Auto-rotate</label>
 <label class="check"><input type="checkbox" id="toggleLabels"> Panel labels on the model</label>
@@ -460,7 +460,7 @@ def style_cards(r):
     return out
 
 
-content_page('boxes/index.html', 'All Structures – Free Dieline and Template Generators | Foldary',
+content_page('boxes/index.html', 'All Structures – Free Dieline and Template Generators | Foldmock',
              '%d free template generators: boxes, mailers, trays, labels, jar wraps, cans, cups, cards, brochures and hang tags. Each has a 3D preview and SVG, PDF, DXF export.' % len(ORDER_ALL),
              'All structures', '%d generators on one engine: exact geometry, a real 3D fold, your own artwork and 1:1 downloads.' % len(ORDER_ALL),
              style_cards('../') +
@@ -487,7 +487,7 @@ def calc_faq(items):
     return '<h2>Frequently asked questions</h2><div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items) + '</div>'
 
 
-content_page('calculators/box-size-calculator.html', 'Box Size Calculator – Inside, Outside and Flat Dieline Size | Foldary',
+content_page('calculators/box-size-calculator.html', 'Box Size Calculator – Inside, Outside and Flat Dieline Size | Foldmock',
     'Free box size calculator. Enter your product size and get the inside size, outside size, flat dieline size and the press sheet it fits on. Open it in the 3D generator.',
     'Box size calculator', 'From product size to inside size, outside size and flat sheet size in one step.',
     f"""<div class="calc card-pad"><div class="fields">
@@ -505,7 +505,7 @@ content_page('calculators/box-size-calculator.html', 'Box Size Calculator – In
     + calc_faq([('How much clearance should I leave?', '1 to 2 mm per side for tight cartons, 3 to 5 mm for easy loading. Thick board and wide boxes need a little more.'), ('What is the difference between inside and outside size?', 'Inside size is the space for your product. Outside size is what the finished box measures, which is larger by two board thicknesses.'), ('Which sheet size will it fit?', 'The calculator checks common press sheets from A4 up to B2 and includes 3 mm bleed on each side.')]) + CALC_SCRIPTS,
     [('Home', 'index.html'), ('Calculators', 'calculators/index.html'), ('Box size', None)], 'calc', 1, priority='0.8', wide=True)
 
-content_page('calculators/dimensional-weight-calculator.html', 'Dimensional Weight Calculator – Volumetric Weight for Parcels | Foldary',
+content_page('calculators/dimensional-weight-calculator.html', 'Dimensional Weight Calculator – Volumetric Weight for Parcels | Foldmock',
     'Free dimensional (volumetric) weight calculator for DHL, FedEx, UPS and USPS. Enter box size and weight to see the billable weight and learn how a smaller box saves money.',
     'Dimensional weight calculator', 'Find the billable weight of a parcel and see when a smaller box saves money.',
     f"""<div class="calc card-pad"><div class="fields">
@@ -524,7 +524,7 @@ content_page('calculators/dimensional-weight-calculator.html', 'Dimensional Weig
     + calc_faq([('How do I calculate volumetric weight?', 'Multiply length × width × height, then divide by the carrier divisor. In centimetres the divisor is usually 5000, which gives kilograms.'), ('Which weight do I get billed?', 'The larger of the actual weight and the dimensional weight.'), ('Do all carriers use the same rule?', 'No. Express carriers usually use 5000, postal services often use 6000, and US domestic rates use 139 or 166 cubic inches per pound. Always check your carrier terms.')]) + CALC_SCRIPTS,
     [('Home', 'index.html'), ('Calculators', 'calculators/index.html'), ('Dimensional weight', None)], 'calc', 1, priority='0.8', wide=True)
 
-content_page('calculators/barcode-generator.html', 'Free Barcode Generator – EAN-13, UPC-A, EAN-8 SVG and PNG | Foldary',
+content_page('calculators/barcode-generator.html', 'Free Barcode Generator – EAN-13, UPC-A, EAN-8 SVG and PNG | Foldmock',
     'Free barcode generator for packaging. Make EAN-13, UPC-A and EAN-8 barcodes with the correct check digit and download them as SVG or PNG. Runs in your browser.',
     'Barcode generator', 'Make EAN-13, UPC-A and EAN-8 barcodes for packaging. Check digit included. Download as SVG or PNG.',
     """<div class="calc card-pad"><div class="fields">
@@ -539,7 +539,7 @@ content_page('calculators/barcode-generator.html', 'Free Barcode Generator – E
     + calc_faq([('What is the check digit?', 'The last digit is calculated from the others so scanners can catch misreads. The generator adds it automatically.'), ('Can I use any number?', 'For shops, use numbers issued by GS1. For your own warehouse labels, any number works.'), ('What size should the barcode be?', 'The standard EAN-13 is about 37 × 26 mm. You can print between 80% and 200% of that.')]) + CALC_SCRIPTS,
     [('Home', 'index.html'), ('Calculators', 'calculators/index.html'), ('Barcode', None)], 'calc', 1, priority='0.8', wide=True)
 
-content_page('calculators/qr-code-generator.html', 'Free QR Code Generator – Links, Wi-Fi, Email, SVG and PNG | Foldary',
+content_page('calculators/qr-code-generator.html', 'Free QR Code Generator – Links, Wi-Fi, Email, SVG and PNG | Foldmock',
     'Free QR code generator for packaging and labels. Links, text, Wi-Fi, email and phone. Pick colours and error correction and download a sharp SVG or PNG. No signup.',
     'QR code generator', 'Make a QR code for your packaging, label or card. Sharp SVG and PNG, no signup, nothing is uploaded.',
     """<div class="calc card-pad"><div class="fields">
@@ -555,7 +555,7 @@ content_page('calculators/qr-code-generator.html', 'Free QR Code Generator – L
     + calc_faq([('Is the QR code permanent?', 'Yes. The code contains your link or text directly, so it works forever, but the page it points to must stay online.'), ('Which error correction level should I choose?', 'Medium for most packaging. High if you plan to put a logo over the middle or expect scuffing.'), ('Is my data uploaded?', 'No. Everything is calculated in your browser.')]) + CALC_SCRIPTS,
     [('Home', 'index.html'), ('Calculators', 'calculators/index.html'), ('QR code', None)], 'calc', 1, priority='0.8', wide=True)
 
-content_page('calculators/index.html', 'Packaging Calculators – Box Size, Dimensional Weight, Barcode, QR | Foldary',
+content_page('calculators/index.html', 'Packaging Calculators – Box Size, Dimensional Weight, Barcode, QR | Foldmock',
     'Free packaging calculators: box size, dimensional weight, barcode and QR code generators. Runs in your browser, no signup.',
     'Packaging calculators', 'Small free tools that save time when you design and ship packaging.',
     '<div class="style-grid">'
@@ -590,7 +590,7 @@ for k in ORDER:
         continue
     groups += f'<h2>{E(STYLES[k]["name"])} templates</h2><div class="template-grid">' + ''.join(
         f'<a class="template-card" href="{t["slug"]}.html"><span class="dims">{tpl_dims(t)}</span><strong>{E(t["name"])}</strong><span>{E(t["blurb"])}</span></a>' for t in ts) + '</div>'
-content_page('templates/index.html', 'Free Box Dieline Templates – Soap, Candle, Perfume, Mailer & More | Foldary',
+content_page('templates/index.html', 'Free Box Dieline Templates – Soap, Candle, Perfume, Mailer & More | Foldmock',
              'Browse %d free dieline templates for soap, candle, perfume, serum, mailer, gable and pillow boxes. Each opens pre-loaded in the generator with a 3D preview and SVG, PDF, DXF download.' % len(TEMPLATES),
              'Free box dieline templates', 'Pick a product, open it pre-sized in the generator, tweak the numbers and download the file.',
              groups, [('Home', 'index.html'), ('Templates', None)], 'tpl', 1, priority='0.9', wide=True)
@@ -622,7 +622,7 @@ for t in TEMPLATES:
 <ol><li>Press <strong>Open in generator</strong>. The size loads automatically and you get the 3D fold.</li><li>Adjust the dimensions to your product. Add 1–2 mm of clearance.</li><li>Download SVG for artwork, PDF to print at 100%, or DXF for a cutter or die-maker.</li><li>Make a paper sample first.</li></ol>
 <div class="callout"><p><strong>Tip:</strong> {E(t["tip"])}</p></div>
 <h2>More {E(s["short"])} templates</h2><div class="template-grid">{rel_html or "<p>See <a href=index.html>all templates</a>.</p>"}</div>'''
-    title = '%s | Foldary' % (t['h1'] + ' – Free SVG, PDF, DXF')
+    title = '%s | Foldmock' % (t['h1'] + ' – Free SVG, PDF, DXF')
     desc = '%s Free %s dieline, %s. Open in the generator for a 3D fold preview and SVG, PDF, DXF download.' % (t['blurb'], s['short'], mm_dims)
     content_page('templates/%s.html' % t['slug'], title, desc, t['h1'], t['blurb'], body,
                  [('Home', 'index.html'), ('Templates', 'templates/index.html'), (t['name'], None)], 'tpl', 1, og=t['style'], cta=cta, priority='0.7', wide=True)
@@ -630,20 +630,20 @@ for t in TEMPLATES:
 # guides
 for g in GUIDES:
     body = g['body'] if 'body' in g else read(g['file'])
-    content_page('guides/%s.html' % g['slug'], g['title'] + ' | Foldary', g['desc'], g['title'], g['desc'], body,
+    content_page('guides/%s.html' % g['slug'], g['title'] + ' | Foldmock', g['desc'], g['title'], g['desc'], body,
                  [('Home', 'index.html'), ('Guides', 'guides/index.html'), (g['title'].split(':')[0], None)], 'guides', 1,
                  ld_extra=[{"@type": "Article", "headline": g['title'], "description": g['desc'], "dateModified": TODAY, "author": {"@type": "Organization", "name": BRAND}, "publisher": {"@type": "Organization", "name": BRAND}}], priority='0.7')
-content_page('guides/index.html', 'Packaging Dieline Guides – Sizing, Printing, Board, Files | Foldary',
+content_page('guides/index.html', 'Packaging Dieline Guides – Sizing, Printing, Board, Files | Foldmock',
              'Practical guides on dieline files, bleed, board weight, sizing and assembly for custom boxes.', 'Packaging guides', 'Short, practical articles for first-time box designers.',
              '<div class="post-grid">' + ''.join(f'<a class="post-card" href="{g["slug"]}.html"><strong>{E(g["title"])}</strong><span>{E(g["desc"])}</span></a>' for g in GUIDES) + '</div>',
              [('Home', 'index.html'), ('Guides', None)], 'guides', 1, priority='0.8', wide=True)
 
 # blog
 for b in BLOG:
-    content_page('blog/%s.html' % b['slug'], b['title'] + ' | Foldary Blog', b['desc'], b['title'], b['desc'], b['body'],
+    content_page('blog/%s.html' % b['slug'], b['title'] + ' | Foldmock Blog', b['desc'], b['title'], b['desc'], b['body'],
                  [('Home', 'index.html'), ('Blog', 'blog/index.html'), (b['title'][:48], None)], 'blog', 1,
                  ld_extra=[{"@type": "BlogPosting", "headline": b['title'], "description": b['desc'], "dateModified": TODAY, "author": {"@type": "Organization", "name": BRAND}}], priority='0.6')
-content_page('blog/index.html', 'Packaging Blog – Tips for Small Brands | Foldary', 'Short articles on prototyping, first production runs and choosing the right box.', 'Blog', 'Notes for small brands and makers.',
+content_page('blog/index.html', 'Packaging Blog – Tips for Small Brands | Foldmock', 'Short articles on prototyping, first production runs and choosing the right box.', 'Blog', 'Notes for small brands and makers.',
              '<div class="post-grid">' + ''.join(f'<a class="post-card" href="{b["slug"]}.html"><strong>{E(b["title"])}</strong><span>{E(b["desc"])}</span></a>' for b in BLOG) + '</div>',
              [('Home', 'index.html'), ('Blog', None)], 'blog', 1, priority='0.6', wide=True)
 
@@ -656,24 +656,24 @@ def static_body(name):
 about = static_body('about')
 about = about.replace('Reverse Tuck End (RTE)</h3>', 'Eight box styles</h3>') if False else about
 about += '<h2>New: real 3D fold preview</h2><p>Every generator folds the dieline you are about to download, using the same panels and creases. Drag the slider to see the order of folding, add colour or artwork, and save an image of the result.</p>'
-content_page('about.html', 'About Foldary – Free Packaging Dieline Generator', 'Foldary is a free, browser-based dieline generator with a real 3D fold preview for eight box styles.', 'About Foldary',
+content_page('about.html', 'About Foldmock – Free Packaging Dieline Generator', 'Foldmock is a free, browser-based dieline generator with a real 3D fold preview for eight box styles.', 'About Foldmock',
              'A free dieline generator that runs entirely in your browser.', about, [('Home', 'index.html'), ('About', None)], 'about', 0, priority='0.5')
 contact = static_body('contact').replace('We’re prioritizing additional box styles (STE, mailer, auto-lock bottom, pillow), DXF export, and more product presets.', 'Tell us which box style, product preset or file format would help you most.')
-content_page('contact.html', 'Contact Foldary', 'Contact Foldary for help, feature requests or partnerships.', 'Contact', 'Questions, feedback or a box style you need.', contact, [('Home', 'index.html'), ('Contact', None)], '', 0, priority='0.3')
+content_page('contact.html', 'Contact Foldmock', 'Contact Foldmock for help, feature requests or partnerships.', 'Contact', 'Questions, feedback or a box style you need.', contact, [('Home', 'index.html'), ('Contact', None)], '', 0, priority='0.3')
 privacy = static_body('privacy').replace('December 2025', 'December %d' % YEAR).replace('We do not upload your generated SVG or PDF files to any server.', 'We do not upload your generated files or any artwork you add to the 3D preview. Images are processed in your browser only.')
-content_page('privacy.html', 'Privacy Policy | Foldary', 'How Foldary handles data: everything is processed in your browser.', 'Privacy Policy', 'Short version: your dimensions and artwork stay on your device.', privacy, [('Home', 'index.html'), ('Privacy', None)], '', 0, priority='0.3')
+content_page('privacy.html', 'Privacy Policy | Foldmock', 'How Foldmock handles data: everything is processed in your browser.', 'Privacy Policy', 'Short version: your dimensions and artwork stay on your device.', privacy, [('Home', 'index.html'), ('Privacy', None)], '', 0, priority='0.3')
 terms = static_body('terms').replace('December 2025', 'December %d' % YEAR).replace('You can preview results and download SVG and PDF files.', 'You can preview results in 2D and 3D and download SVG, PDF, DXF and PNG files.')
-content_page('terms.html', 'Terms of Use | Foldary', 'Terms of use for the Foldary dieline generator.', 'Terms of Use', 'Plain-language terms for using the tool.', terms, [('Home', 'index.html'), ('Terms', None)], '', 0, priority='0.3')
+content_page('terms.html', 'Terms of Use | Foldmock', 'Terms of use for the Foldmock dieline generator.', 'Terms of Use', 'Plain-language terms for using the tool.', terms, [('Home', 'index.html'), ('Terms', None)], '', 0, priority='0.3')
 
 # 404
-w404 = head('Page not found | Foldary', 'The page you were looking for does not exist.', '404.html', 0).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
+w404 = head('Page not found | Foldmock', 'The page you were looking for does not exist.', '404.html', 0).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
 w404 += nav(0) + '<main id="main"><div class="page-hero"><h1>Page not found</h1><p>That page does not exist or has moved.</p><div class="cta-row"><a class="btn btn-primary" href="index.html">Open the generator</a><a class="btn btn-secondary" href="templates/index.html">Browse templates</a></div></div><div class="content-wrap wide"><h2>Box styles</h2><div class="style-grid">' + style_cards('') + '</div></div></main>' + footer(0)
 write('404.html', w404)
 
 # home extras: append a "why" section to index.html content (inserted before the FAQ)
 idx_path = os.path.join(ROOT, 'index.html')
 txt = open(idx_path, encoding='utf-8').read()
-home_extra = '''<h2>Why Foldary</h2>
+home_extra = '''<h2>Why Foldmock</h2>
 <div class="feature-grid">
 <div class="feature-card"><h3>Real 3D fold</h3><p>The preview folds the same panels you download, so a clashing flap shows up on screen, not on the factory floor.</p></div>
 <div class="feature-card"><h3>1:1 production files</h3><p>SVG, PDF, DXF and PNG with separate cut, crease and bleed layers in millimetres.</p></div>
@@ -692,7 +692,7 @@ for path, pr in PAGES:
     urls.append(f'  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>')
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
 write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
-write('site.webmanifest', json.dumps({"name": BRAND, "short_name": BRAND, "description": TAGLINE, "start_url": "./index.html", "display": "standalone", "background_color": "#f3f5fb", "theme_color": "#4338ca",
+write('site.webmanifest', json.dumps({"name": BRAND, "short_name": BRAND, "description": TAGLINE, "start_url": "./index.html", "display": "standalone", "background_color": "#0d0c1d", "theme_color": "#0d0c1d",
                                        "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 # ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-# Foldary
+# Foldmock
 
 Static dieline-generator site: 8 box styles, real 3D fold preview, SVG / PDF / DXF / PNG export.
 Plain HTML/CSS/JS, no build step needed to host, no CDN (Three.js and jsPDF are vendored).

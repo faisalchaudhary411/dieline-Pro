@@ -1,5 +1,5 @@
 /**
- * Foldary studio controller — shared by every generator page.
+ * Foldmock studio controller — shared by every generator page.
  * Reads window.PD_PAGE = { style, meta, styles } (written by the site builder).
  * Drives: parameters, live SVG dieline (with artwork), 3D fold preview, layers, scene options,
  * structure picker and all exports (SVG / PDF / DXF / PNG / artwork / video).
@@ -197,7 +197,7 @@
   function updateTitle() {
     var nm = presetName ? presetName + ' ' : '';
     if (els.title) els.title.textContent = nm + meta.h1;
-    document.title = nm ? ('Free ' + presetName + ' ' + meta.name + ' Template (SVG, PDF, DXF) | Foldary') : meta.title;
+    document.title = nm ? ('Free ' + presetName + ' ' + meta.name + ' Template (SVG, PDF, DXF) | Foldmock') : meta.title;
   }
   function validate(p) {
     var msgs = (net.warnings || []).slice();
@@ -258,7 +258,7 @@
     clone.setAttribute('viewBox', [-m, -m, net.totalW + m * 2, net.totalH + m * 2].map(r3).join(' '));
     clone.setAttribute('width', r3(net.totalW + m * 2) + 'mm'); clone.setAttribute('height', r3(net.totalH + m * 2) + 'mm');
     var t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-    t.textContent = meta.name + ' dieline: ' + fmt(p.L) + ' × ' + fmt(p.W) + ' × ' + fmt(p.H) + ', made with Foldary';
+    t.textContent = meta.name + ' dieline: ' + fmt(p.L) + ' × ' + fmt(p.W) + ' × ' + fmt(p.H) + ', made with Foldmock';
     clone.insertBefore(t, clone.firstChild);
     if (opts && opts.white) {
       var vv = clone.getAttribute('viewBox').split(' ').map(Number);
@@ -302,7 +302,7 @@
       try {
         var p = getParams(), m = Math.max(10, p.bleed + 6), pw = net.totalW + m * 2, ph = net.totalH + m * 2;
         var pdf = new window.jspdf.jsPDF({ orientation: pw >= ph ? 'landscape' : 'portrait', unit: 'mm', format: [pw, ph] });
-        pdf.setProperties({ title: meta.name + ' dieline', subject: 'Packaging dieline', creator: 'Foldary' });
+        pdf.setProperties({ title: meta.name + ' dieline', subject: 'Packaging dieline', creator: 'Foldmock' });
         pdfLines(pdf, m, p, true);
         pdf.save(baseName() + '.pdf'); remember();
       } finally { if (window.PackDielineUX) PackDielineUX.setPdfLoading(btn, false); }
@@ -336,7 +336,7 @@
         var a = artCanvas(3600, 300), uri = a.cv.toDataURL('image/jpeg', 0.92);
         var pw = net.totalW + m * 2, ph = net.totalH + m * 2, orient = pw >= ph ? 'landscape' : 'portrait';
         var pdf = new window.jspdf.jsPDF({ orientation: orient, unit: 'mm', format: [pw, ph] });
-        pdf.setProperties({ title: meta.name + ' artwork', subject: 'Packaging artwork and dieline', creator: 'Foldary' });
+        pdf.setProperties({ title: meta.name + ' artwork', subject: 'Packaging artwork and dieline', creator: 'Foldmock' });
         var place = function (u) { pdf.addImage(u, 'JPEG', m - a.margin, m - a.margin, a.wMm, a.hMm, undefined, 'FAST'); };
         place(uri);
         pdf.setFontSize(7); pdf.setTextColor(120);
@@ -497,7 +497,7 @@
     var D3 = P3();
     D3.mount(host);
     var range = $('foldRange'), play = $('btnPlay');
-    function updFoldLabel(t) { var l = $('foldLabel'); if (l) l.textContent = t < 0.02 ? 'Flat' : (t > 0.98 ? 'Closed' : Math.round(t * 100) + '%'); }
+    function updFoldLabel(t) { var l = $('foldLabel'); if (l) l.textContent = (t < 0.02 || t > 0.98) ? '' : Math.round(t * 100) + '%'; }
     D3.onProgress(function (t) { if (range && document.activeElement !== range) range.value = Math.round(t * 100); if (play) play.textContent = (D3.state().playing ? '❚❚' : (t >= 0.995 ? '↺' : '▶')); updFoldLabel(t); });
     D3.onDone(function () { if (play) play.textContent = '↺'; });
     D3.onSheet(function (cv) { lastSheet = cv; if (view === '2d') apply2dArt(); });

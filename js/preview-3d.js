@@ -1,5 +1,5 @@
 /**
- * Foldary 3D — a real fold simulation + live design editor.
+ * Foldmock 3D — a real fold simulation + live design editor.
  * Every panel of the dieline is a mesh; every crease is a hinge. The same geometry is exported to SVG/PDF/DXF.
  * Artwork (base design, text and image layers) is painted onto the flat sheet, so it wraps onto the model like real print.
  * Layers can be grabbed and dragged directly on the 3D model (ray-cast to sheet UV coordinates).
@@ -13,7 +13,7 @@ window.PackDieline3D = (function () {
     net: null, meshes: [], warp: null, ghost: null,
     t: 1, target: 1, playing: false,
     theta: 0.62, phi: 1.12, dist: 215, tDist: 215, spin: false,
-    color: '#3b82f6', artImg: null, logoImg: null, labels: false, design: null,
+    color: '#c9a27a', artImg: null, logoImg: null, labels: false, design: null,
     tex: null, texIn: null, dirty: true, onT: null,
     layers: [], sel: null, images: {}, lock: false, fast: false,
     finish: 'matte', inside: '#f1ebdd', bg: 'transparent', shadow: true, light: 'studio',
@@ -163,7 +163,7 @@ window.PackDieline3D = (function () {
   function initDesign() { if (!S.design) { S.design = {}; var D = window.PackDielineDesign; if (D) for (var k in D.DEFAULTS) S.design[k] = D.DEFAULTS[k]; else S.design.color = '#3b82f6'; } }
 
 
-  /* ---- Foldary stamps on the box itself (preview only: never in print-artwork exports) ---- */
+  /* ---- Foldmock stamps on the box itself (preview only: never in print-artwork exports) ---- */
   function lum(hex) {
     var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '')); if (!m) return 0.5;
     var n = parseInt(m[1], 16), r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255;
@@ -171,14 +171,14 @@ window.PackDieline3D = (function () {
   }
   function stampOne(g, cx, cy, h, withName, dark, rot) {
     /* h = height of the F glyph in canvas px; glyph is 64-unit art scaled so the F spans ~44 units */
-    var sc = h / 44, fg = dark ? '#312e81' : '#ffffff';
+    var sc = h / 44, fg = dark ? '#1b1636' : '#ffffff';
     g.save(); g.translate(cx, cy); if (rot) g.rotate(rot * D2R);
     g.globalAlpha = 0.92;
     g.font = '800 ' + (h * 0.78) + 'px Inter, "Segoe UI", system-ui, sans-serif';
-    var tw = withName ? g.measureText('Foldary').width : 0, gw = 39 * sc, gap = withName ? h * 0.3 : 0, tot = gw + gap + tw;
+    var tw = withName ? g.measureText('Foldmock').width : 0, gw = 39 * sc, gap = withName ? h * 0.3 : 0, tot = gw + gap + tw;
     g.save(); g.translate(-tot / 2 - 13 * sc, -32 * sc); g.scale(sc, sc);
-    g.fillStyle = fg; g.fill(MARK_F); g.fillStyle = '#f2b45a'; g.fill(MARK_FLAP); g.restore();
-    if (withName) { g.fillStyle = fg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Foldary', -tot / 2 + gw + gap, h * 0.04); }
+    g.fillStyle = fg; g.fill(MARK_F); g.fillStyle = dark ? '#fff6e2' : '#f2b45a'; g.fill(MARK_FLAP); g.restore();
+    if (withName) { g.fillStyle = fg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Foldmock', -tot / 2 + gw + gap, h * 0.04); }
     g.restore();
   }
   function paintBrand(g, net, k, refColor) {
@@ -808,7 +808,7 @@ window.PackDieline3D = (function () {
   }
 
 
-  /* ---- Foldary badge: drawn on the live view (as HTML), on PNG exports and on recorded video ---- */
+  /* ---- Foldmock badge: drawn on the live view (as HTML), on PNG exports and on recorded video ---- */
   var MARK_TILE = new Path2D('M15 0H49a15 15 0 0 1 15 15V49a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0Z');
   var MARK_F = new Path2D('M13 10H52V13L40 25H26V33H44V44H26V54H13Z');
   var MARK_FLAP = new Path2D('M40 25L52 13H40Z');
@@ -816,7 +816,7 @@ window.PackDieline3D = (function () {
     var u = Math.max(12, Math.min(w, h) * 0.032), padX = u * 0.55, gap = u * 0.45;
     g.save();
     g.font = '800 ' + (u * 1.05) + 'px Inter, "Segoe UI", system-ui, sans-serif';
-    var tw = g.measureText('Foldary').width, bw = padX * 2 + u * 1.5 + gap + tw, bh = u * 2.1, x = u * 0.9, y = h - bh - u * 0.9;
+    var tw = g.measureText('Foldmock').width, bw = padX * 2 + u * 1.5 + gap + tw, bh = u * 2.1, x = u * 0.9, y = h - bh - u * 0.9;
     g.globalAlpha = 0.94;
     g.fillStyle = '#ffffff';
     g.shadowColor = 'rgba(15,23,41,.22)'; g.shadowBlur = u * 0.6; g.shadowOffsetY = u * 0.15;
@@ -824,12 +824,12 @@ window.PackDieline3D = (function () {
     var r = bh / 2; g.moveTo(x + r, y); g.arcTo(x + bw, y, x + bw, y + bh, r); g.arcTo(x + bw, y + bh, x, y + bh, r); g.arcTo(x, y + bh, x, y, r); g.arcTo(x, y, x + bw, y, r); g.closePath(); g.fill();
     g.shadowColor = 'transparent';
     g.translate(x + padX, y + (bh - u * 1.5) / 2); g.scale(u * 1.5 / 64, u * 1.5 / 64);
-    g.fillStyle = '#4338ca'; g.fill(MARK_TILE); g.fillStyle = '#fff'; g.fill(MARK_F); g.fillStyle = '#f2b45a'; g.fill(MARK_FLAP);
+    g.fillStyle = '#f2b45a'; g.fill(MARK_TILE); g.fillStyle = '#1b1636'; g.fill(MARK_F); g.fillStyle = '#fff6e2'; g.fill(MARK_FLAP);
     g.restore();
     g.save();
     g.font = '800 ' + (u * 1.05) + 'px Inter, "Segoe UI", system-ui, sans-serif';
     g.fillStyle = '#0f1729'; g.textBaseline = 'middle';
-    g.fillText('Foldary', x + padX + u * 1.5 + gap, y + bh / 2 + u * 0.04);
+    g.fillText('Foldmock', x + padX + u * 1.5 + gap, y + bh / 2 + u * 0.04);
     g.restore();
   }
   function setWatermark(v) { S.watermark = !!v; if (S.net) restyle(); S.dirty = true; }

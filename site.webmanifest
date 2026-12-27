@@ -1,11 +1,11 @@
 {
- "name": "Foldary",
- "short_name": "Foldary",
+ "name": "Foldmock",
+ "short_name": "Foldmock",
  "description": "Free box dieline generator with a real 3D fold preview",
  "start_url": "./index.html",
  "display": "standalone",
- "background_color": "#f3f5fb",
- "theme_color": "#4338ca",
+ "background_color": "#0d0c1d",
+ "theme_color": "#0d0c1d",
  "icons": [
   {
    "src": "assets/icon-192.png",

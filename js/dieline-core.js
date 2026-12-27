@@ -1,5 +1,5 @@
 /**
- * Foldary core — one geometry model for every box style.
+ * Foldmock core — one geometry model for every box style.
  *
  * Each style is described as a tree of flat PANELS joined by HINGES (creases).
  * From that single description we derive:

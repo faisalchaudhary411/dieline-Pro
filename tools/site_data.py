@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Content + configuration for the Foldary static site builder."""
+"""Content + configuration for the Foldmock static site builder."""
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESETS = json.load(open(os.path.join(HERE, 'content', 'presets.json'), encoding='utf-8'))
 
-BRAND = 'Foldary'
+BRAND = 'Foldmock'
 TAGLINE = 'Free box dieline generator with a real 3D fold preview'
 
 # ---------------------------------------------------------------------------
@@ -15,7 +15,7 @@ STYLES = {
  'rte': dict(
     path='index.html', slug='rte-box', name='Reverse Tuck End (RTE)', short='RTE', icon='icon-rte.svg', color='#2f6bff',
     h1='Reverse Tuck End Box Dieline Generator',
-    title='Reverse Tuck End (RTE) Box Dieline Generator – Free SVG, PDF, DXF | Foldary',
+    title='Reverse Tuck End (RTE) Box Dieline Generator – Free SVG, PDF, DXF | Foldmock',
     desc='Free reverse tuck end box template generator. Enter L × W × H, watch it fold in 3D, then download a 1:1 SVG, PDF or DXF dieline. No signup, runs in your browser.',
     blurb='The classic retail carton: tuck flaps on opposite sides. Cosmetics, pharma, supplements.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap'),
@@ -33,7 +33,7 @@ STYLES = {
  'ste': dict(
     path='boxes/straight-tuck-end.html', slug='straight-tuck-end', name='Straight Tuck End (STE)', short='STE', icon='icon-ste.svg', color='#0e9f6e',
     h1='Straight Tuck End Box Dieline Generator',
-    title='Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | Foldary',
+    title='Straight Tuck End (STE) Box Dieline Generator – Free SVG, PDF, DXF | Foldmock',
     desc='Free straight tuck end (STE) box template. Both tuck flaps open on the same side, so the carton opens like a book. 3D fold preview and SVG, PDF, DXF downloads.',
     blurb='Both tucks open on the same side. Quick to fill, popular for food and tea.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap'),
@@ -50,7 +50,7 @@ STYLES = {
  'mailer': dict(
     path='boxes/mailer-box.html', slug='mailer-box', name='Mailer Box', short='Mailer', icon='icon-mailer.svg', color='#d9822b',
     h1='Mailer Box Dieline Generator',
-    title='Mailer Box Template Generator – Free Dieline SVG, PDF, DXF | Foldary',
+    title='Mailer Box Template Generator – Free Dieline SVG, PDF, DXF | Foldmock',
     desc='Free mailer box dieline generator with a tuck-front lid, double-walled front and corner tabs. See it fold in 3D and download SVG, PDF or DXF in any size.',
     blurb='One-piece tuck-top mailer with a front lip. For e-commerce and subscription boxes.',
     labels=dict(L='Length (L)', W='Width (W)', H='Height (H)', glue='Corner tab', tuck='Lid tuck'),
@@ -67,7 +67,7 @@ STYLES = {
  'pillow': dict(
     path='boxes/pillow-box.html', slug='pillow-box', name='Pillow Box', short='Pillow', icon='icon-pillow.svg', color='#d6457f',
     h1='Pillow Box Template Generator',
-    title='Pillow Box Template Generator – Free SVG, PDF, DXF | Foldary',
+    title='Pillow Box Template Generator – Free SVG, PDF, DXF | Foldmock',
     desc='Free pillow box template maker for favors and small gifts. Set length, width and bulge, preview the curved fold in 3D, and download cut-ready SVG, PDF, DXF files.',
     blurb='Curved favor box rolled from a single sheet. Weddings, jewelry, small gifts.',
     labels=dict(L='Length (L)', W='Flat width (W)', H='Bulge / thickness (H)', glue='Glue flap', tuck='End curve depth'),
@@ -84,7 +84,7 @@ STYLES = {
  'alb': dict(
     path='boxes/auto-lock-bottom.html', slug='auto-lock-bottom', name='Auto-Lock Bottom (Snap-Lock)', short='Auto-Lock', icon='icon-alb.svg', color='#7c4dff',
     h1='Auto-Lock Bottom Box Dieline Generator',
-    title='Auto-Lock Bottom Box Dieline Generator – Free SVG, PDF, DXF | Foldary',
+    title='Auto-Lock Bottom Box Dieline Generator – Free SVG, PDF, DXF | Foldmock',
     desc='Free auto-lock (snap-lock) bottom box template with a tuck top. Tape-free locking bottom for bottles, jars and heavier products. 3D fold preview, SVG, PDF, DXF.',
     blurb='Tape-free locking bottom with a tuck top, for jars and heavier products.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Tuck flap'),
@@ -101,7 +101,7 @@ STYLES = {
  'gable': dict(
     path='boxes/gable-box.html', slug='gable-box', name='Gable Box', short='Gable', icon='icon-gable.svg', color='#e0533d',
     h1='Gable Box Dieline Generator',
-    title='Gable Box Template Generator – Free Dieline SVG, PDF, DXF | Foldary',
+    title='Gable Box Template Generator – Free Dieline SVG, PDF, DXF | Foldmock',
     desc='Free gable box template with a carry handle and tape-free locking bottom. Set size and gable height, preview the roof folding in 3D, download SVG, PDF or DXF.',
     blurb='Carry-handle gable box for bakery, takeout and party favors.',
     labels=dict(L='Length (L)', W='Width / depth (W)', H='Height (H)', glue='Glue flap', tuck='Gable height'),
@@ -118,7 +118,7 @@ STYLES = {
  'sleeve': dict(
     path='boxes/sleeve-belly-band.html', slug='sleeve-belly-band', name='Sleeve / Belly Band', short='Sleeve', icon='icon-sleeve.svg', color='#0891b2',
     h1='Sleeve and Belly Band Dieline Generator',
-    title='Sleeve & Belly Band Template Generator – Free SVG, PDF, DXF | Foldary',
+    title='Sleeve & Belly Band Template Generator – Free SVG, PDF, DXF | Foldmock',
     desc='Free belly band and sleeve template generator. Wraps around soap, books, tea tins or cartons. Enter front width, band height and depth, then download SVG, PDF, DXF.',
     blurb='Open-ended wrap-around band. Soap, books, boxes and bundles.',
     labels=dict(L='Front width', W='Band height', H='Product depth', glue='Glue flap', tuck=''),
@@ -134,7 +134,7 @@ STYLES = {
  'hexagon': dict(
     path='boxes/hexagon-box.html', slug='hexagon-box', name='Hexagon Box', short='Hexagon', icon='icon-hexagon.svg', color='#9333ea',
     h1='Hexagon Box Dieline Generator',
-    title='Hexagon Box Template Generator – Free Dieline SVG, PDF, DXF | Foldary',
+    title='Hexagon Box Template Generator – Free Dieline SVG, PDF, DXF | Foldmock',
     desc='Free hexagonal box template with a hinged lid and glued base. Set side length and height, watch the six-sided fold in 3D, and download SVG, PDF or DXF.',
     blurb='Six-sided gift box with a hinged lid and tuck. Candles, truffles, gifts.',
     labels=dict(L='Side length', W='Base tab depth', H='Body height', glue='Glue flap', tuck='Lid tuck'),
@@ -163,7 +163,7 @@ def _ns(key, name, short, color, cat, kw, blurb, labels, defaults, mins, hide, i
     d.update(defaults)
     h1 = h1 or (name + ' Template Generator')
     return dict(path='structures/%s.html' % key, slug=key, name=name, short=short, icon='icon-%s.svg' % key, color=color, cat=cat, kw=kw,
-                h1=h1, title='%s – Free %s, 3D Preview, SVG, PDF, DXF | Foldary' % (h1, free.capitalize()),
+                h1=h1, title='%s – Free %s, 3D Preview, SVG, PDF, DXF | Foldmock' % (h1, free.capitalize()),
                 desc='Free %s %s. Enter your size, preview it in 3D, add your own text and images, and download a 1:1 SVG, PDF or DXF. No signup.' % (name.lower(), free),
                 blurb=blurb, labels=lab, defaults=d, mins=mins, hide=hide, intro=intro, uses=uses, steps=steps, faq=faq, related=related)
 
@@ -367,7 +367,7 @@ GUIDES = [
  dict(slug='bleed-safety-trap-packaging', title='Bleed, Safety Margin and Trap on Packaging Artwork', desc='How much bleed to add, where to keep text, and what trapping means. A plain-English guide for first-time box designers.', body="""
 <p>Three margins decide whether printed packaging looks sharp or sloppy: bleed, safety and trap. They solve one problem: cutting and folding are never perfect.</p>
 <h2>Bleed: extend past the cut</h2>
-<p>Bleed is artwork that runs beyond the cut line. A die can shift by a millimetre or two, so without bleed a hairline of unprinted white can show on the edge. Use <strong>3 mm (0.125 in)</strong> unless your printer asks for something else. Foldary draws it as the green rectangle and you can switch it on or off.</p>
+<p>Bleed is artwork that runs beyond the cut line. A die can shift by a millimetre or two, so without bleed a hairline of unprinted white can show on the edge. Use <strong>3 mm (0.125 in)</strong> unless your printer asks for something else. Foldmock draws it as the green rectangle and you can switch it on or off.</p>
 <h2>Safety margin: keep text inside</h2>
 <p>Keep logos, barcodes and text at least <strong>3–5 mm inside</strong> every cut and crease line. Folds are the biggest risk. Board moves when it is scored and folded, so type that touches a crease looks crooked even when everything is cut correctly.</p>
 <div class="callout"><p><strong>Rule of thumb:</strong> background to the bleed line, important content 3–5 mm inside the cut, nothing important across a fold.</p></div>
@@ -414,7 +414,7 @@ GUIDES = [
 <p>The code only names a family. Dimensions, flute, glue flap position and locks still come from the converter.</p>
 <h2>ECMA: folding cartons</h2>
 <p>Lighter paperboard cartons such as tuck-end boxes follow ECMA codes, which are a separate catalogue maintained by the European Carton Makers Association. Tuck-end, lock-bottom and sleeve styles each have a code. Because not every printer uses the same catalogue, ask which numbering they work to.</p>
-<h2>How Foldary maps</h2>
+<h2>How Foldmock maps</h2>
 <div class="table-scroll"><table class="spec-table"><thead><tr><th>Generator</th><th>Family</th></tr></thead><tbody>
 <tr><td>RTE / STE</td><td>Tuck-end folding cartons</td></tr>
 <tr><td>Auto-lock bottom</td><td>Lock-bottom folding cartons (snap-lock variant)</td></tr>
@@ -469,7 +469,7 @@ GUIDES = [
 <tr><td><strong>Auto-lock</strong></td><td>Usually tuck</td><td>Locking flaps, no tape</td><td>Jars, bottles, heavier fills</td></tr></tbody></table></div>
 <h2>When to choose each</h2>
 <ul><li><strong>RTE</strong> when you want the opening hidden and a tidy front and back.</li><li><strong>STE</strong> when the box is filled from one side and the back is a single clean panel.</li><li><strong>Auto-lock</strong> when the product is heavy or the box must stand without taping the bottom.</li></ul>
-<div class="callout"><p><strong>Snap-lock vs crash-lock.</strong> The auto-lock generator on Foldary builds a hand-closed snap-lock bottom. The pre-glued, pop-open crash-lock used on automatic lines is a separate structure, so if you run an automated line, ask your converter for their own dieline.</p></div>
+<div class="callout"><p><strong>Snap-lock vs crash-lock.</strong> The auto-lock generator on Foldmock builds a hand-closed snap-lock bottom. The pre-glued, pop-open crash-lock used on automatic lines is a separate structure, so if you run an automated line, ask your converter for their own dieline.</p></div>
 <p>Open the generators: <a href="../index.html">RTE</a>, <a href="../boxes/straight-tuck-end.html">STE</a>, <a href="../boxes/auto-lock-bottom.html">Auto-lock</a>. The 3D fold shows how each closes.</p>"""),
  dict(slug='measure-your-product-for-a-box', title='How to Measure Your Product for a Custom Box', desc='A step-by-step method for taking product dimensions, adding clearance and choosing L × W × H for a folding carton.', body="""
 <p>Wrong sizes cause most failed prototypes. Measure like this and you will rarely have to redo a sample.</p>
@@ -493,8 +493,8 @@ GUIDES = [
 <p>Use the 3D fold slider on the generator page. It shows the real order of folding for that style.</p>
 <h2>Fixing common problems</h2>
 <ul><li><strong>Cracked folds:</strong> score deeper, or switch to lighter board.</li><li><strong>Tuck pops open:</strong> lengthen it by 2 mm or reduce board thickness.</li><li><strong>Box twisted:</strong> check that the glue flap is straight and clamped flat while drying.</li></ul>"""),
- dict(slug='3d-mockup-from-dieline', title='3D Mockup From a Dieline: How the Fold Preview Works', desc='How the Foldary 3D preview folds the dieline, how to put artwork on it, and what the preview can and cannot show.', body="""
-<p>Most dieline generators show a flat drawing or a pre-made box picture. Foldary folds the actual dieline you are about to download.</p>
+ dict(slug='3d-mockup-from-dieline', title='3D Mockup From a Dieline: How the Fold Preview Works', desc='How the Foldmock 3D preview folds the dieline, how to put artwork on it, and what the preview can and cannot show.', body="""
+<p>Most dieline generators show a flat drawing or a pre-made box picture. Foldmock folds the actual dieline you are about to download.</p>
 <h2>How it works</h2>
 <p>Every style is described as flat panels joined by creases. The 2D drawing is the outline of those panels; the 3D view rotates each panel around its crease by 90° (60° on a hexagon). Because both views come from one model, a flap that clashes in 3D is a flap that will clash on paper.</p>
 <h2>Using it</h2>
@@ -508,7 +508,7 @@ BLOG = [
  dict(slug='cricut-packaging-prototypes', title='Prototyping Packaging on a Cricut Before You Pay for a Steel Die', desc='Use SVG or DXF exports to cut cardstock samples at home, then lock dimensions before ordering a commercial die.', body="""
 <p>A steel-rule die and a first print run cost real money. A Cricut or Silhouette costs less than one failed run, and it lets you test fit in an afternoon.</p>
 <h2>The workflow</h2>
-<ol><li>Generate the dieline in <a href="../index.html">Foldary</a>.</li><li>Download SVG for Cricut, or DXF with the <em>Cricut / Maker</em> preset.</li><li>Import it, assign the red outline to Cut and the blue dashed lines to Score.</li><li>Cut 250–300 gsm cardstock, fold and glue.</li><li>Put the real product in. Adjust by 1 mm and cut again.</li></ol>
+<ol><li>Generate the dieline in <a href="../index.html">Foldmock</a>.</li><li>Download SVG for Cricut, or DXF with the <em>Cricut / Maker</em> preset.</li><li>Import it, assign the red outline to Cut and the blue dashed lines to Score.</li><li>Cut 250–300 gsm cardstock, fold and glue.</li><li>Put the real product in. Adjust by 1 mm and cut again.</li></ol>
 <h2>What to check on a sample</h2>
 <ul><li>Does the product slide in without force?</li><li>Does the tuck stay shut?</li><li>Do the dust flaps clear each other?</li><li>Is the glue flap large enough to hold?</li></ul>
 <p>When it fits, send the same geometry to the die-maker. Do not redraw from memory. Read <a href="../guides/dxf-for-cricut-vs-commercial-die.html">DXF for Cricut vs commercial dies</a> next.</p>"""),
@@ -521,7 +521,7 @@ BLOG = [
 <h2>What a good generator gives you</h2>
 <ul><li>Exact geometry for your size, not a nearby template.</li><li>Vector files you can open in Illustrator, Cricut or a die-maker's CAD.</li><li>A way to check the fold before paying for a sample.</li></ul>
 <h2>Why it runs in your browser</h2>
-<p>Foldary computes everything on your device. Your dimensions and artwork never leave the page, there is no signup and the files are yours. You still need a good printer and a sample, but you own the starting geometry.</p>
+<p>Foldmock computes everything on your device. Your dimensions and artwork never leave the page, there is no signup and the files are yours. You still need a good printer and a sample, but you own the starting geometry.</p>
 <p>Try the <a href="../index.html">RTE generator</a> or browse the <a href="../templates/index.html">product templates</a>.</p>"""),
  dict(slug='dielines-for-etsy-sellers', title='Dielines for Etsy and Handmade Sellers: A Starter Guide', desc='Which box styles suit handmade products, how to size them, and how to get from a free dieline to a branded box.', body="""
 <p>Handmade sellers usually sell soaps, candles, jewelry, tea or baked goods. Each has a box style that fits well.</p>
